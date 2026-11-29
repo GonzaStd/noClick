@@ -60,7 +60,7 @@ public class GameHud implements Disposable {
             this.camera
         );
         this.batch = new SpriteBatch();
-        this.labelTypeConfig = new HashMap<>();
+        this.labelTypeConfig = new LinkedHashMap<>();
         this.stage = new Stage(this.viewport, this.batch);
 
 
@@ -79,7 +79,7 @@ public class GameHud implements Disposable {
         interactionsTable.defaults().expandX().padLeft(10).left();
         LabelConfig interactionsConfig = new LabelConfig(interactionsTable, this.interactionsStyle);
         this.labelTypeConfig.put(InteractText.class, interactionsConfig);
-        List<LabelConfig> labelConfigs = this.labelTypeConfig.values().stream().toList();
+        List<LabelConfig> labelConfigs = new ArrayList<>(this.labelTypeConfig.values());
 
         for (int i=0; i<labelConfigs.size(); i++) {
             LabelConfig labelConfig = labelConfigs.get(i);
