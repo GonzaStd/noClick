@@ -44,7 +44,7 @@ abstract public class Level implements Disposable {
     private float lastMusicVolume;
     private boolean isMusicMuted = false;
 
-    private final GameHud hud = new GameHud();
+    private final GameHud hud = new GameHud(this);
     private final Map<Class<? extends TextLabel>, List<TextLabel>> labels = new HashMap<>();;
 
     protected final Player player = new Player(Level.ORIGINAL_VIRTUAL_WIDTH / 2f, Level.ORIGINAL_VIRTUAL_HEIGHT / 2f);
@@ -76,12 +76,12 @@ abstract public class Level implements Disposable {
 
     protected void addTextLabel(TextLabel textLabel){
         this.labels.get(textLabel.getClass()).add(textLabel);
-        this.hud.updateLabelsTable(textLabel.getClass(), this);
+        this.hud.updateLabelsTable(textLabel.getClass());
     }
 
     protected void removeTextLabel(TextLabel textLabel){
         this.labels.get(textLabel.getClass()).remove(textLabel);
-        this.hud.updateLabelsTable(textLabel.getClass(), this);
+        this.hud.updateLabelsTable(textLabel.getClass());
 
     }
 

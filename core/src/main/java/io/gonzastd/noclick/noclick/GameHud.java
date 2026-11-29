@@ -36,7 +36,10 @@ public class GameHud implements Disposable {
     private final Stage stage;
     private final Map<Class<? extends TextLabel>, LabelConfig> labelTypeConfig;
 
-    public GameHud() {
+    private final Level currentLevel;
+
+    public GameHud(Level level) {
+        this.currentLevel = level;
         Pixmap blackPixel = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         blackPixel.setColor(0f, 0f, 0f, 0.8f);
         blackPixel.fill();
@@ -94,14 +97,14 @@ public class GameHud implements Disposable {
 
     }
 
-    public <T extends TextLabel> void updateLabelsTable(Class<T> labelClass, Level currentLevel) {
+    public <T extends TextLabel> void updateLabelsTable(Class<T> labelClass) {
         LabelConfig labelConfig = this.labelTypeConfig.get(labelClass);
         Table table = labelConfig.getTable();
         if (table.hasChildren()) {
             table.clearChildren();
         }
 
-        List<? extends TextLabel> textLabels = currentLevel.getTextLabels(labelClass);
+        List<? extends TextLabel> textLabels = this.currentLevel.getTextLabels(labelClass);
         Label.LabelStyle labelsStyle = labelConfig.getStyle();
 
         for (TextLabel textLabel: textLabels ) {
