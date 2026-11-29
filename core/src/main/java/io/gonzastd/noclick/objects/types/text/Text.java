@@ -8,9 +8,10 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.Timerizable;
 
-public class Text extends Timerizable {
+public class Text extends Timerizable implements Drawable {
     private final Vector2 position = new Vector2();
     private boolean isPositionDefined = false;
     private boolean isCentered = false;

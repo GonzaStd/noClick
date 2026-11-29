@@ -1,14 +1,8 @@
 package io.gonzastd.noclick.objects.types;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-public abstract class Timerizable implements Drawable {
+public abstract class Timerizable {
     private boolean temporary;
     private float timeLeft;
-
-    public abstract void draw(SpriteBatch batch);
-
-    public abstract void dispose();
 
     public boolean isTemporary() {
         return this.temporary;
@@ -32,7 +26,11 @@ public abstract class Timerizable implements Drawable {
         this.timeLeft -= deltaTime;
     }
 
-    public boolean isExpired(){
-        return (this.getTimeLeft() <= 0f && this.isTemporary());
+    public boolean isTimeFinished(){
+        if (this.isTemporary()) {
+            return (this.getTimeLeft() <= 0f);
+        } else {
+            throw new IllegalCallerException("This method should only be called if this is temporary.");
+        }
     }
 }

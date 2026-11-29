@@ -160,7 +160,7 @@ abstract public class Level implements Disposable {
         }
     }
 
-    protected <T extends Timerizable> void addTemporary(T temporary) {
+    protected <T extends Timerizable & Drawable> void addTemporary(T temporary) {
         if (temporary.isTemporary()) {
             this.temporaries.add(temporary);
             this.drawables.add(temporary);
@@ -169,10 +169,10 @@ abstract public class Level implements Disposable {
         }
     }
 
-    protected void addTemporaries(Array<? extends Timerizable> temporaries) {
+    protected <T extends Timerizable & Drawable> void addTemporaries(Array<T> temporaries) {
         if (temporaries != null) {
             for (int i = 0; i < temporaries.size; i++) {
-                Timerizable temporary = temporaries.get(i);
+                T temporary = temporaries.get(i);
                 if (temporary != null) {
                     this.addTemporary(temporary);
                 }
@@ -258,9 +258,12 @@ abstract public class Level implements Disposable {
                 temporary.updateTimeLeft(delta);
 
                 if (temporary.getTimeLeft() <= 0) {
-                    temporary.dispose();
-                    this.drawables.removeValue(temporary, true);
-                    this.temporaries.removeValue(temporary, true);
+                    if (temporary instanceof Drawable temporaryDrawable){
+                        temporaryDrawable.dispose();
+                        this.drawables.removeValue(temporaryDrawable, true);
+                        this.temporaries.removeValue(temporary, true);
+                    }
+
                 }
             }
         }

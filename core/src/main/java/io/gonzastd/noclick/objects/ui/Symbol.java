@@ -6,9 +6,10 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.assets.ui.UiTextureRegionsTable;
+import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.Timerizable;
 
-public class Symbol extends Timerizable {
+public class Symbol extends Timerizable implements Drawable {
     Texture texture;
     TextureRegion textureRegion;
     Sprite sprite;
