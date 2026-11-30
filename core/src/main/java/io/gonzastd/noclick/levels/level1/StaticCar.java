@@ -5,7 +5,9 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.noclick.Constants;
+import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.types.collidable.static_.StaticEntity;
 import io.gonzastd.noclick.objects.types.text.Text;
@@ -20,6 +22,8 @@ public class StaticCar extends StaticEntity {
     private static final String SPRITE_RIGHT_BODY = "sprites/car/car_right_body_grayscale.png";
     private static final String SPRITE_RIGHT_DETAILS = "sprites/car/car_right_details.png";
 
+    private static final float SIGNAL_RANGE = 100f;
+
     private final Sprite bodySprite;
     private final Sprite detailsSprite;
     private final Texture bodyTexture;
@@ -27,6 +31,8 @@ public class StaticCar extends StaticEntity {
 
     private final String plate;
     private final int parkingSlotId;
+    private final String keycode;
+    private boolean isUnlocked = false;
 
     public StaticCar(
         float startX,
@@ -34,7 +40,8 @@ public class StaticCar extends StaticEntity {
         Facing facing,
         Color color,
         String plate,
-        int parkingSlotId
+        int parkingSlotId,
+        String keycode
     ) {
         super(
             startX,
@@ -70,11 +77,13 @@ public class StaticCar extends StaticEntity {
         this.syncSpritePosition(this.bodySprite, this.detailsSprite);
         this.checkAndApplyFacingFlip(this.bodySprite, this.detailsSprite);
 
+        this.keycode = keycode;
     }
 
     public int getParkingSlotId(){
         return this.parkingSlotId;
     }
+
     public void draw(SpriteBatch batch) {
         this.bodySprite.draw(batch);
         this.detailsSprite.draw(batch);
@@ -102,5 +111,33 @@ public class StaticCar extends StaticEntity {
         float y = Level1.ORIGINAL_VIRTUAL_HEIGHT - plateMessage.getBoxHeight();
         plateMessage.setPosition(x, y);
         return plateMessage;
+    }
+
+    public boolean isUnlocked() {
+        return this.isUnlocked;
+    }
+
+    public String getKeycode() {
+        return this.keycode;
+    }
+
+    public void open(String incomingKeycode, Vector2 keyPositionCopied) {
+        if (this.canRespondToKey(incomingKeycode, keyPositionCopied) ) {
+            this.isUnlocked = true;
+        }
+    }
+
+    public void close(String incomingKeycode, Vector2 keyPositionCopied) {
+        if (this.canRespondToKey(incomingKeycode, keyPositionCopied) ) {
+            this.isUnlocked = false;
+        }
+    }
+
+
+    private boolean canRespondToKey(String incomingKeycode, Vector2 keyPositionCopied) {
+        if (keyPositionCopied == null || !this.keycode.equals(incomingKeycode)) {
+            return false;
+        }
+        return Utilities.ObjectsCloseInRadius(keyPositionCopied, this.getCenterCopy(), StaticCar.SIGNAL_RANGE);
     }
 }
