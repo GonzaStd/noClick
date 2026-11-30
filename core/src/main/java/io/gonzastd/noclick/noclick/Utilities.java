@@ -12,6 +12,16 @@ public class Utilities {
         return n <= min || n >= max;
     }
 
+    public static EntityPointsHandler getPointHandler(Array<EntityPointsHandler> pointsHandlers, String wantedId) {
+        for (EntityPointsHandler handler : pointsHandlers) {
+            if ( handler.getId().equals(wantedId) ) {
+                return handler;
+            }
+        }
+
+        throw new IllegalArgumentException("Handler with id: \"" + wantedId + "\" does not exist.");
+    }
+
     public static boolean ObjectsCloseInRadius(Vector2 firstObjectCenter, Vector2 secondObjectCenter, float radiusDistance) {
         return firstObjectCenter.dst(secondObjectCenter) <= radiusDistance;
         // Answers: is secondObject inside the provided radius of distance from firstObject ?

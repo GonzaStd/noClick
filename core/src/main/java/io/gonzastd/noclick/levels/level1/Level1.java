@@ -6,32 +6,39 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
+import com.badlogic.gdx.maps.objects.PointMapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import io.gonzastd.noclick.assets.ui.UiTextureRegionsTable;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.labels.InteractText;
 import io.gonzastd.noclick.levels.labels.ObjectiveText;
+import io.gonzastd.noclick.levels.labels.TimerText;
 import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.Utilities;
-import io.gonzastd.noclick.objects.global.Player;
+import io.gonzastd.noclick.objects.global.*;
 import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.ui.Symbol;
-import jdk.jshell.execution.Util;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 public class Level1 extends Level {
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
+    public static int NUMBER_OF_NPCS = 4;
+    public static float WAITING_TIME_FOR_RETURN_OF_NPCS = 3f;
     private final Utilities utilities = new Utilities();
     private Sound popSound;
     private final MapLayer parkingSlotsLayer;
+    private final MapLayer waypointsLayer;
     private static final Color[] CAR_COLORS = {
         Color.RED,
         Color.BLUE,
@@ -40,14 +47,20 @@ public class Level1 extends Level {
         Color.DARK_GRAY,
         Color.LIGHT_GRAY
     };
-    private final Array<StaticCar> cars;
+    private Map<Integer, StaticCar> cars;
     private InteractText seePlateMessage;
+
+    private Map<String, Vector2> waypoints;
+    private Timer firstPhaseTimer;
+    private boolean hasFirstPhaseStarted = false;
+    private Array<Npc> npcs;
 
     public Level1() {
         super("map/level-one.tmx");
         TiledMap map = super.getMap();
         this.parkingSlotsLayer = map.getLayers().get("parkingSlots");
-        this.cars = new Array<>();
+        this.waypointsLayer = map.getLayers().get("waypoints");
+        this.npcs = new Array<>();
     }
 
     @Override
@@ -66,6 +79,7 @@ public class Level1 extends Level {
         );
         super.addCollidable(drawableMap);
 
+        HashMap<Integer, StaticCar> cars = new HashMap<>();
         MapObjects parkingSlots = this.parkingSlotsLayer.getObjects();
         Set<String> plates = new HashSet<>();
         for (MapObject parkingSlot : parkingSlots) {
@@ -80,21 +94,25 @@ public class Level1 extends Level {
                 while (!plates.add(newPlate)); // Create new plate while adding plate to set fails (because this value already exists).
                 newColor = this.genColor();
                 int parkingSlotId = (int) parkingSlotRectObj.getProperties().get("id");
-
-                this.cars.add(
-                    new StaticCar(
-                        parkingSlotRect.x,
-                        parkingSlotRect.y,
-                        facing,
-                        newColor,
-                        newPlate,
-                        parkingSlotId
-                    )
+                String keycode = Integer.toHexString((newPlate + Math.random()).hashCode());
+                StaticCar newCar = new StaticCar(
+                    parkingSlotRect.x,
+                    parkingSlotRect.y,
+                    facing,
+                    newColor,
+                    newPlate,
+                    parkingSlotId,
+                    keycode
                 );
+                cars.put(parkingSlotId, newCar);
             }
         }
-        super.addCollidables(this.cars);
-        StaticCar objectiveCar = this.cars.get(this.utilities.genRandomNumber(0, this.cars.size - 1));
+        this.cars = Map.copyOf(cars);
+        Array<StaticCar> carsArray = new Array<>();
+        carsArray.addAll(this.cars.values().toArray(new StaticCar[0]));
+        super.addCollidables(carsArray);
+
+        StaticCar objectiveCar = carsArray.get(this.utilities.genRandomNumberInClosedInterval(0, carsArray.size - 1));
         this.addTextLabel(
             new ObjectiveText(
             null,
@@ -102,6 +120,71 @@ public class Level1 extends Level {
             + objectiveCar.getPlate()
             )
         );
+
+        HashMap<Level1Npcs, StaticCar> npcsCars = new HashMap<>();
+
+        Level1Npcs objectiveNpc = Level1.getObjectiveNpc(objectiveCar);
+
+        npcsCars.put(objectiveNpc, objectiveCar);
+
+        for (Level1Npcs npc : Level1Npcs.values()) {
+            if (npc == objectiveNpc) continue; // next iteration because it is already assigned
+            int NpcParkingSlot = this.utilities.genRandomNumberInClosedInterval(npc.getFirstParkingSlot(), npc.getLastParkingSlot());
+            npcsCars.put(npc, this.cars.get(NpcParkingSlot));
+        }
+
+        HashMap<String, Vector2> waypoints = new HashMap<>();
+        MapObjects waypointObjects = this.waypointsLayer.getObjects();
+        for (MapObject waypointObject : waypointObjects) {
+            if (waypointObject instanceof PointMapObject waypoint) {
+                waypoints.put(waypoint.getName(), waypoint.getPoint());
+            }
+        }
+
+        this.waypoints = Map.copyOf(waypoints);
+        HashMap<String, EntityPointsHandler> npcsPointsHandlers = new HashMap<>();
+        for (int index=0; index<NUMBER_OF_NPCS; index++) {
+            EntityPointsHandler newPointHandler = new EntityPointsHandler("npc", index + 1, this.waypoints);
+            // index + 1 because: first cycle index starts in 0 and first npc starts in 1
+            npcsPointsHandlers.put(newPointHandler.getId(), newPointHandler);
+
+        }
+
+        for (Level1Npcs npc : Level1Npcs.values()) {
+            StaticCar npcCar = npcsCars.get(npc);
+            this.npcs.add(
+                new Npc(npcsPointsHandlers.get(npc.getId()),
+                    Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
+                    new CarKey(npcCar.getKeycode()),
+                    npcCar
+                )
+            );
+        }
+
+
+        this.firstPhaseTimer = new Timer(10f); // Time when NPCs will start appearing and do their routine.
+        this.addTextLabel(
+            new TimerText(this.firstPhaseTimer)
+        );
+        this.firstPhaseTimer.start();
+    }
+
+    private static Level1Npcs getObjectiveNpc(StaticCar objectiveCar) {
+        Level1Npcs objectiveNpc = null;
+        final Level1Npcs selectedObjectiveNpc;
+        int objectiveParkingSlot = objectiveCar.getParkingSlotId();
+        for (Level1Npcs npc : Level1Npcs.values()) {
+            if (npc.getFirstParkingSlot() >= objectiveParkingSlot && objectiveParkingSlot <= npc.getLastParkingSlot()) {
+                objectiveNpc = npc;
+                break;
+            }
+        }
+        if (objectiveNpc != null) {
+            selectedObjectiveNpc = objectiveNpc;
+        } else {
+            throw new IllegalStateException("objective npc shouldn't be null");
+        }
+        return selectedObjectiveNpc;
     }
 
     private StaticCar findInteractableCar() {
@@ -119,6 +202,12 @@ public class Level1 extends Level {
     }
     @Override
     protected void updateLevel(float delta) {
+        this.firstPhaseTimer.updateTimeLeft(delta);
+
+        if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
+            this.addDrawables(this.npcs);
+        }
+
         StaticCar car = this.findInteractableCar();
 
         if (car == null) {
