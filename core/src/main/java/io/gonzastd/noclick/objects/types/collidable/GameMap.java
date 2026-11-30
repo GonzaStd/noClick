@@ -2,10 +2,10 @@ package io.gonzastd.noclick.objects.types.collidable;
 
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 
-public class Map extends Collidable {
+public class GameMap extends Collidable {
     private final OrthogonalTiledMapRenderer mapRenderer;
 
-    public Map(OrthogonalTiledMapRenderer mapRenderer, float startX, float startY, float spriteWidth, float spriteHeight, float boxWidth, float boxHeight) {
+    public GameMap(OrthogonalTiledMapRenderer mapRenderer, float startX, float startY, float spriteWidth, float spriteHeight, float boxWidth, float boxHeight) {
         super(startX, startY, spriteWidth, spriteHeight, boxWidth, boxHeight);
         this.mapRenderer = mapRenderer;
     }

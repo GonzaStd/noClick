@@ -98,7 +98,7 @@ public class StaticCar extends StaticEntity {
         plateMessage.setTextColor(Color.BLACK);
         plateMessage.centerPosition();
 
-        float x = plateMessage.getPosition().x;
+        float x = plateMessage.getCurrentPositionCopy().x;
         float y = Level1.ORIGINAL_VIRTUAL_HEIGHT - plateMessage.getBoxHeight();
         plateMessage.setPosition(x, y);
         return plateMessage;

@@ -61,7 +61,7 @@ public class Text extends Timerizable implements Drawable {
         this.textColor = textColor;
     }
 
-    public Vector2 getPosition() {
+    public Vector2 getCurrentPositionCopy() {
         return this.position.cpy();
     }
 

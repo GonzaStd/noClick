@@ -7,5 +7,5 @@ import com.badlogic.gdx.utils.Disposable;
 public interface Drawable extends Disposable {
     void draw(SpriteBatch batch);
     void setPosition(float x, float y);
-    Vector2 getPosition();
+    Vector2 getCurrentPositionCopy();
 }

@@ -32,7 +32,7 @@ public class Symbol extends Timerizable implements Drawable {
     }
 
     @Override
-    public Vector2 getPosition() {
+    public Vector2 getCurrentPositionCopy() {
         return this.position.cpy();
     }
 

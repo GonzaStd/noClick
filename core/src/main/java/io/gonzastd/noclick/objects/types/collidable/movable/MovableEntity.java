@@ -8,7 +8,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
-import io.gonzastd.noclick.objects.types.collidable.Map;
+import io.gonzastd.noclick.objects.types.collidable.GameMap;
 
 public abstract class MovableEntity extends Collidable {
     Rectangle bounds;
@@ -96,8 +96,8 @@ public abstract class MovableEntity extends Collidable {
         float traveledDistanceX = this.velocity.x * delta;
         float traveledDistanceY = this.velocity.y * delta;
 
-        float currentX = this.getPosition().x;
-        float currentY = this.getPosition().y;
+        float currentX = this.getCurrentPositionCopy().x;
+        float currentY = this.getCurrentPositionCopy().y;
 
         // --- Eje X ---
         boolean blockedX = false;
@@ -110,7 +110,7 @@ public abstract class MovableEntity extends Collidable {
                     blockedX = true;
                     break;
                 }
-                if (bounds.overlaps(other.getBounds()) && !(other instanceof Map)) {
+                if (bounds.overlaps(other.getBounds()) && !(other instanceof GameMap)) {
                     blockedX = true;
                     break;
                 }
@@ -123,21 +123,21 @@ public abstract class MovableEntity extends Collidable {
         // --- Eje Y ---
         boolean blockedY = false;
         if (traveledDistanceY != 0) {
-            this.setPosition(this.getPosition().x, currentY + traveledDistanceY);
+            this.setPosition(this.getCurrentPositionCopy().x, currentY + traveledDistanceY);
             for (int i = 0; i < collidables.size; i++) {
                 Collidable other = collidables.get(i);
                 if (other == this) continue;
-                if (other instanceof Map && !bounds.overlaps(other.getBounds())) {
+                if (other instanceof GameMap && !bounds.overlaps(other.getBounds())) {
                     blockedY = true;
                     break;
                 }
-                if (bounds.overlaps(other.getBounds()) && !(other instanceof Map)) {
+                if (bounds.overlaps(other.getBounds()) && !(other instanceof GameMap)) {
                     blockedY = true;
                     break;
                 }
             }
             if (blockedY) {
-                this.setPosition(this.getPosition().x, currentY); // reverse Y
+                this.setPosition(this.getCurrentPositionCopy().x, currentY); // reverse Y
             }
         }
 
@@ -161,7 +161,7 @@ public abstract class MovableEntity extends Collidable {
     }
 
     public void draw(SpriteBatch batch) {
-        batch.draw(this.getCurrentFrame(), this.getPosition().x, this.getPosition().y);
+        batch.draw(this.getCurrentFrame(), this.getCurrentPositionCopy().x, this.getCurrentPositionCopy().y);
     }
 
     public void move(float dx, float dy) {

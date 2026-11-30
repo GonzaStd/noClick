@@ -56,7 +56,7 @@ public class Level1 extends Level {
         this.popSound = Gdx.audio.newSound(Gdx.files.internal("sounds/pop.ogg"));
         this.addSound(this.popSound);
         int parkOffsetX = Constants.TILE_SIZE_IN_PIXELS * 8; // You can't go to the park that is 8 tiles long.
-        Map drawableMap = new Map(super.getMapRenderer(),
+        GameMap drawableMap = new GameMap(super.getMapRenderer(),
             - ((float) parkOffsetX / 2),
             Player.BOX_HEIGHT - 1,
             Level.ORIGINAL_VIRTUAL_WIDTH,
@@ -114,7 +114,7 @@ public class Level1 extends Level {
         return null;
     }
     @Override
-    protected void handleLevelInput() {
+    protected void updateLevel(float delta) {
         StaticCar car = this.findInteractableCar();
 
         if (car == null) {
@@ -143,11 +143,11 @@ public class Level1 extends Level {
         float symbolDistanceX = 14f;
 
         float symbolPositionX = 0;
-        float symbolPositionY = car.getPosition().y + (HeightOfPlatePortionOfCar);
+        float symbolPositionY = car.getCurrentPositionCopy().y + (HeightOfPlatePortionOfCar);
         if (car.getFacing() == Facing.LEFT){
-            symbolPositionX = car.getPosition().x - symbolDistanceX;
+            symbolPositionX = car.getCurrentPositionCopy().x - symbolDistanceX;
         } else if (car.getFacing() == Facing.RIGHT){
-            symbolPositionX = car.getPosition().x + symbolDistanceX + StaticCar.BOX_WIDTH;
+            symbolPositionX = car.getCurrentPositionCopy().x + symbolDistanceX + StaticCar.BOX_WIDTH;
         }
         Symbol newSymbol = new Symbol(UiTextureRegionsTable.EYE, symbolPositionX, symbolPositionY);
         newSymbol.setTimeLeft(2f);

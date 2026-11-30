@@ -231,24 +231,24 @@ abstract public class Level implements Disposable {
         this.hud.draw();
     }
 
-    protected abstract void handleLevelInput();
+    protected abstract void updateLevel(float delta);
 
     public void update(float delta) {
         if (Gdx.input.isKeyJustPressed(Input.Keys.M)){
             this.toggleMuteMusic();
         }
         this.player.handleInput();
-        this.handleLevelInput();
+        this.updateLevel(delta);
         this.updateMovableEntities(delta);
 
         float pixelsPerUnit = this.getPixelsPerUnit();
 
         float cameraX = Math.round(
-            this.player.getPosition().x * pixelsPerUnit
+            this.player.getCurrentPositionCopy().x * pixelsPerUnit
         ) / pixelsPerUnit;
 
         float cameraY = Math.round(
-            this.player.getPosition().y * pixelsPerUnit
+            this.player.getCurrentPositionCopy().y * pixelsPerUnit
         ) / pixelsPerUnit;
 
         this.camera.position.set(cameraX, cameraY, 0);

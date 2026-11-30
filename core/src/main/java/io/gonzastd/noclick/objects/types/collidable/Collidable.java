@@ -60,7 +60,7 @@ public abstract class Collidable implements Drawable, Disposable {
         this.bounds.setPosition(x + this.boundsOffsetX, y + this.boundsOffsetY);
     }
 
-    public Vector2 getPosition() {
+    public Vector2 getCurrentPositionCopy() {
         return this.position.cpy();
     }
 

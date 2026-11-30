@@ -43,7 +43,7 @@ public class StaticEntity extends Collidable {
 
     protected void syncSpritePosition(Sprite... sprites) {
         for (Sprite sprite : sprites) {
-            sprite.setPosition(this.getPosition().x, this.getPosition().y);
+            sprite.setPosition(this.getCurrentPositionCopy().x, this.getCurrentPositionCopy().y);
         }
     }
 
