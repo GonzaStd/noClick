@@ -106,7 +106,7 @@ public abstract class MovableEntity extends Collidable {
             for (int i = 0; i < collidables.size; i++) {
                 Collidable other = collidables.get(i);
                 if (other == this) continue;
-                if (other instanceof Map && !bounds.overlaps(other.getBounds())) {
+                if (other instanceof GameMap && !bounds.overlaps(other.getBounds())) {
                     blockedX = true;
                     break;
                 }
