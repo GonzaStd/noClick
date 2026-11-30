@@ -19,7 +19,7 @@ import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.global.Player;
 import io.gonzastd.noclick.objects.attributes.Facing;
-import io.gonzastd.noclick.objects.types.collidable.Map;
+import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.ui.Symbol;
 import jdk.jshell.execution.Util;
 
