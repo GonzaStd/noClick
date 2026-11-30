@@ -1,4 +1,9 @@
 package io.gonzastd.noclick.noclick;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import io.gonzastd.noclick.objects.global.EntityPointsHandler;
+
 import java.util.Random;
 
 public class Utilities {
