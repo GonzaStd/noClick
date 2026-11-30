@@ -12,6 +12,56 @@ public class Utilities {
         return n <= min || n >= max;
     }
 
+    public static boolean ObjectsCloseInRadius(Vector2 firstObjectCenter, Vector2 secondObjectCenter, float radiusDistance) {
+        return firstObjectCenter.dst(secondObjectCenter) <= radiusDistance;
+        // Answers: is secondObject inside the provided radius of distance from firstObject ?
+    }
+
+    public static boolean ObjectsCloseInAxis(Vector2 firstObjectCenter,
+                                             Vector2 secondObjectCenter,
+                                             float radiusDistance,
+                                             Character axisChar,
+                                             Rectangle secondObjectBox) {
+        boolean isFirstObjCloseToSecond;
+        boolean isFirstObjBetweenSecondOne;
+
+        switch (axisChar) {
+            case 'x' :
+                boolean isCloseInX = Math.abs(firstObjectCenter.x - secondObjectCenter.x) <= radiusDistance;
+                isFirstObjBetweenSecondOne = Math.abs(firstObjectCenter.y - secondObjectCenter.y) <= secondObjectBox.getHeight()/2;
+                isFirstObjCloseToSecond = isCloseInX && isFirstObjBetweenSecondOne;
+                break;
+            case 'y':
+                boolean isCloseInY = Math.abs(firstObjectCenter.y - secondObjectCenter.y) <= radiusDistance;
+                isFirstObjBetweenSecondOne = Math.abs(firstObjectCenter.x - secondObjectCenter.x) <= secondObjectBox.getWidth()/2;
+                isFirstObjCloseToSecond = isCloseInY && isFirstObjBetweenSecondOne;
+                break;
+            default:
+                throw new IllegalArgumentException("Character \"" + axisChar + "is not an axis. Use \"x\" or \"y\".");
+        }
+
+        return isFirstObjCloseToSecond;
+        // Answers: is secondObject inside the provided radius of distance from firstObject in the axisChar axis ?
+        // and: is it between the
+    }
+
+    public static boolean ObjectsCloseInAxis(Vector2 firstObjectCenter,
+                                             Vector2 secondObjectCenter,
+                                             float radiusDistance,
+                                             Character axisChar) {
+        boolean isFirstObjCloseToSecond;
+
+        isFirstObjCloseToSecond = switch (axisChar) {
+            case 'x' -> Math.abs(firstObjectCenter.x - secondObjectCenter.x) <= radiusDistance;
+            case 'y' -> Math.abs(firstObjectCenter.y - secondObjectCenter.y) <= radiusDistance;
+            default ->
+                throw new IllegalArgumentException("Character \"" + axisChar + "is not an axis. Use \"x\" or \"y\".");
+        };
+
+        return isFirstObjCloseToSecond;
+        // Answers: is secondObject inside the provided radius of distance from firstObject in the axisChar axis ?
+    }
+
     public char genRandomLetter() {
         char[] letters = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 

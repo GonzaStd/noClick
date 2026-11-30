@@ -105,9 +105,13 @@ public class Level1 extends Level {
     }
 
     private StaticCar findInteractableCar() {
-        for (StaticCar car : this.cars) {
-            if (this.player.hasObjectCloseInAxis(
-                car, CAR_PLATE_INTERACTION_RADIUS_DISTANCE, 'x')) {
+        for (StaticCar car : this.cars.values()) {
+            if (Utilities.ObjectsCloseInAxis(
+                this.player.getCenterCopy(),
+                car.getCenterCopy(),
+                CAR_PLATE_INTERACTION_RADIUS_DISTANCE,
+                'x',
+                car.getBounds())) {
                 return car;
             }
         }
