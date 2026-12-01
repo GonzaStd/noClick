@@ -1,10 +1,8 @@
 package io.gonzastd.noclick.noclick;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -15,26 +13,18 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
-import io.gonzastd.noclick.levels.labels.InteractText;
-import io.gonzastd.noclick.levels.labels.ObjectiveText;
-import io.gonzastd.noclick.levels.labels.TextLabel;
+import io.gonzastd.noclick.levels.labels.*;
 import io.gonzastd.noclick.scenes.LabelConfig;
 
 import java.util.*;
 
 public class GameHud implements Disposable {
-    private final Drawable defaultLabelBackground;
     private final Texture blackBackgroundTexture;
-    private final BitmapFont objectivesFont;
-    private final BitmapFont interactionsFont;
-    private final Label.LabelStyle objectivesStyle;
-    private final Label.LabelStyle interactionsStyle;
-
     private final OrthographicCamera camera;
     private final ScalingViewport viewport;
     private final SpriteBatch batch;
     private final Stage stage;
-    private final Map<Class<? extends TextLabel>, LabelConfig> labelTypeConfig;
+    private final Map<Class<? extends TextLabel>, LabelConfig> labelTypes;
 
     private final Level currentLevel;
 
@@ -46,14 +36,9 @@ public class GameHud implements Disposable {
         this.blackBackgroundTexture = new Texture(blackPixel);
         blackPixel.dispose();
 
-        this.defaultLabelBackground = new TextureRegionDrawable(
+        Drawable defaultLabelBackground = new TextureRegionDrawable(
             new TextureRegion(this.blackBackgroundTexture)
         );
-
-        this.objectivesFont = new BitmapFont();
-        this.interactionsFont = new BitmapFont();
-        this.objectivesStyle = new Label.LabelStyle(this.objectivesFont, Color.ORANGE);
-        this.interactionsStyle = new Label.LabelStyle(this.interactionsFont, Color.WHITE);
 
         this.camera = new OrthographicCamera();
         this.viewport = new ScalingViewport(
@@ -63,7 +48,7 @@ public class GameHud implements Disposable {
             this.camera
         );
         this.batch = new SpriteBatch();
-        this.labelTypeConfig = new LinkedHashMap<>();
+        this.labelTypes = new LinkedHashMap<>();
         this.stage = new Stage(this.viewport, this.batch);
 
 
@@ -71,34 +56,31 @@ public class GameHud implements Disposable {
         rootTable.setFillParent(true);
         rootTable.top().left();
 
-        Table objectivesTable = new Table();
-        objectivesTable.top();
-        objectivesTable.defaults().expandX().padTop(10).padLeft(10).left().row();
-        LabelConfig objectivesConfig = new LabelConfig(objectivesTable, this.objectivesStyle);
-        this.labelTypeConfig.put(ObjectiveText.class, objectivesConfig);
+        LabelTypes[] labelTypes = LabelTypes.values();
+        for (int i=0; i<labelTypes.length; i++) {
+            LabelTypes labelType = labelTypes[i];
+            Table labelTable = new Table();
+            labelTable.top();
+            if (i != 0) {
+                labelTable.defaults().expandX().padLeft(10).left();
+            } else {
+                labelTable.defaults().expandX().padTop(10).padLeft(10).left().row(); // Only first one in list.
+            }
 
-        Table interactionsTable = new Table();
-        interactionsTable.top();
-        interactionsTable.defaults().expandX().padLeft(10).left();
-        LabelConfig interactionsConfig = new LabelConfig(interactionsTable, this.interactionsStyle);
-        this.labelTypeConfig.put(InteractText.class, interactionsConfig);
-        List<LabelConfig> labelConfigs = new ArrayList<>(this.labelTypeConfig.values());
-
-        for (int i=0; i<labelConfigs.size(); i++) {
-            LabelConfig labelConfig = labelConfigs.get(i);
-            labelConfig.getStyle().background = this.defaultLabelBackground;
-            if (i<labelConfigs.size() - 1) {
+            labelType.getStyle().background = defaultLabelBackground;
+            LabelConfig labelConfig = new LabelConfig(labelTable, labelType.getStyle());
+            if (i != labelTypes.length - 1) {
                 rootTable.add(labelConfig.getTable()).left().row();
             } else {
                 rootTable.add(labelConfig.getTable()).left();
             }
+            this.labelTypes.put(labelType.getTextLabelChildClass(), labelConfig);
         }
         this.stage.addActor(rootTable);
-
     }
 
     public <T extends TextLabel> void updateLabelsTable(Class<T> labelClass) {
-        LabelConfig labelConfig = this.labelTypeConfig.get(labelClass);
+        LabelConfig labelConfig = this.labelTypes.get(labelClass);
         Table table = labelConfig.getTable();
         if (table.hasChildren()) {
             table.clearChildren();
