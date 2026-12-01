@@ -108,8 +108,10 @@ public class GameHud implements Disposable {
     public void dispose() {
         this.stage.dispose();
         this.batch.dispose();
-        this.objectivesFont.dispose();
-        this.interactionsFont.dispose();
+        ArrayList<LabelConfig> labelConfigs = new ArrayList<>(this.labelTypes.values());
+        for (LabelConfig config : labelConfigs) {
+            config.getStyle().font.dispose();
+        }
         this.blackBackgroundTexture.dispose();
     }
 
