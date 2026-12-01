@@ -174,7 +174,8 @@ public class Level1 extends Level {
         final Level1Npcs selectedObjectiveNpc;
         int objectiveParkingSlot = objectiveCar.getParkingSlotId();
         for (Level1Npcs npc : Level1Npcs.values()) {
-            if (npc.getFirstParkingSlot() >= objectiveParkingSlot && objectiveParkingSlot <= npc.getLastParkingSlot()) {
+            if (objectiveParkingSlot >= npc.getFirstParkingSlot()
+                && objectiveParkingSlot <= npc.getLastParkingSlot()) {
                 objectiveNpc = npc;
                 break;
             }
