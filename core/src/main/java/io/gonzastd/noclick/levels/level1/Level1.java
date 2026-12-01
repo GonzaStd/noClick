@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.Array;
 import io.gonzastd.noclick.assets.ui.UiTextureRegionsTable;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.labels.InteractText;
+import io.gonzastd.noclick.levels.labels.LabelTypes;
 import io.gonzastd.noclick.levels.labels.ObjectiveText;
 import io.gonzastd.noclick.levels.labels.TimerText;
 import io.gonzastd.noclick.noclick.Constants;
@@ -162,7 +163,8 @@ public class Level1 extends Level {
         }
 
 
-        this.firstPhaseTimer = new Timer(10f); // Time when NPCs will start appearing and do their routine.
+        this.firstPhaseTimer = new Timer(11f); // Time when NPCs will start appearing and do their routine.
+        this.firstPhaseTimer.start();
         this.addTextLabel(
             new TimerText(this.firstPhaseTimer)
         );
@@ -204,6 +206,7 @@ public class Level1 extends Level {
     @Override
     protected void updateLevel(float delta) {
         this.firstPhaseTimer.updateTimeLeft(delta);
+        this.hud.updateLabelsTable(LabelTypes.TIMER.getTextLabelChildClass());
 
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
             this.addDrawables(this.npcs);
