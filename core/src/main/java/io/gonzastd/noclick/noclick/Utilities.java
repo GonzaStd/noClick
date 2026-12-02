@@ -2,7 +2,7 @@ package io.gonzastd.noclick.noclick;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import io.gonzastd.noclick.objects.global.EntityPointsHandler;
+import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
 
 import java.util.Random;
 
@@ -15,16 +15,6 @@ public class Utilities {
 
     public static boolean isInClosedInterval(int n, int min, int max){ // n ∈ [min, max] ? true/false
         return n <= min || n >= max;
-    }
-
-    public static EntityPointsHandler getPointHandler(Array<EntityPointsHandler> pointsHandlers, String wantedId) {
-        for (EntityPointsHandler handler : pointsHandlers) {
-            if ( handler.getId().equals(wantedId) ) {
-                return handler;
-            }
-        }
-
-        throw new IllegalArgumentException("Handler with id: \"" + wantedId + "\" does not exist.");
     }
 
     public static boolean ObjectsCloseInRadius(Vector2 firstObjectCenter, Vector2 secondObjectCenter, float radiusDistance) {
