@@ -22,17 +22,19 @@ public class Npc extends MovableEntity {
 
     public static final float ARRIVAL_MINIMAL_DISTANCE = 2.0f;
 
-    private Array<Vector2> waypointsPath; // queue of waypoints
+    private final Array<Vector2> waypointsPath;
+    private final Vector2 spawnPosition;
     private int currentWaypointIndex = 0;
     private float waitingTimeForReturn;
     private boolean returningToSpawn;
+    private boolean waitingToReturn;
 
-    private Actionable object;
+    private final Actionable object;
 
-    public Npc(EntityPointsHandler pointsHandler, float waitingTimeForReturn, Actionable object, Object dependency) {
+    public Npc(Vector2 spawnPosition, Array<Vector2> waypointsPath, float waitingTimeForReturn, Actionable object, Object dependency) {
         super(
-            pointsHandler.getSpawnPosition().x,
-            pointsHandler.getSpawnPosition().y,
+            spawnPosition.x,
+            spawnPosition.y,
             60f,
             "sprites/character_base_16x16.png",
             (float) Npc.SPRITE_WIDTH,
@@ -44,7 +46,8 @@ public class Npc extends MovableEntity {
             Npc.FRAMES_PER_MOVE,
             Npc.MOVE_FRAME_DURATION
         );
-
+        this.waypointsPath = waypointsPath;
+        this.spawnPosition = spawnPosition;
         this.waitingTimeForReturn = waitingTimeForReturn;
         this.object = object;
         if (object instanceof Positionable) {
@@ -58,44 +61,47 @@ public class Npc extends MovableEntity {
     public void handleMovement(float delta) {
         if (this.waypointsPath.size == 0) return;
 
-        Vector2 pendingWaypointPosition = this.waypointsPath.get(this.currentWaypointIndex);
+        if (this.waitingToReturn) {
+            this.waitingTimeForReturn -= delta;
+            if (this.waitingTimeForReturn > 0) {
+                this.stop();
+                return;
+            }
 
-        float distanceToWaypoint = this.getCurrentPositionCopy().dst(pendingWaypointPosition);
+            this.waitingToReturn = false;
+            this.object.action();
+            this.currentWaypointIndex = this.waypointsPath.size - 2; // because - 1 would be last index (where it is right now)
+        }
 
-        if (distanceToWaypoint <= ARRIVAL_MINIMAL_DISTANCE){
-            this.stop(); // Arrived.
+        Vector2 target = this.returningToSpawn && this.currentWaypointIndex < 0
+            ? this.spawnPosition
+            : this.waypointsPath.get(this.currentWaypointIndex);
+
+        if (this.getCurrentPositionCopy().dst(target) <= ARRIVAL_MINIMAL_DISTANCE) {
+            this.stop();
+            this.setPosition(target.x, target.y);
 
             if (!this.returningToSpawn) {
-                if (this.currentWaypointIndex == this.waypointsPath.size) {
-                    // This waypoint was the last one
+                if (this.currentWaypointIndex < this.waypointsPath.size - 1) {
+                    this.currentWaypointIndex++;
+                } else {
                     this.returningToSpawn = true;
-                    this.currentWaypointIndex = this.waypointsPath.size - 1;
+                    this.waitingToReturn = true;
 
-                    //if (this.object.isActionTogglable()) {
-                    //    this.object.action(); // Activate on arrival
-                    //}
-
-                    if(this.waitingTimeForReturn > 0) {
-                        this.waitingTimeForReturn -= delta;
+                    if (this.object.isActionTogglable()) {
+                        this.object.action();
                     }
-
-                    //this.object.action(); // Activate after waiting if not togglable, Deactivate after waiting if togglable
                 }
-                this.currentWaypointIndex++;
-            } else {
-                // Returning to spawn
+            } else if (this.currentWaypointIndex >= 0) {
                 this.currentWaypointIndex--;
-                if (this.currentWaypointIndex < 0) {
-                    this.dispose();
-                    this.waypointsPath.clear();
-                    return;
-                }
+            } else {
+                this.dispose();
+                this.waypointsPath.clear();
             }
             return;
         }
 
-        Vector2 directionToWaypoint = pendingWaypointPosition.cpy().sub(this.getCurrentPositionCopy());
-        // waypointPos - thisPos = distance in X and Y to the waypoint
-        this.move(directionToWaypoint.x, directionToWaypoint.y);
+        Vector2 direction = target.cpy().sub(this.getCurrentPositionCopy());
+        this.move(direction.x, direction.y);
     }
 }
