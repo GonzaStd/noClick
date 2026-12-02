@@ -49,4 +49,17 @@ public class WaypointsHandler {
         return waypoints.get(waypointId);
     }
 
+    public static Array<Vector2> concatenateEntitiesSteps(
+        Map<String, Vector2> waypoints,
+        WaypointEntityBuilder... entities
+    ) {
+        Array<Vector2> fullPath = new Array<>();
+        for (WaypointEntityBuilder entity : entities) {
+            fullPath.addAll(WaypointsHandler.getAllSteps(entity, waypoints));
+
+        }
+        return fullPath;
+        // Returns one path of concatenated steps, from all provided entities.
+    }
+
 }
