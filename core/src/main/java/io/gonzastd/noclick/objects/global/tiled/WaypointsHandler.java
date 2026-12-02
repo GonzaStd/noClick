@@ -4,7 +4,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import java.util.Map;
-import java.util.Vector;
 
 public class WaypointsHandler {
     private WaypointsHandler() {
