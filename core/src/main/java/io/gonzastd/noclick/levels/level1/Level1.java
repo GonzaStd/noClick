@@ -209,8 +209,15 @@ public class Level1 extends Level {
         this.hud.updateLabelsTable(LabelTypes.TIMER.getTextLabelChildClass());
 
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
-            this.addDrawables(this.npcs);
+            this.addCollidables(this.npcs);
+            this.hasFirstPhaseStarted = true;
         }
+        if (this.hasFirstPhaseStarted) {
+            for (Npc npc : this.npcs) {
+                npc.handleMovement(delta);
+            }
+        }
+
 
         StaticCar car = this.findInteractableCar();
 
