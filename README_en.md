@@ -18,9 +18,20 @@ The player must analyze situations, make decisions, and apply real concepts with
 
 The current version is a playable prototype: its first level is a parking lot where the player must find a car by its license plate. It includes a menu and gameplay screen, character movement and animation, a map with collisions, an objective and prompts in the HUD, interaction to view plates, music, and sound effects. Some menu options are placeholders, and progress is not saved.
 
-## Gameplay Video
+## Controls
+
+- **Menu:** use the mouse to select options.
+- **Move the character:** `W` (up), `A` (left), `S` (down), and `D` (right).
+- **View a car's license plate:** press `E` while nearby.
+- **Mute or unmute the music:** `M`.
+- **Return to the menu:** `Esc`.
+
+## Gameplay Video (2.0.0 Unreleased)
 
 [![Watch noClick on YouTube](https://img.youtube.com/vi/7QO27DjLKEA/0.jpg)](https://youtu.be/7QO27DjLKEA)
+
+> [!NOTE]
+> Unfortunately the video was made in Spanish and has horrible audio.
 
 # Main Technologies
 

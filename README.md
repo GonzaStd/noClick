@@ -18,9 +18,20 @@ El jugador deberá analizar situaciones, tomar decisiones y aplicar los concepto
 
 La versión actual es un prototipo jugable: el primer nivel es un estacionamiento donde el jugador debe encontrar un auto por su patente. Incluye menú y pantalla de juego, movimiento y animación del personaje, mapa con colisiones, objetivo e indicaciones en el HUD, interacción para ver patentes, música y efectos de sonido. Algunas opciones del menú aún son marcadores de posición y no se guarda el progreso.
 
-## Video de presentación
+## Controles
+
+- **Menú:** usá el mouse para seleccionar las opciones.
+- **Mover al personaje:** `W` (arriba), `A` (izquierda), `S` (abajo) y `D` (derecha).
+- **Ver la patente de un auto:** `E` cuando estés cerca.
+- **Activar o silenciar la música:** `M`.
+- **Volver al menú:** `Esc`.
+
+## Video de presentación (2.0.0 Unreleased)
 
 [![Ver video de noClick en YouTube](https://img.youtube.com/vi/7QO27DjLKEA/0.jpg)](https://youtu.be/7QO27DjLKEA)
+
+> [!NOTE]
+> Desafortunadamente el video tiene un audio horrible.
 
 # Tecnologías Principales
 
