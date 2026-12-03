@@ -44,6 +44,21 @@ La versión actual es un prototipo jugable: el primer nivel es un estacionamient
 [Propuesta completa](https://github.com/GonzaStd/noClick/wiki/Propuesta-%5BES%5D) en la Wiki de Github
 
 # Como descargar y ejecutar el proyecto
+
+## Ejecutar el `.jar` publicado
+
+Con Java 21 instalado, ejecutá el comando correspondiente en una terminal. Descarga el archivo en la carpeta actual y luego inicia el juego.
+
+**Bash:**
+```bash
+curl -fL "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.2.x.jar" -o noClick-0.2.x.jar && java -jar noClick-0.2.x.jar
+```
+
+**PowerShell:**
+```powershell
+Invoke-WebRequest -Uri "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.2.x.jar" -OutFile "noClick-0.2.x.jar"; if ($?) { java -jar .\noClick-0.2.x.jar }
+```
+
 ## Windows (x64)
 
 > [!NOTE]
