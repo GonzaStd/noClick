@@ -28,6 +28,7 @@ public class Npc extends MovableEntity {
     private float waitingTimeForReturn;
     private boolean returningToSpawn;
     private boolean waitingToReturn;
+    private boolean finished;
 
     private final Actionable object;
 
@@ -59,6 +60,7 @@ public class Npc extends MovableEntity {
     }
 
     public void handleMovement(float delta) {
+        if (this.finished) return;
         if (this.waypointsPath.size == 0) return;
 
         if (this.waitingToReturn) {
@@ -95,13 +97,16 @@ public class Npc extends MovableEntity {
             } else if (this.currentWaypointIndex >= 0) {
                 this.currentWaypointIndex--;
             } else {
-                this.dispose();
-                this.waypointsPath.clear();
+                this.finished = true;
             }
             return;
         }
 
         Vector2 direction = target.cpy().sub(this.getCurrentPositionCopy());
         this.move(direction.x, direction.y);
+    }
+
+    public boolean isFinished() {
+        return this.finished;
     }
 }

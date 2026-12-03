@@ -231,8 +231,13 @@ public class Level1 extends Level {
             this.hasFirstPhaseStarted = true;
         }
         if (this.hasFirstPhaseStarted) {
-            for (Npc npc : this.npcs) {
+            for (int i = this.npcs.size - 1; i >= 0; i--) {
+                Npc npc = this.npcs.get(i);
                 npc.handleMovement(delta);
+                if (npc.isFinished()) {
+                    this.removeCollidable(npc);
+                    this.npcs.removeIndex(i);
+                }
             }
         }
 

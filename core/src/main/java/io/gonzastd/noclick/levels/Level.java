@@ -148,6 +148,13 @@ abstract public class Level implements Disposable {
         }
     }
 
+    protected void removeCollidable(Collidable collidable) {
+        if (collidable != null && this.collidables.removeValue(collidable, true)) {
+            this.drawables.removeValue(collidable, true);
+            collidable.dispose();
+        }
+    }
+
     protected void addCollidables(Array<? extends Collidable> drawables) {
         if (drawables != null) {
             for (int i = 0; i < drawables.size; i++) {
