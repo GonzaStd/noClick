@@ -23,6 +23,9 @@ import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.global.*;
 import io.gonzastd.noclick.objects.attributes.Facing;
+import io.gonzastd.noclick.objects.global.tiled.WaypointEntityBuilder;
+import io.gonzastd.noclick.objects.global.tiled.WaypointEntityName;
+import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.ui.Symbol;
 
@@ -34,7 +37,6 @@ import java.util.Set;
 public class Level1 extends Level {
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
-    public static int NUMBER_OF_NPCS = 4;
     public static float WAITING_TIME_FOR_RETURN_OF_NPCS = 3f;
     private final Utilities utilities = new Utilities();
     private Sound popSound;
@@ -143,18 +145,34 @@ public class Level1 extends Level {
         }
 
         this.waypoints = Map.copyOf(waypoints);
-        HashMap<String, EntityPointsHandler> npcsPointsHandlers = new HashMap<>();
-        for (int index=0; index<NUMBER_OF_NPCS; index++) {
-            EntityPointsHandler newPointHandler = new EntityPointsHandler("npc", index + 1, this.waypoints);
-            // index + 1 because: first cycle index starts in 0 and first npc starts in 1
-            npcsPointsHandlers.put(newPointHandler.getId(), newPointHandler);
-
-        }
 
         for (Level1Npcs npc : Level1Npcs.values()) {
             StaticCar npcCar = npcsCars.get(npc);
+            WaypointEntityBuilder npcWaypointEntity = new WaypointEntityBuilder(
+                WaypointEntityName.NPC,
+                npc.getNumber()
+            );
+
+            WaypointEntityBuilder npcCarWaypointEntity = new WaypointEntityBuilder(
+                WaypointEntityName.STATIC_CAR,
+                npcCar.getParkingSlotId()
+            );
+
+            Array<Vector2> npcPath = WaypointsHandler.concatenateEntitiesSteps(
+                this.waypoints,
+                npcWaypointEntity,
+                npcCarWaypointEntity
+            );
+
+            Vector2 npcSpawn = WaypointsHandler.getSpawnPosition(
+                npcWaypointEntity,
+                this.waypoints
+            );
+
             this.npcs.add(
-                new Npc(npcsPointsHandlers.get(npc.getId()),
+                new Npc(
+                    npcSpawn,
+                    npcPath,
                     Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
                     new CarKey(npcCar.getKeycode()),
                     npcCar
