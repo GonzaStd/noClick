@@ -2,8 +2,8 @@ package io.gonzastd.noclick.levels.level1;
 
 public enum Level1Npcs {
     NPC1(1, 1, 4),
-    NPC2(2, 5, 10),
-    NPC3(3, 11, 14),
+    NPC2(2, 11, 14),
+    NPC3(3, 5, 10),
     NPC4(4, 15, 20);
 
     private final int number;
