@@ -16,9 +16,24 @@ This game aims to teach technical and realistic concepts in the friendliest way 
 
 The player must analyze situations, make decisions, and apply real concepts within scenarios inspired by reality, with penetration testing and social engineering.
 
+## Features
+
+- Menu to start a game or exit, and a gameplay screen that manages music when pausing and resuming.
+- Player movement and animation, with map collisions.
+- Cars generated with varying colors and plates; one is randomly selected as the objective in each game, and its plate is shown in the HUD.
+- Contextual prompts to interact with nearby cars and view their plates.
+- Music with a mute option, and sound effects when viewing plates.
+- Extensible level structure, ready for additional levels.
+- Desktop game requiring Java 21.
+
+### Changes since 0.2.0
+
+- NPCs follow routes to their cars and operate their keys during their routines.
+- A HUD timer shows when the NPC routines begin.
+
 ## Current Prototype Status
 
-The current version is a playable prototype: its first level is a parking lot where the player must find a car by its license plate. It includes a menu and gameplay screen, character movement and animation, a map with collisions, an objective and prompts in the HUD, interaction to view plates, music, and sound effects. Some menu options are placeholders, and progress is not saved.
+The first level is a parking lot where the player must find a car by its license plate. Some menu options are placeholders, and progress is not saved.
 
 ## Controls
 

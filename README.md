@@ -16,9 +16,24 @@ Este juego busca enseñar conceptos técnicos y realistas de la forma más amiga
 
 El jugador deberá analizar situaciones, tomar decisiones y aplicar los conceptos reales dentro de escenarios inspirados en la realidad, con pruebas de penetración e ingeniería social.
 
+## Características
+
+- Menú para iniciar una partida o salir, y pantalla de juego con gestión de la música al pausar y reanudar.
+- Movimiento y animación del jugador, con colisiones en el mapa.
+- Autos generados con colores y patentes variables; en cada partida se selecciona uno al azar como objetivo y su patente aparece en el HUD.
+- Indicaciones contextuales para interactuar con autos cercanos y consultar sus patentes.
+- Música con opción para silenciarla y efectos de sonido al consultar patentes.
+- Estructura de niveles extensible, preparada para agregar más niveles.
+- Juego de escritorio que requiere Java 21.
+
+### Cambios desde 0.2.0
+
+- NPCs recorren rutas hasta sus autos y accionan sus llaves durante sus rutinas.
+- Un temporizador en el HUD indica cuándo comienzan las rutinas de los NPCs.
+
 ## Estado actual del prototipo
 
-La versión actual es un prototipo jugable: el primer nivel es un estacionamiento donde el jugador debe encontrar un auto por su patente. Incluye menú y pantalla de juego, movimiento y animación del personaje, mapa con colisiones, objetivo e indicaciones en el HUD, interacción para ver patentes, música y efectos de sonido. Algunas opciones del menú aún son marcadores de posición y no se guarda el progreso.
+El primer nivel es un estacionamiento donde el jugador debe encontrar un auto por su patente. Algunas opciones del menú aún son marcadores de posición y no se guarda el progreso.
 
 ## Controles
 
