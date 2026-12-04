@@ -2,6 +2,8 @@
 > See English version [here](README_en.md)
 
 # noClick 
+![noClick-logo](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/noClick-logo-small.jpeg)
+
 *Zero Clicks. Full access.*
 
 # Desarrollador
