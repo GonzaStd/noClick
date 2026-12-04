@@ -61,16 +61,18 @@ curl -fL "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.
 Invoke-WebRequest -Uri "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.2.x.jar" -OutFile "noClick-0.2.x.jar"; if ($?) { java -jar .\noClick-0.2.x.jar }
 ```
 
-## Windows (x64)
+## Compilar desde el código fuente
+
+### Windows (x64)
 
 > [!NOTE]
 > Para abrir una terminal en Windows basta con hacer click derecho en el explorador y luego click en "Abrir en terminal".
 > Deberías ver algo similar a esto: `PS C:\ruta\a\carpeta>`.
 
-### 1. Descargar proyecto
+#### 1. Descargar proyecto
 Realizar alguna de las dos siguientes opciones:
 
-#### 1.1 Descargar e instalar Git
+##### 1.1 Descargar e instalar Git
 
 1. Descargar el `Git-{version}-64-bit.exe` de la [latest release](https://github.com/git-for-windows/git/releases/latest) del repositorio oficial de git para windows (github.com/git-for-windows/git).
 2. Hacer doble click y seguir los [pasos de instalación](https://www.youtube.com/watch?v=4sw0ROVaoQ0) (es intuitivo, no es necesario ver el link del hipervínculo)
@@ -78,20 +80,20 @@ Realizar alguna de las dos siguientes opciones:
 4. Una vez la terminal en la carpeta destino, ejecutá el siguiente comando: `git clone https://github.com/GonzaStd/noClick` y presioná enter, para clonar este repositorio en la misma carpeta.
 
 
-#### 1.2 Descargar y descomprimir .zip
+##### 1.2 Descargar y descomprimir .zip
 
 1. En la parte superior del repositorio hay un boton desplegable verde que dice "Code". Hacé click en él. 
 2. Hacé click en la última opción que dice "Download ZIP" o "Descargar ZIP".
 3. Hacé click derecho en el `.zip` que descargaste y seleccioná "Descomprimir en `\noClick`", o algo similar.
 
-### 2. Descargar e instalar dependencias y ejecutar proyecto
-#### 2.1 Descargar e instalar Java
+#### 2. Descargar e instalar dependencias y ejecutar proyecto
+##### 2.1 Descargar e instalar Java
 Descargá el [Kit de Desarrollo de Java 21](https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe) y seguí las [instrucciones para instalarlo](https://www.youtube.com/watch?v=i7JWf6Os8rI).
 
-#### 2.2 Abrir terminal
+##### 2.2 Abrir terminal
 Es necesario abrir una terminal (cmd o powershell) en la carpeta raíz del repositorio local. Deberías ver algo similar a esto: `PS C:\Users\<USUARIO>\Documents\noClick>`.
 
-#### 2.3 Ejecutar proyecto con gradlew
+##### 2.3 Ejecutar proyecto con gradlew
 Ejecutar en la terminal una gradlew task con el siguiente comando `gradlew.bat lwjgl3:run`, el mismo compila y ejecuta el proyecto.
 
 # Registro de cambios
