@@ -18,6 +18,7 @@ import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.GameHud;
 import io.gonzastd.noclick.objects.types.Timerizable;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
+import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.global.Player;
 import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
@@ -228,9 +229,27 @@ abstract public class Level implements Disposable {
 
         this.batch.setProjectionMatrix(this.camera.combined);
         this.batch.begin();
-        for (int i = 0; i < this.drawables.size; i++) {
-            Drawable drawable = this.drawables.get(i);
-            drawable.draw(this.batch);
+
+        Array<Collidable> depthSortedCollidables = new Array<>();
+        for (Drawable drawable : this.drawables) {
+            if (drawable instanceof GameMap) {
+                drawable.draw(this.batch);
+            } else if (drawable instanceof Collidable collidable) {
+                depthSortedCollidables.add(collidable);
+            }
+        }
+
+        depthSortedCollidables.sort((first, second) ->
+            Float.compare(second.getBounds().y, first.getBounds().y)
+        );
+        for (Collidable collidable : depthSortedCollidables) {
+            collidable.draw(this.batch);
+        }
+
+        for (Drawable drawable : this.drawables) {
+            if (!(drawable instanceof Collidable)) {
+                drawable.draw(this.batch);
+            }
         }
 
         this.batch.end();
