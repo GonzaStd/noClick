@@ -45,7 +45,6 @@ public class Level1 extends Level {
     private Sound popSound;
     private final MapLayer parkingSlotsLayer;
     private final MapLayer waypointsLayer;
-    private final MapLayer collidablesLayer;
     private static final Color[] CAR_COLORS = {
         Color.RED,
         Color.BLUE,
@@ -67,7 +66,6 @@ public class Level1 extends Level {
         TiledMap map = super.getMap();
         this.parkingSlotsLayer = map.getLayers().get("parkingSlots");
         this.waypointsLayer = map.getLayers().get("waypoints");
-        this.collidablesLayer = map.getLayers().get("collidables");
         this.npcs = new Array<>();
     }
 
@@ -86,14 +84,6 @@ public class Level1 extends Level {
             Level.ORIGINAL_VIRTUAL_HEIGHT - Player.BOX_HEIGHT * 2
         );
         super.addCollidable(drawableMap);
-
-        MapObjects collidableObjects = this.collidablesLayer.getObjects();
-        for (MapObject collidableObject : collidableObjects) {
-            if (collidableObject instanceof PolygonMapObject) {
-                Polygon collidablePolygon = ((PolygonMapObject) collidableObject).getPolygon();
-                this.addDrawable(Utilities.buildDrawablePolygon(Color.LIME, collidablePolygon));
-            }
-        }
 
 
         HashMap<Integer, StaticCar> cars = new HashMap<>();
