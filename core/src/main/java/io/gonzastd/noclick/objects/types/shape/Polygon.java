@@ -64,4 +64,9 @@ public class Polygon extends Shape {
     public Shape2D getShape2D() {
         return this.polygon;
     }
+
+    @Override
+    public void dispose() {
+
+    }
 }

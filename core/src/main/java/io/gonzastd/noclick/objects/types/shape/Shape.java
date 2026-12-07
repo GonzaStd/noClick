@@ -9,12 +9,7 @@ import io.gonzastd.noclick.objects.types.Drawable;
 public abstract class Shape implements Drawable {
     Texture texture;
 
-    public void dispose() {
-        if (this.texture == null) throw new IllegalStateException("texture shouldn't be null");
-        this.texture.dispose();
-    }
-
-    static Texture buildColoredPixelTexture(Color color) {
+    public static Texture buildColoredPixelTexture(Color color) {
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(color);
         pixmap.fill();
@@ -23,7 +18,7 @@ public abstract class Shape implements Drawable {
         return pixelTexture;
     }
 
-    static Texture buildFilledCircleTexture(float radius) {
+    public static Texture buildFilledCircleTexture(float radius) {
         Pixmap pixmap = new Pixmap((int)(radius * 2), (int)(radius * 2), Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
         pixmap.fillCircle((int) radius, (int) radius, (int) radius);
