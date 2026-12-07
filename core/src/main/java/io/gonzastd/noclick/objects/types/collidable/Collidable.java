@@ -1,8 +1,5 @@
 package io.gonzastd.noclick.objects.types.collidable;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -22,8 +19,6 @@ public abstract class Collidable implements Drawable, Disposable, Positionable {
     private final float boundsOffsetX;
     private final float boundsOffsetY;
 
-    // Textura compartida de 1x1 blanca para debug
-    private static Texture debugPixel;
 
     public Collidable(
         float startX, float startY,
@@ -45,15 +40,6 @@ public abstract class Collidable implements Drawable, Disposable, Positionable {
         );
         this.center = new Vector2();
         this.bounds.getCenter(this.center);
-
-
-        if (debugPixel == null) {
-            Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-            pixmap.setColor(Color.RED);
-            pixmap.fill();
-            debugPixel = new Texture(pixmap);
-            pixmap.dispose();
-        }
     }
 
     public Rectangle getBounds() {
@@ -82,21 +68,6 @@ public abstract class Collidable implements Drawable, Disposable, Positionable {
     @Override
     public ReadOnlyVector2 getSyncedReadOnlyCenter() {
         return new ReadOnlyVector2(this.center);
-    }
-
-    /** Dibuja el contorno de los bounds con una línea blanca de 1px. */
-    public void drawBounds(SpriteBatch batch) {
-        float x = this.bounds.x;
-        float y = this.bounds.y;
-        float w = this.bounds.width;
-        float h = this.bounds.height;
-        float t = 1f; // grosor de la línea
-
-        batch.setColor(Color.WHITE);
-        batch.draw(debugPixel, x,         y,         w, t); // abajo
-        batch.draw(debugPixel, x,         y + h - t, w, t); // arriba
-        batch.draw(debugPixel, x,         y,         t, h); // izquierda
-        batch.draw(debugPixel, x + w - t, y,         t, h); // derecha
     }
 
     public abstract void draw(SpriteBatch batch);
