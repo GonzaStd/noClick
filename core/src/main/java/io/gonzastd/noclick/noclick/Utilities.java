@@ -2,6 +2,7 @@ package io.gonzastd.noclick.noclick;
 import com.badlogic.gdx.math.*;
 
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Utilities {
     private final Random r;
@@ -79,5 +80,9 @@ public class Utilities {
 
     public int genRandomNumberInClosedInterval(int min, int max) {
         return this.r.nextInt(max - min + 1) + min;
+    }
+
+    public static String randomHexColorRGBA() {
+        return String.format("%06XFF", ThreadLocalRandom.current().nextInt(0x1000000));
     }
 }

@@ -7,9 +7,12 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.noclick.Constants;
+import io.gonzastd.noclick.noclick.Textures;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
+import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
 import io.gonzastd.noclick.objects.types.collidable.static_.StaticEntity;
+import io.gonzastd.noclick.objects.types.shape.Circle;
 import io.gonzastd.noclick.objects.types.text.Text;
 
 public class StaticCar extends StaticEntity {
@@ -43,17 +46,20 @@ public class StaticCar extends StaticEntity {
         -35.5f, 0f
     };
 
-    private static final float SIGNAL_RANGE = 100f;
+    public static final float SIGNAL_RANGE = 150f;
 
     private final Sprite bodySprite;
     private final Sprite detailsSprite;
     private final Texture bodyTexture;
     private final Texture detailsTexture;
 
+    private Circle circle;
+
     private final String plate;
     private final int parkingSlotId;
     private final String keycode;
     private boolean isUnlocked = false;
+    private boolean showSignalScope = false;
 
     public StaticCar(
         float startX,
@@ -101,6 +107,21 @@ public class StaticCar extends StaticEntity {
         this.keycode = keycode;
     }
 
+    public void setShowSignalScope(boolean showSignalScope) {
+        this.showSignalScope = showSignalScope;
+        if (Constants.DEBUG) {
+            ReadOnlyVector2 readOnlyCenter = this.getSyncedReadOnlyCenter();
+            Color circleColor = Color.BLUE;
+            circleColor.a = 0.1f;
+            this.circle = new Circle(
+                new Vector2(readOnlyCenter.getX(), readOnlyCenter.getY()),
+                StaticCar.SIGNAL_RANGE,
+                circleColor,
+                Textures.CAR_SIGNAL_CIRCLE.create()
+            );
+        }
+     }
+
     public int getParkingSlotId(){
         return this.parkingSlotId;
     }
@@ -108,6 +129,9 @@ public class StaticCar extends StaticEntity {
     public void draw(SpriteBatch batch) {
         this.bodySprite.draw(batch);
         this.detailsSprite.draw(batch);
+        if (this.showSignalScope && Constants.DEBUG) {
+            this.circle.draw(batch);
+        }
     }
 
 
