@@ -22,6 +22,27 @@ public class StaticCar extends StaticEntity {
     private static final String SPRITE_RIGHT_BODY = "sprites/car/car_right_body_grayscale.png";
     private static final String SPRITE_RIGHT_DETAILS = "sprites/car/car_right_details.png";
 
+    private static final float[] RIGHT_BOUNDS_VERTICES = new float[] {
+        -0.5f, 0f,
+        -0.5f, -17f,
+        4f, -17f,
+        7f, -23f,
+        21.5f, -23f,
+        27.5f, -17f,
+        35.5f, -17f,
+        35.5f, 0f
+    };
+    private static final float[] LEFT_BOUNDS_VERTICES = new float[] {
+        0.5f, 0f,
+        0.5f, -17f,
+        -4f, -17f,
+        -7f, -23f,
+        -21.5f, -23f,
+        -27.5f, -17f,
+        -35.5f, -17f,
+        -35.5f, 0f
+    };
+
     private static final float SIGNAL_RANGE = 100f;
 
     private final Sprite bodySprite;
