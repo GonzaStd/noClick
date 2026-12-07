@@ -7,9 +7,11 @@ import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.PointMapObject;
+import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -26,6 +28,7 @@ import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityBuilder;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityName;
 import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
+import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.ui.Symbol;
 
@@ -42,6 +45,7 @@ public class Level1 extends Level {
     private Sound popSound;
     private final MapLayer parkingSlotsLayer;
     private final MapLayer waypointsLayer;
+    private final MapLayer collidablesLayer;
     private static final Color[] CAR_COLORS = {
         Color.RED,
         Color.BLUE,
@@ -63,6 +67,7 @@ public class Level1 extends Level {
         TiledMap map = super.getMap();
         this.parkingSlotsLayer = map.getLayers().get("parkingSlots");
         this.waypointsLayer = map.getLayers().get("waypoints");
+        this.collidablesLayer = map.getLayers().get("collidables");
         this.npcs = new Array<>();
     }
 
@@ -81,6 +86,15 @@ public class Level1 extends Level {
             Level.ORIGINAL_VIRTUAL_HEIGHT - Player.BOX_HEIGHT * 2
         );
         super.addCollidable(drawableMap);
+
+        MapObjects collidableObjects = this.collidablesLayer.getObjects();
+        for (MapObject collidableObject : collidableObjects) {
+            if (collidableObject instanceof PolygonMapObject) {
+                Polygon collidablePolygon = ((PolygonMapObject) collidableObject).getPolygon();
+                this.addDrawable(Utilities.buildDrawablePolygon(Color.LIME, collidablePolygon));
+            }
+        }
+
 
         HashMap<Integer, StaticCar> cars = new HashMap<>();
         MapObjects parkingSlots = this.parkingSlotsLayer.getObjects();

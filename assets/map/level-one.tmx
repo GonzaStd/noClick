@@ -140,7 +140,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="15" name="collisionables">
+ <objectgroup id="15" name="collidables">
   <object id="187" x="402" y="45">
    <polygon points="5,0 5.5e-14,3 -3,3 -7.2,8.5 5,15 16,11.5 18,7 11,2.5"/>
   </object>
