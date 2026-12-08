@@ -66,9 +66,9 @@ public class GameHud implements Disposable {
             } else {
                 labelTable.defaults().expandX().padTop(10).padLeft(10).left().row(); // Only first one in list.
             }
-
-            labelType.getStyle().background = defaultLabelBackground;
-            LabelConfig labelConfig = new LabelConfig(labelTable, labelType.getStyle());
+            Label.LabelStyle labelStyle = labelType.createStyle();
+            labelStyle.background = defaultLabelBackground;
+            LabelConfig labelConfig = new LabelConfig(labelTable, labelStyle);
             if (i != labelTypes.length - 1) {
                 rootTable.add(labelConfig.getTable()).left().row();
             } else {
