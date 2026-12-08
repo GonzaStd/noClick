@@ -219,6 +219,7 @@ abstract public class Level implements Disposable {
             this.backgroundMusic.setVolume(0.5f);
             this.backgroundMusic.play();
         }
+        this.player.initializeInventory();
         this.addCollidable(this.player);
     }
 

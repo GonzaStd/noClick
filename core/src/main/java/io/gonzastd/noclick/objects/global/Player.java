@@ -2,11 +2,13 @@ package io.gonzastd.noclick.objects.global;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
-import io.gonzastd.noclick.objects.types.collidable.Collidable;
+import io.gonzastd.noclick.objects.global.devices.Action;
+import io.gonzastd.noclick.objects.global.devices.Device;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Player extends MovableEntity {
     public static final int SPRITE_WIDTH = 16;
@@ -20,6 +22,17 @@ public class Player extends MovableEntity {
 
     public static final int FRAMES_PER_MOVE = 4;
     public static final float MOVE_FRAME_DURATION = 0.15f;
+
+    private static final int[] SLOT_KEYS = {
+        Input.Keys.NUM_1, Input.Keys.NUM_2, Input.Keys.NUM_3,
+        Input.Keys.NUM_4, Input.Keys.NUM_5, Input.Keys.NUM_6,
+        Input.Keys.NUM_7, Input.Keys.NUM_8, Input.Keys.NUM_9
+    };
+
+    private final ArrayList<Device> devices = new ArrayList<>();
+    private List<Device> inventory;
+    private int selectedSlotIndex = 0;
+    private Device selectedDevice;
 
     public Player(float startX, float startY) {
         super(
@@ -48,5 +61,54 @@ public class Player extends MovableEntity {
         if (Gdx.input.isKeyPressed(Input.Keys.A)) dx -= 1;
 
         this.move(dx, dy);
+
+        for (int i = 0; i < SLOT_KEYS.length; i++) {
+            if (Gdx.input.isKeyJustPressed(SLOT_KEYS[i])) {
+                this.selectedSlotIndex = i;
+                this.showSelectedDevice();
+                break;
+            }
+        }
+
+        if (this.selectedDevice != null) {
+            List<Action> deviceActions = this.selectedDevice.getActions();
+            for (Action action : deviceActions) {
+                if (Gdx.input.isKeyJustPressed(action.getKeycode())) {
+                    action.execute();
+                }
+            }
+        }
+
+
     }
+
+    private void showSelectedDevice() {
+        if (this.selectedDevice != null) {
+
+        }
+    }
+
+    public void addDevice(Device device) {
+        this.devices.add(device);
+    }
+
+    public void initializeInventory() {
+        if (this.inventory == null) {
+            Device[] slots = new Device[this.devices.size() + 1];
+            for (int i = 0; i < this.devices.size(); i++) {
+                slots[i + 1] = this.devices.get(i);
+            }
+            this.inventory = Arrays.asList(slots);
+        } else {
+            throw new IllegalCallerException("this method should only be called once");
+        }
+    }
+
+    /*public List<Device> getInventory() { // this might be unnecessary.
+        if (this.inventory != null) {
+            return this.inventory;
+        } else {
+            throw new IllegalCallerException("this method should only be called after initializing inventory");
+        }
+    }*/
 }

@@ -23,6 +23,7 @@ import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.global.*;
 import io.gonzastd.noclick.objects.attributes.Facing;
+import io.gonzastd.noclick.objects.global.devices.SDR;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityBuilder;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityName;
 import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
@@ -188,6 +189,8 @@ public class Level1 extends Level {
             new TimerText(this.firstPhaseTimer)
         );
         this.firstPhaseTimer.start();
+
+        this.player.addDevice(new SDR());
     }
 
     private static Level1Npcs getObjectiveNpc(StaticCar objectiveCar) {
