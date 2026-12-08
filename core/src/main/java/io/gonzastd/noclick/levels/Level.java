@@ -19,7 +19,6 @@ import io.gonzastd.noclick.noclick.GameHud;
 import io.gonzastd.noclick.objects.types.Timerizable;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
-import io.gonzastd.noclick.objects.global.Player;
 import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
 

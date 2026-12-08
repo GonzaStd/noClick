@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.objects.global;
+package io.gonzastd.noclick.levels;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;

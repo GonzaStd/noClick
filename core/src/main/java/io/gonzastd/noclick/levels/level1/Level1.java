@@ -15,6 +15,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import io.gonzastd.noclick.assets.ui.UiTextureRegionsTable;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.levels.Player;
 import io.gonzastd.noclick.levels.labels.InteractText;
 import io.gonzastd.noclick.levels.labels.LabelTypes;
 import io.gonzastd.noclick.levels.labels.ObjectiveText;
