@@ -52,9 +52,15 @@ public class GameHud implements Disposable {
         this.stage = new Stage(this.viewport, this.batch);
 
 
-        Table rootTable = new Table();
-        rootTable.setFillParent(true);
-        rootTable.top().left();
+        Table topLeftTable = new Table();
+        topLeftTable.setFillParent(true);
+        topLeftTable.top().left();
+
+        Table bottomLeftTable = new Table();
+        bottomLeftTable.setFillParent(true);
+        bottomLeftTable.bottom().left();
+
+        Table labelTypeFatherTable;
 
         LabelTypes[] labelTypes = LabelTypes.values();
         for (int i=0; i<labelTypes.length; i++) {
@@ -66,17 +72,26 @@ public class GameHud implements Disposable {
             } else {
                 labelTable.defaults().expandX().padTop(10).padLeft(10).left().row(); // Only first one in list.
             }
+
             Label.LabelStyle labelStyle = labelType.createStyle();
             labelStyle.background = defaultLabelBackground;
+
             LabelConfig labelConfig = new LabelConfig(labelTable, labelStyle);
+
+            switch (labelType.getAlignment()) {
+                case TOP_LEFT -> labelTypeFatherTable = topLeftTable;
+                case BOTTOM_LEFT -> labelTypeFatherTable = bottomLeftTable;
+                default -> throw new IllegalStateException("the provided alignment is not configured");
+            }
             if (i != labelTypes.length - 1) {
-                rootTable.add(labelConfig.getTable()).left().row();
+                labelTypeFatherTable.add(labelConfig.getTable()).left().row();
             } else {
-                rootTable.add(labelConfig.getTable()).left();
+                labelTypeFatherTable.add(labelConfig.getTable()).left();
             }
             this.labelTypes.put(labelType.getTextLabelChildClass(), labelConfig);
         }
-        this.stage.addActor(rootTable);
+        this.stage.addActor(topLeftTable);
+        this.stage.addActor(bottomLeftTable);
     }
 
     public <T extends TextLabel> void updateLabelsTable(Class<T> labelClass) {
