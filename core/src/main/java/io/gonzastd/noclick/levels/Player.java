@@ -23,6 +23,10 @@ public class Player extends MovableEntity {
     public static final int FRAMES_PER_MOVE = 4;
     public static final float MOVE_FRAME_DURATION = 0.15f;
 
+    private static final int DEVICES_CAPACITY = 8;
+
+    private static final int SLOTS_MAX_SIZE = DEVICES_CAPACITY + 1;
+
     private static final int[] SLOT_KEYS = {
         Input.Keys.NUM_1, Input.Keys.NUM_2, Input.Keys.NUM_3,
         Input.Keys.NUM_4, Input.Keys.NUM_5, Input.Keys.NUM_6,
@@ -32,7 +36,7 @@ public class Player extends MovableEntity {
     private final ArrayList<Device> devices = new ArrayList<>();
     private List<Device> inventory;
     private int selectedSlotIndex = 0;
-    private Device selectedDevice;
+    private Device selectedDevice = null;
 
     public Player(float startX, float startY) {
         super(
@@ -49,6 +53,13 @@ public class Player extends MovableEntity {
             Player.FRAMES_PER_MOVE,
             Player.MOVE_FRAME_DURATION
         );
+
+        //noinspection ConstantValue
+        if (Player.SLOT_KEYS.length != Player.SLOTS_MAX_SIZE) {
+            throw new IllegalStateException(
+                "La cantidad de SLOT_KEYS debe coincidir con DEVICES_CAPACITY + 1"
+            );
+        }
     }
 
     public void handleInput() {
@@ -91,7 +102,10 @@ public class Player extends MovableEntity {
     }
 
     public void addDevice(Device device) {
-        this.devices.add(device);
+        if (this.devices.size() < Player.DEVICES_CAPACITY) {
+            this.devices.add(device);
+        } else
+            throw new IllegalCallerException("You can only store " + Player.DEVICES_CAPACITY + " devices at once.");
     }
 
     public void initializeInventory() {
