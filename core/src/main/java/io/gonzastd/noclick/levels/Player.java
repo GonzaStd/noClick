@@ -76,7 +76,7 @@ public class Player extends MovableEntity {
         for (int i = 0; i < this.devices.size() + 1; i++) {
             if (Gdx.input.isKeyJustPressed(SLOT_KEYS[i])) {
                 this.selectedSlotIndex = i;
-                this.showSelectedDevice();
+                this.selectedDevice = this.inventory.get(this.selectedSlotIndex);
                 break;
             }
         }
