@@ -82,10 +82,12 @@ public class Player extends MovableEntity {
 
     }
 
-    private void showSelectedDevice() {
-        if (this.selectedDevice != null) {
+    public int getSelectedSlotIndex() {
+        return this.selectedSlotIndex;
+    }
 
-        }
+    public Device getSelectedDevice() {
+        return this.selectedDevice;
     }
 
     public void addDevice(Device device) {

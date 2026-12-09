@@ -41,6 +41,8 @@ abstract public class Level implements Disposable {
     public Music backgroundMusic = null;
     private float lastMusicVolume;
     private boolean isMusicMuted = false;
+    private int displayedSlotIndex = -1;
+    private TextLabel selectedSlotTextLabel;
 
     protected final GameHud hud = new GameHud(this);
     private final Map<Class<? extends TextLabel>, List<TextLabel>> labels = new HashMap<>();;
@@ -97,6 +99,23 @@ abstract public class Level implements Disposable {
             }
             return Collections.unmodifiableList(labelsCasted);
         }
+    }
+
+    private void refreshSelectedDeviceLabel() {
+        int slot = this.player.getSelectedSlotIndex();
+        if (slot == this.displayedSlotIndex) return;
+
+        if (this.selectedSlotTextLabel != null) this.removeTextLabel(this.selectedSlotTextLabel);
+
+        this.displayedSlotIndex = slot;
+
+        int deviceNumber = this.player.getSelectedSlotIndex() + 1;
+        this.selectedSlotTextLabel = new SelectedDeviceText(
+            deviceNumber,
+            this.player.getSelectedDevice()
+        );
+
+        this.addTextLabel(this.selectedSlotTextLabel);
     }
 
     private void toggleMuteMusic() {
@@ -253,6 +272,7 @@ abstract public class Level implements Disposable {
         }
 
         this.batch.end();
+        this.refreshSelectedDeviceLabel();
         this.hud.draw();
     }
 
