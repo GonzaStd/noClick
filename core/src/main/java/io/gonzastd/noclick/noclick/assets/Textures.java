@@ -1,7 +1,6 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.assets;
 
 import com.badlogic.gdx.graphics.Texture;
-import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.level1.StaticCar;
 import io.gonzastd.noclick.objects.types.shape.Shape;
 

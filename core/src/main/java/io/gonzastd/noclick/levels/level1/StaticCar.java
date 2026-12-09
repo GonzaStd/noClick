@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.noclick.Constants;
-import io.gonzastd.noclick.noclick.Textures;
+import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
