@@ -2,6 +2,7 @@ package io.gonzastd.noclick.levels.labels;
 
 import com.badlogic.gdx.Input;
 import io.gonzastd.noclick.objects.global.devices.Action;
+import io.gonzastd.noclick.objects.global.devices.Device;
 
 import java.util.List;
 
@@ -10,22 +11,30 @@ public class SelectedDeviceText extends TextLabel {
     String deviceName;
     List<Action> actions;
 
-    public SelectedDeviceText(SelectedDeviceText lastDevice, String deviceName, List<Action> actions) {
-        if (lastDevice == null) {
-            this.number = 2; // First slot is hand
+    public SelectedDeviceText(int number, Device device) {
+        this.number = number;
+        if (device != null) {
+            this.deviceName = device.getName();
+            this.actions = device.getActions();
         } else {
-            this.number = lastDevice.number + 1;
+            if (this.number != 1)
+                throw new IllegalStateException("the only null device number should be number 1 (first index)");
         }
-        this.deviceName = deviceName;
-        this.actions = actions;
+
     }
 
     @Override
     public String getText() {
-        String text = " " + this.number + ") Device Selected: " + this.deviceName + "\n";
-        for (Action action : this.actions) {
-            text = text.concat("  " + Input.Keys.toString(action.getKeycode()) + " -> " + action.getName());
+        String text;
+        if (this.deviceName != null || this.actions != null) {
+            text = " " + this.number + ") Device Selected: " + this.deviceName + "\n";
+            for (Action action : this.actions) {
+                text = text.concat("  " + Input.Keys.toString(action.getKeycode()) + " -> " + action.getName());
+            }
+        } else {
+            text = " " + this.number + ") Empty hand";
         }
+
         return text;
     }
 }
