@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
 import io.gonzastd.noclick.objects.attributes.Facing;
 
-public class StaticEntity extends Collidable {
+public abstract class StaticEntity extends Collidable {
     protected Facing facing;
 
     public StaticEntity(
