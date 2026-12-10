@@ -1,19 +1,19 @@
 package io.gonzastd.noclick.objects.types.shape;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Shape2D;
 import com.badlogic.gdx.math.Vector2;
+import io.gonzastd.noclick.noclick.assets.Textures;
 
 public class Circle extends Shape {
     private final com.badlogic.gdx.math.Circle circle;
     private final Color color;
 
-    public Circle(Vector2 position, float radius, Color color, Texture texture) {
+    public Circle(Vector2 position, float radius, Color color, Textures texture) {
         this.circle = new com.badlogic.gdx.math.Circle(position, radius);
         this.color = color;
-        this.texture = texture;
+        this.texture = texture.getRegion();
     }
     @Override
     public void draw(SpriteBatch batch) {
@@ -39,8 +39,4 @@ public class Circle extends Shape {
         return this.circle;
     }
 
-    @Override
-    public void dispose() {
-
-    }
 }

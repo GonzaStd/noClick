@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import io.gonzastd.noclick.objects.global.devices.Action;
 import io.gonzastd.noclick.objects.global.devices.Device;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
+import io.gonzastd.noclick.noclick.assets.Textures;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,7 +44,7 @@ public class Player extends MovableEntity {
             startX,
             startY,
             60f,
-            "sprites/character_base_16x16.png",
+            Textures.CHARACTER_SPRITESHEET,
             (float) Player.SPRITE_WIDTH,
             (float) Player.SPRITE_HEIGHT,
             Player.BOX_WIDTH,

@@ -1,12 +1,11 @@
 package io.gonzastd.noclick.levels.level1;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.noclick.Constants;
+import io.gonzastd.noclick.noclick.assets.Fonts;
 import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
@@ -22,10 +21,7 @@ public class StaticCar extends StaticEntity {
     protected static final int BOX_WIDTH = 38;
     protected static final int BOX_HEIGHT = 24;
 
-    private static final String SPRITE_RIGHT_BODY = "sprites/car/car_right_body_grayscale.png";
-    private static final String SPRITE_RIGHT_DETAILS = "sprites/car/car_right_details.png";
-
-    private static final float[] RIGHT_BOUNDS_VERTICES = new float[] {
+    /*private static final float[] RIGHT_BOUNDS_VERTICES = new float[] { // still not used
         -0.5f, 0f,
         -0.5f, -17f,
         4f, -17f,
@@ -35,7 +31,7 @@ public class StaticCar extends StaticEntity {
         35.5f, -17f,
         35.5f, 0f
     };
-    private static final float[] LEFT_BOUNDS_VERTICES = new float[] {
+    private static final float[] LEFT_BOUNDS_VERTICES = new float[] { // still not used
         0.5f, 0f,
         0.5f, -17f,
         -4f, -17f,
@@ -44,15 +40,12 @@ public class StaticCar extends StaticEntity {
         -27.5f, -17f,
         -35.5f, -17f,
         -35.5f, 0f
-    };
+    };*/
 
     public static final float SIGNAL_RANGE = 150f;
 
     private final Sprite bodySprite;
     private final Sprite detailsSprite;
-    private final Texture bodyTexture;
-    private final Texture detailsTexture;
-
     private Circle circle;
 
     private final String plate;
@@ -93,12 +86,10 @@ public class StaticCar extends StaticEntity {
 
         Color colorTint = new Color(color);
 
-        this.bodyTexture = new Texture(SPRITE_RIGHT_BODY);
-        this.bodySprite = new Sprite(this.bodyTexture);
+        this.bodySprite = new Sprite(Textures.CAR_BODY.getRegion());
         this.bodySprite.setColor(colorTint);
 
-        this.detailsTexture = new Texture(SPRITE_RIGHT_DETAILS);
-        this.detailsSprite = new Sprite(this.detailsTexture);
+        this.detailsSprite = new Sprite(Textures.CAR_DETAILS.getRegion());
 
 
         this.syncSpritePosition(this.bodySprite, this.detailsSprite);
@@ -109,7 +100,7 @@ public class StaticCar extends StaticEntity {
 
     public void setShowSignalScope(boolean showSignalScope) {
         this.showSignalScope = showSignalScope;
-        if (Constants.DEBUG) {
+        if (showSignalScope && Constants.DEBUG && this.circle == null) {
             ReadOnlyVector2 readOnlyCenter = this.getSyncedReadOnlyCenter();
             Color circleColor = Color.BLUE;
             circleColor.a = 0.1f;
@@ -117,7 +108,7 @@ public class StaticCar extends StaticEntity {
                 new Vector2(readOnlyCenter.getX(), readOnlyCenter.getY()),
                 StaticCar.SIGNAL_RANGE,
                 circleColor,
-                Textures.CAR_SIGNAL_CIRCLE.create()
+                Textures.CAR_SIGNAL_CIRCLE
             );
         }
      }
@@ -135,18 +126,12 @@ public class StaticCar extends StaticEntity {
     }
 
 
-    @Override
-    public void dispose() {
-        this.bodyTexture.dispose();
-        this.detailsTexture.dispose();
-    }
-
     public String getPlate() {
         return this.plate;
     }
 
     public Text makePlateMessage() {
-        Text plateMessage = new Text(this.getPlate(), new BitmapFont(), 2f, 3f);
+        Text plateMessage = new Text(this.getPlate(), Fonts.PLATES.getFont(), 3f);
 
         plateMessage.createBackground(Color.WHITE, 20f);
         plateMessage.setTextColor(Color.BLACK);

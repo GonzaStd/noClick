@@ -7,11 +7,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Disposable;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.Timerizable;
 
-public class Text extends Timerizable implements Drawable {
+public class Text extends Timerizable implements Drawable, Disposable {
     private final Vector2 position = new Vector2();
     private boolean isPositionDefined = false;
     private boolean isCentered = false;
@@ -28,24 +29,14 @@ public class Text extends Timerizable implements Drawable {
     private float boxWidth;
     private float boxHeight;
 
-    public Text(String text, BitmapFont font, float textScale) {
+    public Text(String text, BitmapFont font) {
         this.text = text;
         this.font = font;
-        if (textScale == 0) {
-            throw new IllegalArgumentException("Text scale cannot be 0");
-        }
-        this.font.getData().setScale(textScale);
-        this.layout.setText(this.font, this.text);
+        this.layout.setText(font, text);
     }
 
-    public Text(String text, BitmapFont font, float textScale, float timeLeft) {
-        this.text = text;
-        this.font = font;
-        if (textScale == 0) {
-            throw new IllegalArgumentException("Text scale cannot be 0.");
-        }
-        this.font.getData().setScale(textScale);
-        this.layout.setText(this.font, this.text);
+    public Text(String text, BitmapFont font, float timeLeft) {
+        this(text, font);
         this.setTimeLeft(timeLeft);
     }
 
@@ -130,14 +121,18 @@ public class Text extends Timerizable implements Drawable {
 
         batch.setProjectionMatrix(uiProjection);
         batch.begin();
-        this.font.setColor(this.textColor);
-        this.font.draw(batch, this.text, this.position.x, this.position.y);
+        Color originalFontColor = this.font.getColor().cpy();
+        try {
+            this.font.setColor(this.textColor);
+            this.font.draw(batch, this.text, this.position.x, this.position.y);
+        } finally {
+            this.font.setColor(originalFontColor);
+        }
         batch.setProjectionMatrix(worldProjection);
     }
 
     public void dispose() {
         this.shapeRenderer.dispose();
-        this.font.dispose();
     }
 
 }

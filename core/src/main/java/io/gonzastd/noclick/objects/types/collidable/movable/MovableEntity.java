@@ -1,6 +1,5 @@
 package io.gonzastd.noclick.objects.types.collidable.movable;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -9,6 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
+import io.gonzastd.noclick.noclick.assets.Textures;
 
 public abstract class MovableEntity extends Collidable {
     Rectangle bounds;
@@ -17,8 +17,8 @@ public abstract class MovableEntity extends Collidable {
     private final int framesPerMove;
     private final float moveFrameDuration;
 
-    private Vector2 velocity;
-    private float speed;
+    private final Vector2 velocity;
+    private final float speed;
 
     private MovableState state;
     private MovableDirection direction;
@@ -30,13 +30,13 @@ public abstract class MovableEntity extends Collidable {
     private Animation<TextureRegion> moveRightAnim;
 
     protected TextureRegion currentFrame;
-    protected Texture spriteSheet;
+    private final Textures spriteSheet;
 
     public MovableEntity(
         float startX,
         float startY,
         float speed,
-        String spritePath,
+        Textures spriteSheet,
         final float spriteWidth,
         final float spriteHeight,
         final float boxWidth,
@@ -65,7 +65,7 @@ public abstract class MovableEntity extends Collidable {
         this.state = MovableState.IDLE;
         this.direction = MovableDirection.DOWN;
         this.stateTime = 0f;
-        this.spriteSheet = new Texture(spritePath);
+        this.spriteSheet = spriteSheet;
         this.loadAnimations();
     }
 
@@ -83,7 +83,9 @@ public abstract class MovableEntity extends Collidable {
         for (int column = 0; column < this.framesPerMove; column++) {
             int x = column * this.horizontalStride;
             int y = row * this.verticalStride;
-            frames[column] = new TextureRegion(this.spriteSheet, x, y, (int) this.spriteWidth, (int) this.spriteHeight);
+            frames[column] = this.spriteSheet.getRegion(
+                x, y, (int) this.spriteWidth, (int) this.spriteHeight
+            );
         }
 
         Animation<TextureRegion> animation = new Animation<>(this.moveFrameDuration, frames);
@@ -186,12 +188,7 @@ public abstract class MovableEntity extends Collidable {
         this.velocity.set(0, 0);
     }
 
-    public MovableState getState() { return this.state; }
-    public MovableDirection getDirection() { return this.direction; }
-
-    @Override
-    public void dispose() {
-        this.spriteSheet.dispose();
-    }
+    //public MovableState getState() { return this.state; } // still not used
+    //public MovableDirection getDirection() { return this.direction; } // still not used
 
 }

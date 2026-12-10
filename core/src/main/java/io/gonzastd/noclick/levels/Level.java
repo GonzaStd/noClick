@@ -34,9 +34,9 @@ abstract public class Level implements Disposable {
     private final ScalingViewport viewport;
     protected SpriteBatch batch;
     private final Array<Drawable> drawables;
-    private Array<Collidable> collidables;
-    private Array<Timerizable> temporaries;
-    private Array<Sound> sounds;
+    private final Array<Collidable> collidables;
+    private final Array<Timerizable> temporaries;
+    private final Array<Sound> sounds;
     private String backgroundMusicPath;
     public Music backgroundMusic = null;
     private float lastMusicVolume;
@@ -45,7 +45,7 @@ abstract public class Level implements Disposable {
     private TextLabel selectedSlotTextLabel;
 
     protected final GameHud hud = new GameHud(this);
-    private final Map<Class<? extends TextLabel>, List<TextLabel>> labels = new HashMap<>();;
+    private final Map<Class<? extends TextLabel>, List<TextLabel>> labels = new HashMap<>();
 
     protected final Player player = new Player(Level.ORIGINAL_VIRTUAL_WIDTH / 2f, Level.ORIGINAL_VIRTUAL_HEIGHT / 2f);
 
@@ -131,78 +131,76 @@ abstract public class Level implements Disposable {
         }
     }
 
-    protected <T extends Sound> void addSound(T sound) {
-        if (sound != null) {
-            this.sounds.add(sound);
+    protected <T> T add(T object) {
+        if (object == null) {
+            return null;
         }
-    }
 
-    protected void addSounds(Array<Sound> sounds) {
-        for (Sound sound : sounds) {
-            this.addSound(sound);
-        }
-    }
+        boolean registered = false;
+        if (object instanceof Drawable drawable) {
+            if (!this.drawables.contains(drawable, true)) {
+                this.drawables.add(drawable);
+            }
+            registered = true;
 
-    protected <T extends Drawable> void addDrawable(T drawable) {
-        if (drawable != null) {
-            this.drawables.add(drawable);
-        }
-    }
-
-    protected void addDrawables(Array<? extends Drawable> drawables) {
-        if (drawables != null) {
-            for (int i = 0; i < drawables.size; i++) {
-                Drawable drawable = drawables.get(i);
-                if (drawable != null) {
-                    this.addDrawable(drawable);
+            if (drawable instanceof Collidable collidable) {
+                if (!this.collidables.contains(collidable, true)) {
+                    this.collidables.add(collidable);
                 }
+            }
+
+            if (drawable instanceof Timerizable temporary && temporary.isTemporary()
+                && !this.temporaries.contains(temporary, true)) {
+                this.temporaries.add(temporary);
+            }
+        }
+        if (object instanceof Sound sound) {
+            if (!this.sounds.contains(sound, true)) {
+                this.sounds.add(sound);
+            }
+            registered = true;
+        }
+
+        if (!registered) {
+            throw new IllegalArgumentException("Level can only add Drawables and Sounds.");
+        }
+        return object;
+    }
+
+    protected <T> void addAll(Array<? extends T> objects) {
+        if (objects != null) {
+            for (T object : objects) {
+                this.add(object);
             }
         }
     }
 
-    protected <T extends Collidable> void addCollidable(T drawable) {
-        if (drawable != null) {
-            this.collidables.add(drawable);
-            this.drawables.add(drawable);
+    /**
+     * Unregisters an object and releases its owned resources if it was registered.
+     */
+    protected boolean remove(Object object) {
+        if (object == null) {
+            return false;
         }
-    }
 
-    protected void removeCollidable(Collidable collidable) {
-        if (collidable != null && this.collidables.removeValue(collidable, true)) {
-            this.drawables.removeValue(collidable, true);
-            collidable.dispose();
-        }
-    }
-
-    protected void addCollidables(Array<? extends Collidable> drawables) {
-        if (drawables != null) {
-            for (int i = 0; i < drawables.size; i++) {
-                Collidable drawable = drawables.get(i);
-                if (drawable != null) {
-                    this.addCollidable(drawable);
-                }
+        boolean removed = false;
+        if (object instanceof Drawable drawable) {
+            removed |= this.drawables.removeValue(drawable, true);
+            if (drawable instanceof Collidable collidable) {
+                removed |= this.collidables.removeValue(collidable, true);
+            }
+            if (drawable instanceof Timerizable temporary) {
+                removed |= this.temporaries.removeValue(temporary, true);
             }
         }
-    }
-
-    protected <T extends Timerizable & Drawable> void addTemporary(T temporary) {
-        if (temporary.isTemporary()) {
-            this.temporaries.add(temporary);
-            this.drawables.add(temporary);
-        } else {
-            throw new IllegalCallerException("You should only add a possibleTemporary that in fact IS temporary.");
+        if (object instanceof Sound sound) {
+            removed |= this.sounds.removeValue(sound, true);
         }
-    }
 
-    protected <T extends Timerizable & Drawable> void addTemporaries(Array<T> temporaries) {
-        if (temporaries != null) {
-            for (int i = 0; i < temporaries.size; i++) {
-                T temporary = temporaries.get(i);
-                if (temporary != null) {
-                    this.addTemporary(temporary);
-                }
-            }
+        if (removed && object instanceof Disposable disposable) {
+            disposable.dispose();
         }
+        return removed;
     }
 
     protected OrthogonalTiledMapRenderer getMapRenderer() {
@@ -216,8 +214,7 @@ abstract public class Level implements Disposable {
     private void updateMovableEntities(float delta) {
         for (int i = 0; i < this.collidables.size; i++) {
             Collidable collidable = this.collidables.get(i);
-            if (collidable instanceof MovableEntity) {
-                MovableEntity movableEntity = (MovableEntity) collidable;
+            if (collidable instanceof MovableEntity movableEntity) {
                 movableEntity.update(delta, this.collidables);
             }
         }
@@ -238,7 +235,7 @@ abstract public class Level implements Disposable {
             this.backgroundMusic.play();
         }
         this.player.initializeInventory();
-        this.addCollidable(this.player);
+        this.add(this.player);
     }
 
     public void render() {
@@ -298,15 +295,14 @@ abstract public class Level implements Disposable {
 
         this.camera.position.set(cameraX, cameraY, 0);
         this.camera.update();
-        if (this.temporaries.size > 0){
-            for (Timerizable temporary : this.temporaries) {
+        if (this.temporaries.size > 0) {
+            for (int i = this.temporaries.size - 1; i >= 0; i--) {
+                Timerizable temporary = this.temporaries.get(i);
                 temporary.updateTimeLeft(delta);
 
                 if (temporary.getTimeLeft() <= 0) {
-                    if (temporary instanceof Drawable temporaryDrawable){
-                        temporaryDrawable.dispose();
-                        this.drawables.removeValue(temporaryDrawable, true);
-                        this.temporaries.removeValue(temporary, true);
+                    if (temporary instanceof Drawable temporaryDrawable) {
+                        this.remove(temporaryDrawable);
                     }
 
                 }
@@ -328,11 +324,11 @@ abstract public class Level implements Disposable {
             / this.viewport.getWorldWidth();
     }
 
-    private void disposeArray(Array<? extends Disposable> disposables){
+    private void disposeArray(Array<?> disposables, Set<Object> disposedObjects) {
         if (disposables != null){
             for (int i = 0; i < disposables.size; i++) {
-                Disposable disposable = disposables.get(i);
-                if (disposable != null) {
+                Object object = disposables.get(i);
+                if (object instanceof Disposable disposable && disposedObjects.add(object)) {
                     disposable.dispose();
                 }
             }
@@ -341,10 +337,14 @@ abstract public class Level implements Disposable {
 
     @Override
     public void dispose() {
+        Set<Object> disposedObjects = Collections.newSetFromMap(new IdentityHashMap<>());
+        this.mapRenderer.dispose();
         this.map.dispose();
-        this.disposeArray(this.drawables);
-        this.disposeArray(this.sounds);
-        this.backgroundMusic.dispose();
+        this.disposeArray(this.drawables, disposedObjects);
+        this.disposeArray(this.sounds, disposedObjects);
+        if (this.backgroundMusic != null) {
+            this.backgroundMusic.dispose();
+        }
         this.batch.dispose();
         this.hud.dispose();
     }

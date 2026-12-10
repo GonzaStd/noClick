@@ -53,8 +53,4 @@ public class StaticEntity extends Collidable {
 
     }
 
-    @Override
-    public void dispose() {
-
-    }
 }

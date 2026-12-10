@@ -1,10 +1,7 @@
 package io.gonzastd.noclick.noclick;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -14,13 +11,12 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.labels.*;
+import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.scenes.LabelConfig;
 
 import java.util.*;
 
 public class GameHud implements Disposable {
-    private final Texture blackBackgroundTexture;
-    private final OrthographicCamera camera;
     private final ScalingViewport viewport;
     private final SpriteBatch batch;
     private final Stage stage;
@@ -30,22 +26,16 @@ public class GameHud implements Disposable {
 
     public GameHud(Level level) {
         this.currentLevel = level;
-        Pixmap blackPixel = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-        blackPixel.setColor(0f, 0f, 0f, 0.8f);
-        blackPixel.fill();
-        this.blackBackgroundTexture = new Texture(blackPixel);
-        blackPixel.dispose();
-
         Drawable defaultLabelBackground = new TextureRegionDrawable(
-            new TextureRegion(this.blackBackgroundTexture)
+            Textures.HUD_LABEL_BACKGROUND.getRegion()
         );
 
-        this.camera = new OrthographicCamera();
+        OrthographicCamera camera = new OrthographicCamera();
         this.viewport = new ScalingViewport(
             new CustomScaling(),
             Level.ORIGINAL_VIRTUAL_WIDTH,
             Level.ORIGINAL_VIRTUAL_HEIGHT,
-            this.camera
+            camera
         );
         this.batch = new SpriteBatch();
         this.labelTypes = new LinkedHashMap<>();
@@ -123,11 +113,6 @@ public class GameHud implements Disposable {
     public void dispose() {
         this.stage.dispose();
         this.batch.dispose();
-        ArrayList<LabelConfig> labelConfigs = new ArrayList<>(this.labelTypes.values());
-        for (LabelConfig config : labelConfigs) {
-            config.getStyle().font.dispose();
-        }
-        this.blackBackgroundTexture.dispose();
     }
 
 

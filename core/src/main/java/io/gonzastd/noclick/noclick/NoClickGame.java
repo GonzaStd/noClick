@@ -6,6 +6,8 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.LevelFactory;
+import io.gonzastd.noclick.noclick.assets.Fonts;
+import io.gonzastd.noclick.noclick.assets.Textures;
 
 public class NoClickGame extends Game {
     private int lastLevelNumber = 0;
@@ -28,12 +30,18 @@ public class NoClickGame extends Game {
         }
 
         this.lastLevelNumber = levelNumber;
-        if (this.lastScreen != null) { // If this is not the first screen, dispose the last one.
-            this.lastScreen.dispose();
-        }
+        Screen previousScreen = this.getScreen();
+        Screen previousLevelScreen = this.lastScreen;
         Level currentLevel = level.create();
-        this.lastScreen = new GameScreen(currentLevel);
-        this.setScreen(this.lastScreen);
+        GameScreen nextScreen = new GameScreen(currentLevel);
+        this.setScreen(nextScreen);
+        if (previousScreen != null) {
+            previousScreen.dispose();
+        }
+        if (previousLevelScreen != null && previousLevelScreen != previousScreen) {
+            previousLevelScreen.dispose();
+        }
+        this.lastScreen = nextScreen;
     }
 
     public void continueLastLevel() {
@@ -63,5 +71,18 @@ public class NoClickGame extends Game {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             this.returnToMenu();
         }
+    }
+
+    @Override
+    public void dispose() {
+        Screen currentScreen = this.getScreen();
+        if (currentScreen != null) {
+            currentScreen.dispose();
+        }
+        if (this.lastScreen != null && this.lastScreen != currentScreen) {
+            this.lastScreen.dispose();
+        }
+        Fonts.disposeAll();
+        Textures.disposeAll();
     }
 }

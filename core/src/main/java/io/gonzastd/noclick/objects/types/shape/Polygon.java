@@ -2,20 +2,25 @@ package io.gonzastd.noclick.objects.types.shape;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Shape2D;
 import com.badlogic.gdx.math.Vector2;
+import io.gonzastd.noclick.noclick.assets.Textures;
 
 public class Polygon extends Shape {
     private final com.badlogic.gdx.math.Polygon polygon;
-    private final Color color;
 
-    public Polygon(float[] vertices, Color color) {
+    public Polygon(float[] vertices, Textures coloredPixelTexture) {
         this.polygon = new com.badlogic.gdx.math.Polygon(vertices);
-        this.color = color;
+        TextureRegion textureRegion = coloredPixelTexture.getRegion();
+        if (textureRegion.getRegionWidth() == 1 && textureRegion.getRegionHeight() == 1) {
+            this.texture = textureRegion;
+        } else {
+            throw new IllegalArgumentException("texture should be a pixel (1x1)");
+        }
     }
     @Override
     public void draw(SpriteBatch batch) {
-        this.texture = Shape.buildColoredPixelTexture(this.color);
         float[] vertices = this.polygon.getTransformedVertices();
         int count = vertices.length;
 
@@ -42,10 +47,7 @@ public class Polygon extends Shape {
                 0, 0,
                 length, 1f,
                 1f, 1f,
-                angle,
-                0, 0,
-                1, 1,
-                false, false
+                angle
             );
         }
     }
@@ -63,10 +65,5 @@ public class Polygon extends Shape {
     @Override
     public Shape2D getShape2D() {
         return this.polygon;
-    }
-
-    @Override
-    public void dispose() {
-
     }
 }

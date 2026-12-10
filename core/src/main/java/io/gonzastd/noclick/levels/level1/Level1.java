@@ -13,7 +13,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import io.gonzastd.noclick.assets.ui.UiTextureRegionsTable;
+import io.gonzastd.noclick.noclick.assets.TextureRegions;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.Player;
 import io.gonzastd.noclick.levels.labels.InteractText;
@@ -58,7 +58,7 @@ public class Level1 extends Level {
     private Map<String, Vector2> waypoints;
     private Timer firstPhaseTimer;
     private boolean hasFirstPhaseStarted = false;
-    private Array<Npc> npcs;
+    private final Array<Npc> npcs;
 
     public Level1() {
         super("map/level-one.tmx");
@@ -72,7 +72,7 @@ public class Level1 extends Level {
     protected void initializeLevel() {
         this.setBackgroundMusicPath("music/day_in_the_park.mp3");
         this.popSound = Gdx.audio.newSound(Gdx.files.internal("sounds/pop.ogg"));
-        this.addSound(this.popSound);
+        this.add(this.popSound);
         int parkOffsetX = Constants.TILE_SIZE_IN_PIXELS * 8; // You can't go to the park that is 8 tiles long.
         GameMap drawableMap = new GameMap(super.getMapRenderer(),
             - ((float) parkOffsetX / 2),
@@ -82,7 +82,7 @@ public class Level1 extends Level {
             Level.ORIGINAL_VIRTUAL_WIDTH - Player.BOX_WIDTH - parkOffsetX,
             Level.ORIGINAL_VIRTUAL_HEIGHT - Player.BOX_HEIGHT * 2
         );
-        super.addCollidable(drawableMap);
+        super.add(drawableMap);
 
 
         HashMap<Integer, StaticCar> cars = new HashMap<>();
@@ -116,7 +116,7 @@ public class Level1 extends Level {
         this.cars = Map.copyOf(cars);
         Array<StaticCar> carsArray = new Array<>();
         carsArray.addAll(this.cars.values().toArray(new StaticCar[0]));
-        super.addCollidables(carsArray);
+        super.addAll(carsArray);
 
         StaticCar objectiveCar = carsArray.get(this.utilities.genRandomNumberInClosedInterval(0, carsArray.size - 1));
         this.addTextLabel(
@@ -232,7 +232,7 @@ public class Level1 extends Level {
         this.hud.updateLabelsTable(LabelTypes.TIMER.getTextLabelChildClass());
 
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
-            this.addCollidables(this.npcs);
+            this.addAll(this.npcs);
             this.hasFirstPhaseStarted = true;
         }
         if (this.hasFirstPhaseStarted) {
@@ -240,7 +240,7 @@ public class Level1 extends Level {
                 Npc npc = this.npcs.get(i);
                 npc.handleMovement(delta);
                 if (npc.isFinished()) {
-                    this.removeCollidable(npc);
+                    this.remove(npc);
                     this.npcs.removeIndex(i);
                 }
             }
@@ -265,8 +265,8 @@ public class Level1 extends Level {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
             this.popSound.play();
-            this.addTemporary(car.makePlateMessage());
-            this.addTemporary(getLastSeenSymbol(car));
+            this.add(car.makePlateMessage());
+            this.add(getLastSeenSymbol(car));
         }
     }
 
@@ -281,7 +281,7 @@ public class Level1 extends Level {
         } else if (car.getFacing() == Facing.RIGHT){
             symbolPositionX = car.getCurrentPositionCopy().x + symbolDistanceX + StaticCar.BOX_WIDTH;
         }
-        Symbol newSymbol = new Symbol(UiTextureRegionsTable.EYE, symbolPositionX, symbolPositionY);
+        Symbol newSymbol = new Symbol(TextureRegions.EYE, symbolPositionX, symbolPositionY);
         newSymbol.setTimeLeft(2f);
         return newSymbol;
     }

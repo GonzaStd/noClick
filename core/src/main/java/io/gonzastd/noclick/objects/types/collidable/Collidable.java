@@ -3,12 +3,11 @@ package io.gonzastd.noclick.objects.types.collidable;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Disposable;
 import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
 import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.Positionable;
 
-public abstract class Collidable implements Drawable, Disposable, Positionable {
+public abstract class Collidable implements Drawable, Positionable {
     protected float spriteWidth;
     protected float spriteHeight;
 

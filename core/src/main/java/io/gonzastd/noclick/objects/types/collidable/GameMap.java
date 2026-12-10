@@ -14,9 +14,4 @@ public class GameMap extends Collidable {
     public void draw(com.badlogic.gdx.graphics.g2d.SpriteBatch batch) {
         this.mapRenderer.render();
     }
-
-    @Override
-    public void dispose() {
-        this.mapRenderer.dispose();
-    }
 }
