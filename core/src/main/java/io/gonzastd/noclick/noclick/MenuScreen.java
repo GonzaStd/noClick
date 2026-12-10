@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import io.gonzastd.noclick.noclick.assets.Fonts;
 
 public class MenuScreen implements Screen {
 
@@ -25,11 +26,9 @@ public class MenuScreen implements Screen {
         this.game = game;
         this.stage = new Stage(new ScreenViewport());
 
-        this.titleFont = new BitmapFont();
-        this.titleFont.getData().setScale(3f);
+        this.titleFont = Fonts.TITLE.getFont();
 
-        this.menuFont = new BitmapFont();
-        this.menuFont.getData().setScale(2f);
+        this.menuFont = Fonts.DEFAULT_MEDIUM.getFont();
 
         this.buttonStyle = new TextButton.TextButtonStyle();
         this.buttonStyle.font = this.menuFont;

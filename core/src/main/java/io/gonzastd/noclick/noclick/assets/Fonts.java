@@ -6,8 +6,20 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
 public enum Fonts { // 32 22 14
-    DEFAULT(new BitmapFont()),
-    PLATES ("fonts/Platde Demo.ttf", 32, FreeTypeFontGenerator.Hinting.Full);
+    BITMAP_DEFAULT(new BitmapFont()),
+    DEFAULT_VERY_SMALL("fonts/OpenSans-Regular.ttf", 12, FreeTypeFontGenerator.Hinting.Full),
+    DEFAULT_SMALL("fonts/OpenSans-Regular.ttf", 16, FreeTypeFontGenerator.Hinting.Full),
+    DEFAULT_MEDIUM("fonts/OpenSans-Regular.ttf", 22, FreeTypeFontGenerator.Hinting.Full),
+    DEFAULT_LARGE("fonts/OpenSans-Regular.ttf", 32, FreeTypeFontGenerator.Hinting.Full),
+
+    CONDENSED_SMALL("fonts/OpenSansCondensed-Light.ttf", 14, FreeTypeFontGenerator.Hinting.Full),
+    CONDENSED_MEDIUM("fonts/OpenSansCondensed-Light.ttf", 22, FreeTypeFontGenerator.Hinting.Full),
+    CONDENSED_LARGE("fonts/OpenSansCondensed-Light.ttf", 32, FreeTypeFontGenerator.Hinting.Full),
+
+    TITLE("fonts/OpenSauceSans-Black.ttf", 96, FreeTypeFontGenerator.Hinting.Full),
+    PLATES ("fonts/Platde Demo.ttf", 32, FreeTypeFontGenerator.Hinting.Full),
+    DIGIT_NUMBERS ("fonts/DSEG7Classic-Regular.ttf", 16, FreeTypeFontGenerator.Hinting.Full);
+
     private final BitmapFont font;
 
     Fonts(BitmapFont font) {

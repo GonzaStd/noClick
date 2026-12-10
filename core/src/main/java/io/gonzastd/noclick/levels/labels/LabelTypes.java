@@ -7,10 +7,10 @@ import com.kotcrab.vis.ui.building.utilities.Alignment;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 
 public enum LabelTypes {
-    TIMER(TimerText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT.getFont()),
-    OBJECTIVE(ObjectiveText.class, Color.ORANGE, Alignment.TOP_LEFT, Fonts.DEFAULT.getFont()),
-    INTERACT(InteractText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT.getFont()),
-    SELECTED_DEVICE_TEXT(SelectedDeviceText.class, Color.WHITE, Alignment.BOTTOM_LEFT, Fonts.DEFAULT.getFont());
+    TIMER(TimerText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DIGIT_NUMBERS.getFont()),
+    OBJECTIVE(ObjectiveText.class, Color.ORANGE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
+    INTERACT(InteractText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
+    SELECTED_DEVICE_TEXT(SelectedDeviceText.class, Color.WHITE, Alignment.BOTTOM_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont());
 
     final Class<? extends TextLabel> labelClass;
     final Color color;

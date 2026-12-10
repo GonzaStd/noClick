@@ -1,5 +1,7 @@
 package io.gonzastd.noclick.objects.global.devices;
 
+import java.util.Objects;
+
 public  class Action {
     private final int keycode;
     private final String name;
@@ -8,7 +10,7 @@ public  class Action {
     public Action(int keycode, String name, Runnable behavior) {
         this.keycode = keycode;
         this.name = name;
-        this.behavior = behavior;
+        this.behavior = behavior; //Objects.requireNonNull(behavior);
     }
 
     public int getKeycode() {
