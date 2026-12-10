@@ -10,8 +10,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
+import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 
 public class MenuScreen implements Screen {
@@ -21,14 +23,20 @@ public class MenuScreen implements Screen {
     private final BitmapFont titleFont;
     private final BitmapFont menuFont;
     private final TextButton.TextButtonStyle buttonStyle;
+    private final int pixelScale;
 
     public MenuScreen(NoClickGame game) {
         this.game = game;
-        this.stage = new Stage(new ScreenViewport());
+        this.pixelScale = CustomScaling.getPixelScale();
+        this.stage = new Stage(new ScalingViewport(
+            Scaling.none,
+            Level.ORIGINAL_VIRTUAL_WIDTH * this.pixelScale,
+            Level.ORIGINAL_VIRTUAL_HEIGHT * this.pixelScale
+        ));
 
         this.titleFont = Fonts.TITLE.getFont();
 
-        this.menuFont = Fonts.DEFAULT_MEDIUM.getFont();
+        this.menuFont = Fonts.DEFAULT_SMALL.getFont();
 
         this.buttonStyle = new TextButton.TextButtonStyle();
         this.buttonStyle.font = this.menuFont;
@@ -42,7 +50,7 @@ public class MenuScreen implements Screen {
         table.center();
 
         Label.LabelStyle titleStyle = new Label.LabelStyle(this.titleFont, Color.GREEN);
-        table.add(new Label("noClick", titleStyle)).padBottom(32).row();
+        table.add(new Label("noClick", titleStyle)).padBottom(32 * this.pixelScale).row();
 
         // Each option is added with an explicit call.
         this.addButtons(table, new MenuOption[]{
@@ -72,7 +80,12 @@ public class MenuScreen implements Screen {
         });
 
 
-        table.add(button).width(320).height(48).left().pad(4).row();
+        table.add(button)
+            .width(320 * this.pixelScale)
+            .height(24 * this.pixelScale)
+            .left()
+            .pad(2 * this.pixelScale)
+            .row();
     }
 
     private void addButtons(Table table, MenuOption[] options) {

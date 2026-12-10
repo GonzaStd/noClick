@@ -4,10 +4,22 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Scaling;
 
 public class CustomScaling extends Scaling {
+    private static int pixelScale = 1;
     private float sourceWidth;
     private float sourceHeight;
     private float targetWidth;
     private float targetHeight;
+
+    public static void setPixelScale(int pixelScale) {
+        if (pixelScale < 1) {
+            throw new IllegalArgumentException("Pixel scale must be at least 1.");
+        }
+        CustomScaling.pixelScale = pixelScale;
+    }
+
+    public static int getPixelScale() {
+        return pixelScale;
+    }
 
     public int getScale() {
         int scale;

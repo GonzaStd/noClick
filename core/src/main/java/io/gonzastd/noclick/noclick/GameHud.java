@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.labels.*;
@@ -31,10 +32,11 @@ public class GameHud implements Disposable {
         );
 
         OrthographicCamera camera = new OrthographicCamera();
+        int pixelScale = CustomScaling.getPixelScale();
         this.viewport = new ScalingViewport(
-            new CustomScaling(),
-            Level.ORIGINAL_VIRTUAL_WIDTH,
-            Level.ORIGINAL_VIRTUAL_HEIGHT,
+            Scaling.none,
+            Level.ORIGINAL_VIRTUAL_WIDTH * pixelScale,
+            Level.ORIGINAL_VIRTUAL_HEIGHT * pixelScale,
             camera
         );
         this.batch = new SpriteBatch();
@@ -58,9 +60,10 @@ public class GameHud implements Disposable {
             Table labelTable = new Table();
             labelTable.top();
             if (i != 0) {
-                labelTable.defaults().expandX().padLeft(10).left();
+                labelTable.defaults().expandX().padLeft(10 * pixelScale).left();
             } else {
-                labelTable.defaults().expandX().padTop(10).padLeft(10).left().row(); // Only first one in list.
+                labelTable.defaults().expandX().padTop(10 * pixelScale)
+                    .padLeft(10 * pixelScale).left().row(); // Only first one in list.
             }
 
             Label.LabelStyle labelStyle = labelType.createStyle();
@@ -96,7 +99,6 @@ public class GameHud implements Disposable {
 
         for (TextLabel textLabel: textLabels ) {
             Label label = new Label(textLabel.getText(), labelsStyle);
-            label.setFontScale(1f); // TODO: Allow manual modification for each label type, outside of this function.
             table.add(label); // for modifiers use table.defaults() at the constructor of this class.
         }
     }

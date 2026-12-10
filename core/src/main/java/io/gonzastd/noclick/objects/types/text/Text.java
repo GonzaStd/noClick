@@ -9,6 +9,7 @@ import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Disposable;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.objects.types.Drawable;
 import io.gonzastd.noclick.objects.types.Timerizable;
 
@@ -86,18 +87,25 @@ public class Text extends Timerizable implements Drawable, Disposable {
         this.backgroundColor = backgroundColor;
         this.padding = padding;
 
-        this.boxWidth = this.layout.width + this.padding * 2f;
-        this.boxHeight = this.layout.height + this.padding * 2f;
+        float pixelScale = CustomScaling.getPixelScale();
+        this.boxWidth = this.layout.width / pixelScale + this.padding * 2f;
+        this.boxHeight = this.layout.height / pixelScale + this.padding * 2f;
         this.hasBackground = true;
     }
 
     private void drawBackground(Matrix4 projectionMatrix) {
-        float boxX = this.position.x - this.padding;
-        float boxY = this.position.y - this.layout.height - this.padding;
+        float pixelScale = CustomScaling.getPixelScale();
+        float boxX = (this.position.x - this.padding) * pixelScale;
+        float boxY = (this.position.y - this.layout.height / pixelScale - this.padding) * pixelScale;
         this.shapeRenderer.setProjectionMatrix(projectionMatrix);
         this.shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         this.shapeRenderer.setColor(this.backgroundColor);
-        this.shapeRenderer.rect(boxX, boxY, this.boxWidth, this.boxHeight);
+        this.shapeRenderer.rect(
+            boxX,
+            boxY,
+            this.boxWidth * pixelScale,
+            this.boxHeight * pixelScale
+        );
         this.shapeRenderer.end();
     }
 
@@ -110,8 +118,12 @@ public class Text extends Timerizable implements Drawable, Disposable {
         }
 
         Matrix4 worldProjection = batch.getProjectionMatrix().cpy();
+        float pixelScale = CustomScaling.getPixelScale();
         Matrix4 uiProjection = new Matrix4().setToOrtho2D(
-            0, 0, Level.ORIGINAL_VIRTUAL_WIDTH, Level.ORIGINAL_VIRTUAL_HEIGHT
+            0,
+            0,
+            Level.ORIGINAL_VIRTUAL_WIDTH * pixelScale,
+            Level.ORIGINAL_VIRTUAL_HEIGHT * pixelScale
         );
 
         batch.end();
@@ -124,7 +136,12 @@ public class Text extends Timerizable implements Drawable, Disposable {
         Color originalFontColor = this.font.getColor().cpy();
         try {
             this.font.setColor(this.textColor);
-            this.font.draw(batch, this.text, this.position.x, this.position.y);
+            this.font.draw(
+                batch,
+                this.text,
+                Math.round(this.position.x * pixelScale),
+                Math.round(this.position.y * pixelScale)
+            );
         } finally {
             this.font.setColor(originalFontColor);
         }
