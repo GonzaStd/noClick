@@ -1,6 +1,6 @@
 package io.gonzastd.noclick.objects.types;
 
-public abstract class Timerizable {
+public class Timerizable {
     private boolean temporary;
     private float timeLeft;
 
