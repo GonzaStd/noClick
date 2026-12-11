@@ -44,9 +44,7 @@ final class HudLabels {
                 newTableGroup = this.createAlignedTable(alignment);
                 tableGroups.put(alignment, newTableGroup);
             } else {
-                throw new AssertionError(
-                    "Creation of tableGroups has to be made here, not before. tableGroupRecord always has to be null."
-                );
+                newTableGroup = tableGroupRecord;
             }
             Table alignedTable = new Table();
             alignedTable.top();
