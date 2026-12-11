@@ -23,6 +23,8 @@ public enum LabelTypes {
     OBJECTIVE(ObjectiveText.class, Color.ORANGE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
     INTERACT(InteractText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
     SELECTED_DEVICE_TEXT(SelectedDeviceText.class, Color.WHITE, Alignment.BOTTOM_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
+    NOTIFICATION(NotificationText.class, Color.WHITE, Alignment.TOP_RIGHT, Fonts.DEFAULT_MICRO.getFont(), true),
+    OUTCOME_NOTIFICATION(OutcomeNotificationText.class, Color.CYAN, Alignment.TOP_RIGHT, Fonts.DEFAULT_MICRO.getFont(), true);
 
     private final Class<? extends TextLabel> labelClass;
     private final Color color;
