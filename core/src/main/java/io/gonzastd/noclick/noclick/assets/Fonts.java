@@ -8,6 +8,7 @@ import io.gonzastd.noclick.noclick.CustomScaling;
 
 public enum Fonts { // 32 22 14
     BITMAP_DEFAULT(new BitmapFont()),
+    DEFAULT_MICRO("fonts/OpenSans-Regular.ttf", 8, FreeTypeFontGenerator.Hinting.Full),
     DEFAULT_VERY_SMALL("fonts/OpenSans-Regular.ttf", 12, FreeTypeFontGenerator.Hinting.Full),
     DEFAULT_SMALL("fonts/OpenSans-Regular.ttf", 16, FreeTypeFontGenerator.Hinting.Full),
     DEFAULT_MEDIUM("fonts/OpenSans-Regular.ttf", 22, FreeTypeFontGenerator.Hinting.Full),
