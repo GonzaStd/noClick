@@ -13,7 +13,6 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
-import io.gonzastd.noclick.levels.labels.*;
 import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.GameHud;
 import io.gonzastd.noclick.noclick.labels.LabelTypes;
