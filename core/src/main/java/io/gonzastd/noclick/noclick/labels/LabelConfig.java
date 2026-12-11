@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.scenes;
+package io.gonzastd.noclick.noclick.labels;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;

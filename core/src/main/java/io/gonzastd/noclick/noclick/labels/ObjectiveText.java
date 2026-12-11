@@ -1,6 +1,4 @@
-package io.gonzastd.noclick.levels.labels;
-
-import com.badlogic.gdx.Input;
+package io.gonzastd.noclick.noclick.labels;
 
 public class ObjectiveText extends TextLabel {
     int number;

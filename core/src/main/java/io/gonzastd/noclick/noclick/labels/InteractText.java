@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.levels.labels;
+package io.gonzastd.noclick.noclick.labels;
 
 import com.badlogic.gdx.Input;
 
