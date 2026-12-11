@@ -20,8 +20,6 @@ public class MenuScreen implements Screen {
 
     private final NoClickGame game;
     private final Stage stage;
-    private final BitmapFont titleFont;
-    private final BitmapFont menuFont;
     private final TextButton.TextButtonStyle buttonStyle;
     private final int pixelScale;
 
@@ -33,13 +31,8 @@ public class MenuScreen implements Screen {
             Level.ORIGINAL_VIRTUAL_WIDTH * this.pixelScale,
             Level.ORIGINAL_VIRTUAL_HEIGHT * this.pixelScale
         ));
-
-        this.titleFont = Fonts.TITLE.getFont();
-
-        this.menuFont = Fonts.DEFAULT_SMALL.getFont();
-
         this.buttonStyle = new TextButton.TextButtonStyle();
-        this.buttonStyle.font = this.menuFont;
+        this.buttonStyle.font = Fonts.DEFAULT_SMALL.getFont();
         this.buttonStyle.fontColor = Color.WHITE;
         this.buttonStyle.overFontColor = Color.GREEN;
         this.buttonStyle.downFontColor = Color.LIGHT_GRAY;
@@ -49,7 +42,7 @@ public class MenuScreen implements Screen {
         table.setFillParent(true);
         table.center();
 
-        Label.LabelStyle titleStyle = new Label.LabelStyle(this.titleFont, Color.GREEN);
+        Label.LabelStyle titleStyle = new Label.LabelStyle(Fonts.TITLE.getFont(), Color.GREEN);
         table.add(new Label("noClick", titleStyle)).padBottom(32 * this.pixelScale).row();
 
         // Each option is added with an explicit call.
@@ -137,7 +130,5 @@ public class MenuScreen implements Screen {
     @Override
     public void dispose() {
         this.stage.dispose();
-        this.titleFont.dispose();
-        this.menuFont.dispose();
     }
 }
