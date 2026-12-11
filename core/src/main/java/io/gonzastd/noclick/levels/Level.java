@@ -283,6 +283,13 @@ abstract public class Level implements Disposable {
             this.toggleMuteMusic();
         }
         Optional<DeviceActionResult> potentialDeviceResult = this.player.handleInput();
+        if (potentialDeviceResult.isPresent()) {
+            this.hud.showNotification(potentialDeviceResult.get().executionMessage());
+            Optional<String> potentialOutcomeMessage = potentialDeviceResult.get().outcomeMessage();
+            if (potentialOutcomeMessage.isPresent())
+                this.hud.showOutcomeNotification(potentialOutcomeMessage.get());
+        }
+        this.hud.act(delta);
         this.updateLevel(delta);
         this.updateMovableEntities(delta);
 
