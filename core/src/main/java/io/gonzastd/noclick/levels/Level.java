@@ -283,7 +283,6 @@ abstract public class Level implements Disposable {
         if (Gdx.input.isKeyJustPressed(Input.Keys.M)){
             this.toggleMuteMusic();
         }
-        this.player.handleInput();
         Optional<DeviceActionResult> potentialDeviceResult = this.player.handleInput();
         this.updateLevel(delta);
         this.updateMovableEntities(delta);
