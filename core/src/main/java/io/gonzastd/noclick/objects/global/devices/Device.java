@@ -31,9 +31,7 @@ public abstract class Device {
         String executionMessage = "(" + this.name + "): (" + result.state() + ") " + action.getName();
         Optional<String> outcomeMessage = Optional.empty();
         if (result.outcomeMessage().isPresent()) {
-            outcomeMessage = Optional.of(
-                "(" + this.name + "): " + result.outcomeMessage().get()
-            );
+            outcomeMessage = Optional.of(result.outcomeMessage().get());
         }
         return new DeviceActionResult(executionMessage, outcomeMessage);
     }
