@@ -65,7 +65,7 @@ public class Player extends MovableEntity {
         }
     }
 
-    public void handleInput() {
+    public Optional<DeviceActionResult> handleInput() {
         float dx = 0;
         float dy = 0;
 
@@ -88,12 +88,12 @@ public class Player extends MovableEntity {
             List<Action> deviceActions = this.selectedDevice.getActions();
             for (Action action : deviceActions) {
                 if (Gdx.input.isKeyJustPressed(action.getKeycode())) {
-                    action.execute();
+                    return Optional.of(this.selectedDevice.execute(action));
                 }
             }
         }
 
-
+        return Optional.empty();
     }
 
     public int getSelectedSlotIndex() {
