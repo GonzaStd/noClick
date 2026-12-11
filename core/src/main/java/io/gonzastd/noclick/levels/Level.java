@@ -74,7 +74,7 @@ abstract public class Level implements Disposable {
         this.sounds = new Array<>();
 
         for (LabelTypes labelType : LabelTypes.values()) {
-            this.labels.put(labelType.getTextLabelChildClass(), new ArrayList<>());
+            this.labels.put(labelType.getType(), new ArrayList<>());
         }
 
     }

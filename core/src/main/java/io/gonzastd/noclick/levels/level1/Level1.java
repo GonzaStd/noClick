@@ -229,7 +229,7 @@ public class Level1 extends Level {
     @Override
     protected void updateLevel(float delta) {
         this.firstPhaseTimer.updateTimeLeft(delta);
-        this.hud.updateLabelsTable(LabelTypes.TIMER.getTextLabelChildClass());
+        this.hud.updateLabelsTable(LabelTypes.TIMER.getType());
 
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
             this.addAll(this.npcs);

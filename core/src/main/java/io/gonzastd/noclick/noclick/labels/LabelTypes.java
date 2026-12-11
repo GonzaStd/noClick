@@ -81,7 +81,7 @@ public enum LabelTypes {
         return style;
     }
 
-    public Class<? extends TextLabel> getTextLabelChildClass() {
+    public Class<? extends TextLabel> getType() {
         return this.labelClass;
     }
 
