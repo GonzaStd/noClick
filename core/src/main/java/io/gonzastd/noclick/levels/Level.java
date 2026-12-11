@@ -16,6 +16,10 @@ import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.labels.*;
 import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.GameHud;
+import io.gonzastd.noclick.noclick.labels.LabelTypes;
+import io.gonzastd.noclick.noclick.labels.SelectedDeviceText;
+import io.gonzastd.noclick.noclick.labels.TextLabel;
+import io.gonzastd.noclick.objects.global.devices.DeviceActionResult;
 import io.gonzastd.noclick.objects.types.Timerizable;
 import io.gonzastd.noclick.objects.types.collidable.Collidable;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
@@ -280,6 +284,7 @@ abstract public class Level implements Disposable {
             this.toggleMuteMusic();
         }
         this.player.handleInput();
+        Optional<DeviceActionResult> potentialDeviceResult = this.player.handleInput();
         this.updateLevel(delta);
         this.updateMovableEntities(delta);
 

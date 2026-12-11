@@ -4,12 +4,14 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import io.gonzastd.noclick.objects.global.devices.Action;
 import io.gonzastd.noclick.objects.global.devices.Device;
+import io.gonzastd.noclick.objects.global.devices.DeviceActionResult;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
 import io.gonzastd.noclick.noclick.assets.Textures;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 public class Player extends MovableEntity {
     public static final int SPRITE_WIDTH = 16;
