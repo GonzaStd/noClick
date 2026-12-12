@@ -33,7 +33,7 @@ public class NoClickGame extends Game {
         Screen previousScreen = this.getScreen();
         Screen previousLevelScreen = this.lastScreen;
         Level currentLevel = level.create();
-        GameScreen nextScreen = new GameScreen(currentLevel);
+        GameScreen nextScreen = new GameScreen(currentLevel, this);
         this.setScreen(nextScreen);
         if (previousScreen != null) {
             previousScreen.dispose();
@@ -51,16 +51,27 @@ public class NoClickGame extends Game {
     }
 
     public void returnToMenu() {
-        if (this.getScreen() instanceof GameScreen) {
-            if (this.lastScreen != null) {
-                this.setScreen(new MenuScreen(this));
-                this.lastScreen.dispose();
-                this.lastScreen = null;
-            } else {
-                throw new IllegalStateException("lastScreen shouldn't be null if we are in game screen.");
+        Screen currentScreen = this.getScreen();
+        if (currentScreen instanceof GameScreen || currentScreen instanceof OutcomeScreen) {
+            if (this.lastScreen == null) {
+                throw new IllegalStateException("lastScreen shouldn't be null during a level.");
             }
+            this.setScreen(new MenuScreen(this));
+            currentScreen.dispose();
+            if (this.lastScreen != currentScreen) {
+                this.lastScreen.dispose();
+            }
+            this.lastScreen = null;
         }
 
+    }
+
+    void showOutcome(Level.Outcome outcome, String message) {
+        Screen outcomeScreen = switch (outcome) {
+            case DEFEAT -> new DefeatScreen(this, message);
+            case VICTORY -> new VictoryScreen(this, message);
+        };
+        this.setScreen(outcomeScreen);
     }
 
 

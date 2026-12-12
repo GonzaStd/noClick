@@ -38,6 +38,7 @@ import java.util.*;
 public class Level1 extends Level {
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
+    private static final float NPC_ALERT_RADIUS = 32f;
     public static float WAITING_TIME_FOR_RETURN_OF_NPCS = 3f;
     private final Utilities utilities = new Utilities();
     private Sound popSound;
@@ -203,6 +204,11 @@ public class Level1 extends Level {
         this.firstPhaseTimer.start();
 
         this.player.addDevice(new SDR(this.radioChannel, this.player.getSyncedReadOnlyCenter()));
+        this.hud.showModalBriefing(
+            "Welcome to parking level",
+            "Follow the objectives. When the timer ends, people will come. " +
+                "Avoid getting close to them because they will be alerted.",
+            () -> {  });
     }
 
     private static Level1Npcs getObjectiveNpc(StaticCar objectiveCar) {
@@ -243,8 +249,17 @@ public class Level1 extends Level {
         this.hud.updateLabelsTable(LabelTypes.TIMER.getType());
 
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
-            this.addAll(this.npcs);
-            this.hasFirstPhaseStarted = true;
+            this.hud.showModalBriefing(
+                "ATTENTION",
+                "People will come. Now that you found the objective car, stay near it and use your SDR tool " +
+                    "for being able to enter the car and get the classified documents! " +
+                    "Press button \"2\" on your keyboard to select it.",
+                () -> {
+                    this.addAll(this.npcs);
+                    this.hasFirstPhaseStarted = true;
+                }
+            );
+            return;
         }
         if (this.hasFirstPhaseStarted) {
             for (int i = this.npcs.size - 1; i >= 0; i--) {
@@ -258,7 +273,6 @@ public class Level1 extends Level {
                 }
             }
         }
-
 
         StaticCar car = this.findInteractableCar();
 
@@ -280,6 +294,28 @@ public class Level1 extends Level {
             this.popSound.play();
             this.add(car.makePlateMessage());
             this.add(getLastSeenSymbol(car));
+        }
+    }
+
+    @Override
+    protected void afterEntitiesUpdated() {
+        if (!this.hasFirstPhaseStarted) {
+            return;
+        }
+
+        Vector2 playerCenter = this.player.getCenterCopy();
+        for (Npc npc : this.npcs) {
+            if (Utilities.ObjectsCloseInRadius(
+                playerCenter,
+                npc.getCenterCopy(),
+                NPC_ALERT_RADIUS
+            )) {
+                this.finish(
+                    Outcome.DEFEAT,
+                    "You alerted a person for getting too close"
+                );
+                return;
+            }
         }
     }
 

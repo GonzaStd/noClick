@@ -7,10 +7,12 @@ import io.gonzastd.noclick.levels.Level;
 public class GameScreen implements Screen {
 
     private final Level currentLevel;
+    private final NoClickGame game;
     private boolean isMusicPausedByApp = false;
 
-    public GameScreen(Level level) {
+    public GameScreen(Level level, NoClickGame game) {
         this.currentLevel = level;
+        this.game = game;
     }
 
     @Override
@@ -23,6 +25,9 @@ public class GameScreen implements Screen {
     public void render(float delta) {
         this.currentLevel.update(delta);
         this.currentLevel.render();
+        this.currentLevel.getOutcome().ifPresent(outcome ->
+            this.game.showOutcome(outcome, this.currentLevel.getOutcomeMessage())
+        );
     }
 
     @Override
@@ -47,7 +52,9 @@ public class GameScreen implements Screen {
     }
 
     @Override
-    public void hide() {}
+    public void hide() {
+        Gdx.input.setInputProcessor(null);
+    }
 
     @Override
     public void dispose() {

@@ -1,13 +1,23 @@
 package io.gonzastd.noclick.noclick;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Window;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.assets.Fonts;
+import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.labels.TextLabel;
 
 public class GameHud implements Disposable {
@@ -16,6 +26,7 @@ public class GameHud implements Disposable {
     private final Stage stage;
     private final HudLabels labels;
     private final HudNotifications notifications;
+    private boolean modalOpen;
 
     public GameHud(Level level) {
         OrthographicCamera camera = new OrthographicCamera();
@@ -56,6 +67,64 @@ public class GameHud implements Disposable {
     public void act(float delta) {
         this.stage.act(delta);
         this.notifications.removeDetachedNotifications();
+    }
+
+    public void showModalBriefing(String title, String message, Runnable onConfirm) {
+        if (this.modalOpen) {
+            return;
+        }
+
+        int pixelScale = CustomScaling.getPixelScale();
+        Window.WindowStyle windowStyle = new Window.WindowStyle(
+            Fonts.DEFAULT_MEDIUM.getFont(),
+            Color.WHITE,
+            new TextureRegionDrawable(Textures.HUD_LABEL_BACKGROUND.getRegion())
+        );
+        Window window = new Window(title, windowStyle);
+        window.setModal(true);
+        window.setMovable(false);
+        window.pad(32 * pixelScale);
+
+        Label.LabelStyle messageStyle = new Label.LabelStyle(
+            Fonts.DEFAULT_SMALL.getFont(),
+            Color.WHITE
+        );
+        Label messageLabel = new Label(message, messageStyle);
+        messageLabel.setWrap(true);
+        window.add(messageLabel)
+            .width(300 * pixelScale)
+            .padBottom(12 * pixelScale)
+            .row();
+
+        TextButton.TextButtonStyle buttonStyle = new TextButton.TextButtonStyle();
+        buttonStyle.font = Fonts.DEFAULT_SMALL.getFont();
+        buttonStyle.fontColor = Color.WHITE;
+        buttonStyle.overFontColor = Color.GREEN;
+        buttonStyle.downFontColor = Color.LIGHT_GRAY;
+        TextButton confirmButton = new TextButton("OK", buttonStyle);
+        confirmButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                window.remove();
+                GameHud.this.modalOpen = false;
+                Gdx.input.setInputProcessor(null);
+                onConfirm.run();
+            }
+        });
+        window.add(confirmButton).width(100 * pixelScale).height(24 * pixelScale);
+
+        window.pack();
+        window.setPosition(
+            (this.viewport.getWorldWidth() - window.getWidth()) / 2f,
+            (this.viewport.getWorldHeight() - window.getHeight()) / 2f
+        );
+        this.stage.addActor(window);
+        this.modalOpen = true;
+        Gdx.input.setInputProcessor(this.stage);
+    }
+
+    public boolean isModalOpen() {
+        return this.modalOpen;
     }
 
     public void draw() {

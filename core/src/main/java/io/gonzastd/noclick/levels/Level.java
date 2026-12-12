@@ -28,6 +28,11 @@ import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
 import java.util.*;
 
 abstract public class Level implements Disposable {
+    public enum Outcome {
+        DEFEAT,
+        VICTORY
+    }
+
     public static final float ORIGINAL_VIRTUAL_WIDTH = 480f;
     public static final float ORIGINAL_VIRTUAL_HEIGHT = 480f;
 
@@ -46,6 +51,8 @@ abstract public class Level implements Disposable {
     private boolean isMusicMuted = false;
     private int displayedSlotIndex = -1;
     private TextLabel selectedSlotTextLabel;
+    private Outcome outcome;
+    private String outcomeMessage;
 
     protected final GameHud hud = new GameHud(this);
     private final Map<Class<? extends TextLabel>, List<TextLabel>> labels = new HashMap<>();
@@ -283,9 +290,29 @@ abstract public class Level implements Disposable {
 
     protected abstract void updateLevel(float delta);
 
+    protected void afterEntitiesUpdated() {}
+
+    protected final void finish(Outcome outcome, String message) {
+        this.outcome = Objects.requireNonNull(outcome);
+        this.outcomeMessage = message;
+
+    }
+
+    public final Optional<Outcome> getOutcome() {
+        return Optional.ofNullable(this.outcome);
+    }
+
+    public final String getOutcomeMessage() {
+        return this.outcomeMessage;
+    }
+
     public void update(float delta) {
         if (Gdx.input.isKeyJustPressed(Input.Keys.M)){
             this.toggleMuteMusic();
+        }
+        if (this.hud.isModalOpen()) {
+            this.hud.act(delta);
+            return;
         }
         Optional<DeviceActionResult> potentialDeviceResult = this.player.handleInput();
         if (potentialDeviceResult.isPresent()) {
@@ -296,7 +323,11 @@ abstract public class Level implements Disposable {
         }
         this.hud.act(delta);
         this.updateLevel(delta);
+        if (this.hud.isModalOpen()) {
+            return;
+        }
         this.updateMovableEntities(delta);
+        this.afterEntitiesUpdated();
 
         float pixelsPerUnit = this.getPixelsPerUnit();
 
