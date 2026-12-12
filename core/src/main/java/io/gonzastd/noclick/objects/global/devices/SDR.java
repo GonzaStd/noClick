@@ -74,7 +74,7 @@ public class SDR extends Device {
         private final ReadOnlyVector2 position;
         private String copiedKeycode;
         //private String copiedCommand;
-        private final Map<String, RadioSignal> detectedSignals = new LinkedHashMap<>();
+        //private final Map<String, RadioSignal> detectedSignals = new LinkedHashMap<>();
 
         private RadioState(RadioChannel channel, ReadOnlyVector2 position) {
             this.channel = Objects.requireNonNull(channel);
@@ -91,9 +91,9 @@ public class SDR extends Device {
                 return;
             }
             Object keycode = signal.data().get(RadioSignal.KEYCODE);
-            if (keycode instanceof String receivedKeycode) {
+            /*if (keycode instanceof String receivedKeycode) {
                 this.detectedSignals.put(receivedKeycode, signal);
-            }
+            }*/
         }
 
         @Override
