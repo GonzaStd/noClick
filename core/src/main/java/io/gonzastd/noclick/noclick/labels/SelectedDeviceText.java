@@ -29,7 +29,7 @@ public class SelectedDeviceText extends TextLabel {
         if (this.deviceName != null || this.actions != null) {
             text = " " + this.number + ") Device Selected: " + this.deviceName + "\n";
             for (Action action : this.actions) {
-                text = text.concat("  " + Input.Keys.toString(action.getKeycode()) + " -> " + action.getFixedMessage());
+                text = text.concat("  " + Input.Keys.toString(action.getKeycode()) + " -> " + action.getFixedMessage() + "\n");
             }
         } else {
             text = " " + this.number + ") Empty hand";
