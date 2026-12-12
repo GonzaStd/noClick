@@ -35,7 +35,6 @@ public enum Fonts { // 32 22 14
         fontParam.magFilter = Texture.TextureFilter.Linear;
         fontParam.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "\u2192"; // add → char
         boolean hasArrow = fontGenerator.hasGlyph('\u2192');
-        Gdx.app.log("FONT_CHECK", "Tiene flecha derecha: " + hasArrow);
         this.font = fontGenerator.generateFont(fontParam);
         fontGenerator.dispose();
     }
