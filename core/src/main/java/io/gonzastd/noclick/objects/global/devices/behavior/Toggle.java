@@ -18,7 +18,7 @@ public abstract class Toggle extends Behavior{
             return new BehaviorResult(ExecutionState.DEACTIVATED, outcomeMessage);
         }
 
-        Optional<String> outcomeMessage = this.onActivation();
+        Optional<String> outcomeMessage = this.whenActive();
         this.active = true;
         return new BehaviorResult(ExecutionState.ACTIVATED, outcomeMessage);
     }
@@ -27,7 +27,7 @@ public abstract class Toggle extends Behavior{
         return this.active;
     }
 
-    protected abstract Optional<String> onActivation();
+    protected abstract Optional<String> whenActive();
 
     protected abstract Optional<String> onDeactivation();
 }
