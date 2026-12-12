@@ -1,12 +1,12 @@
 package io.gonzastd.noclick.noclick;
 
 public enum MenuOption {
-    NEW_GAME("JUEGO NUEVO"),
-    CONTINUE_LAST_LEVEL("CONTINUAR"),
-    OPTIONS("OPCIONES"),
-    GLOSSARY("GLOSARIO"),
-    CREDITS("CRÉDITOS"),
-    EXIT_GAME("SALIR");
+    NEW_GAME("NEW GAME"),
+    CONTINUE_LAST_LEVEL("CONTINUE"),
+    OPTIONS("OPTIONS"),
+    GLOSSARY("GLOSSARY"),
+    CREDITS("CREDITS"),
+    EXIT_GAME("EXIT");
 
     private final String label;
 
