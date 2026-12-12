@@ -24,6 +24,7 @@ import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.global.*;
 import io.gonzastd.noclick.objects.attributes.Facing;
+import io.gonzastd.noclick.objects.global.Timer;
 import io.gonzastd.noclick.objects.global.devices.SDR;
 import io.gonzastd.noclick.objects.global.radio.RadioChannel;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityBuilder;
@@ -32,10 +33,7 @@ import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
 import io.gonzastd.noclick.objects.types.collidable.GameMap;
 import io.gonzastd.noclick.objects.ui.Symbol;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Level1 extends Level {
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
