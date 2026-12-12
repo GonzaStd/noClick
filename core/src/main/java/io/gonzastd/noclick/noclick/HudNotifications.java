@@ -63,7 +63,7 @@ final class HudNotifications {
         try {
             availableSlot = this.findAvailableSlot();
         } catch (IllegalStateException e) {
-            throw new AssertionError(
+            throw new IllegalStateException(
                 "There should be slots available " +
                     "because add() method removes the first notification if max notifications were reached"
             );
