@@ -113,10 +113,15 @@ abstract public class Level implements Disposable {
         this.displayedSlotIndex = slot;
 
         int deviceNumber = this.player.getSelectedSlotIndex() + 1;
-        this.selectedSlotTextLabel = new SelectedDeviceText(
-            deviceNumber,
-            this.player.getSelectedDevice()
-        );
+        if (deviceNumber == 1) {
+            this.selectedSlotTextLabel = new SelectedDeviceText(this.player.getAvailableDevices());
+        } else {
+            this.selectedSlotTextLabel = new SelectedDeviceText(
+                deviceNumber,
+                this.player.getSelectedDevice()
+            );
+        }
+
 
         this.addTextLabel(this.selectedSlotTextLabel);
     }

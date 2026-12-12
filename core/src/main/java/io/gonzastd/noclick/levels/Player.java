@@ -123,11 +123,16 @@ public class Player extends MovableEntity {
         }
     }
 
-    /*public List<Device> getInventory() { // this might be unnecessary.
+    private List<Device> getInventory() {
         if (this.inventory != null) {
             return this.inventory;
         } else {
             throw new IllegalCallerException("this method should only be called after initializing inventory");
         }
-    }*/
+    }
+
+    public List<Device> getAvailableDevices() {
+        List<Device> inventory = this.getInventory();
+        return inventory.subList(1, inventory.size());
+    }
 }
