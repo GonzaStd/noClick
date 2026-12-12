@@ -2,29 +2,56 @@ package io.gonzastd.noclick.levels.level1;
 
 import com.badlogic.gdx.math.Vector2;
 import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
+import io.gonzastd.noclick.objects.global.radio.RadioChannel;
+import io.gonzastd.noclick.objects.global.radio.RadioSignal;
+import io.gonzastd.noclick.objects.global.radio.RadioTransmitter;
 import io.gonzastd.noclick.objects.types.Actionable;
 import io.gonzastd.noclick.objects.types.Dependent;
 import io.gonzastd.noclick.objects.types.Positionable;
 
-public class CarKey implements Actionable, Positionable, Dependent {
+import java.util.Map;
+import java.util.Objects;
+
+public class CarKey implements Actionable, Positionable, Dependent, RadioTransmitter {
     private final String keycode;
+    private final RadioChannel radioChannel;
     private ReadOnlyVector2 position;
     private StaticCar car;
 
     private boolean isCarOpen = false;
 
-    public CarKey(String keycode) {
-        this.keycode = keycode;
+    public CarKey(String keycode, RadioChannel radioChannel) {
+        this.keycode = Objects.requireNonNull(keycode);
+        this.radioChannel = Objects.requireNonNull(radioChannel);
     }
 
     public void pressOpen() {
-        this.car.open(this.keycode, this.getCurrentPositionCopy());
-        this.isCarOpen = true;
+        if (this.transmit(RadioSignal.OPEN)) {
+            this.isCarOpen = true;
+        } else {
+            System.out.println(this.car.getPlate() + " tried to open and failed");
+        }
     }
 
     public void pressClose() {
-        this.car.close(this.keycode, this.getCurrentPositionCopy());
-        this.isCarOpen = false;
+        if (this.transmit(RadioSignal.CLOSE)) {
+            this.isCarOpen = false;
+        } else {
+            System.out.println(this.car.getPlate() + " tried to close and failed");
+        }
+    }
+
+    private boolean transmit(String command) {
+        Vector2 position = this.getCurrentPositionCopy();
+        RadioSignal signal = new RadioSignal(
+            command,
+            Map.of(
+                RadioSignal.KEYCODE, this.keycode,
+                RadioSignal.SOURCE_X, position.x,
+                RadioSignal.SOURCE_Y, position.y
+            )
+        );
+        return this.radioChannel.transmit(signal);
     }
 
     @Override
@@ -59,6 +86,16 @@ public class CarKey implements Actionable, Positionable, Dependent {
 
     @Override
     public ReadOnlyVector2 getSyncedReadOnlyPosition() {
+        return this.position;
+    }
+
+    @Override
+    public String getKey() {
+        return this.keycode;
+    }
+
+    @Override
+    public ReadOnlyVector2 getRadioPosition() {
         return this.position;
     }
 
