@@ -189,7 +189,7 @@ public class Level1 extends Level {
                 npcPath,
                 Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
                 carKey,
-                npcCar
+                null
             );
             this.npcs.add(npcEntity);
             this.npcCarKeys.put(npcEntity, carKey);

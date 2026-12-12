@@ -11,12 +11,10 @@ import io.gonzastd.noclick.objects.types.Positionable;
 import java.util.Map;
 import java.util.Objects;
 
-public class CarKey implements Actionable, Positionable, Dependent, RadioTransmitter {
+public class CarKey implements Actionable, Positionable, RadioTransmitter {
     private final String keycode;
     private final RadioChannel radioChannel;
     private ReadOnlyVector2 position;
-    private StaticCar car;
-
     private boolean isCarOpen = false;
 
     public CarKey(String keycode, RadioChannel radioChannel) {
@@ -27,16 +25,12 @@ public class CarKey implements Actionable, Positionable, Dependent, RadioTransmi
     public void pressOpen() {
         if (this.transmit(RadioSignal.OPEN)) {
             this.isCarOpen = true;
-        } else {
-            System.out.println(this.car.getPlate() + " tried to open and failed");
         }
     }
 
     public void pressClose() {
         if (this.transmit(RadioSignal.CLOSE)) {
             this.isCarOpen = false;
-        } else {
-            System.out.println(this.car.getPlate() + " tried to close and failed");
         }
     }
 
@@ -108,13 +102,4 @@ public class CarKey implements Actionable, Positionable, Dependent, RadioTransmi
         return null;
     }
 
-    @Override
-    public void setDependency(Object dependency) {
-        if (dependency instanceof StaticCar) {
-            this.car = (StaticCar) dependency;
-        } else {
-            throw new IllegalArgumentException("Dependency should be a " + StaticCar.class.getName() + " instead of: "
-                + dependency.getClass());
-        }
-    }
 }

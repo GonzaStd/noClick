@@ -8,6 +8,8 @@ import io.gonzastd.noclick.objects.types.Positionable;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
 import io.gonzastd.noclick.noclick.assets.Textures;
 
+import java.util.Optional;
+
 public class Npc extends MovableEntity {
     public static final int SPRITE_WIDTH = 16;
     public static final int SPRITE_HEIGHT = 16;
@@ -55,7 +57,7 @@ public class Npc extends MovableEntity {
         if (object instanceof Positionable) {
             ((Positionable) object).setPosition(this.getSyncedReadOnlyCenter());
         }
-        if (object instanceof Dependent) {
+        if (object instanceof Dependent && dependency != null) {
             ((Dependent) object).setDependency(dependency);
         }
     }
