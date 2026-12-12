@@ -25,6 +25,7 @@ import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.global.*;
 import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.global.devices.SDR;
+import io.gonzastd.noclick.objects.global.radio.RadioChannel;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityBuilder;
 import io.gonzastd.noclick.objects.global.tiled.WaypointEntityName;
 import io.gonzastd.noclick.objects.global.tiled.WaypointsHandler;
@@ -59,6 +60,8 @@ public class Level1 extends Level {
     private Timer firstPhaseTimer;
     private boolean hasFirstPhaseStarted = false;
     private final Array<Npc> npcs;
+    private final Map<Npc, CarKey> npcCarKeys = new HashMap<>();
+    private RadioChannel radioChannel;
 
     public Level1() {
         super("map/level-one.tmx");
@@ -149,6 +152,14 @@ public class Level1 extends Level {
 
         this.waypoints = Map.copyOf(waypoints);
 
+        this.radioChannel = new RadioChannel(
+            this.player.getSyncedReadOnlyCenter(),
+            StaticCar.SIGNAL_RANGE,
+            StaticCar.SIGNAL_RANGE
+        );
+        for (StaticCar car : carsArray) {
+            this.radioChannel.register(car);
+        }
         for (Level1Npcs npc : Level1Npcs.values()) {
             StaticCar npcCar = npcsCars.get(npc);
             WaypointEntityBuilder npcWaypointEntity = new WaypointEntityBuilder(
@@ -172,15 +183,17 @@ public class Level1 extends Level {
                 this.waypoints
             );
 
-            this.npcs.add(
-                new Npc(
-                    npcSpawn,
-                    npcPath,
-                    Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
-                    new CarKey(npcCar.getKeycode()),
-                    npcCar
-                )
+            CarKey carKey = new CarKey(npcCar.getKeycode(), this.radioChannel);
+            Npc npcEntity = new Npc(
+                npcSpawn,
+                npcPath,
+                Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
+                carKey,
+                npcCar
             );
+            this.npcs.add(npcEntity);
+            this.npcCarKeys.put(npcEntity, carKey);
+            this.radioChannel.registerTransmitter(carKey);
         }
 
 
@@ -191,7 +204,7 @@ public class Level1 extends Level {
         );
         this.firstPhaseTimer.start();
 
-        this.player.addDevice(new SDR());
+        this.player.addDevice(new SDR(this.radioChannel, this.player.getSyncedReadOnlyCenter()));
     }
 
     private static Level1Npcs getObjectiveNpc(StaticCar objectiveCar) {
@@ -242,6 +255,8 @@ public class Level1 extends Level {
                 if (npc.isFinished()) {
                     this.remove(npc);
                     this.npcs.removeIndex(i);
+                    CarKey carKey = this.npcCarKeys.remove(npc);
+                    this.radioChannel.unregisterTransmitter(carKey);
                 }
             }
         }
