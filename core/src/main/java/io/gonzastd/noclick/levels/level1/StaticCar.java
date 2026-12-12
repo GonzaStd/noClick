@@ -10,11 +10,13 @@ import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
 import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
+import io.gonzastd.noclick.objects.global.radio.RadioSignal;
+import io.gonzastd.noclick.objects.global.radio.RadioReceiver;
 import io.gonzastd.noclick.objects.types.collidable.static_.StaticEntity;
 import io.gonzastd.noclick.objects.types.shape.Circle;
 import io.gonzastd.noclick.objects.types.text.Text;
 
-public class StaticCar extends StaticEntity {
+public class StaticCar extends StaticEntity implements RadioReceiver {
     protected static final int SPRITE_WIDTH = 3* Constants.TILE_SIZE_IN_PIXELS;
     protected static final int SPRITE_HEIGHT = 2* Constants.TILE_SIZE_IN_PIXELS;
 
@@ -149,6 +151,28 @@ public class StaticCar extends StaticEntity {
 
     public String getKeycode() {
         return this.keycode;
+    }
+
+    @Override
+    public void receive(RadioSignal signal) {
+        if (!RadioSignal.OPEN.equals(signal.command()) && !RadioSignal.CLOSE.equals(signal.command())) {
+            return;
+        }
+        Vector2 signalPosition = new Vector2(
+            signal.requireFloat(RadioSignal.SOURCE_X),
+            signal.requireFloat(RadioSignal.SOURCE_Y)
+        );
+        String keycode = signal.requireString(RadioSignal.KEYCODE);
+        if (RadioSignal.OPEN.equals(signal.command())) {
+            this.open(keycode, signalPosition);
+        } else {
+            this.close(keycode, signalPosition);
+        }
+    }
+
+    @Override
+    public ReadOnlyVector2 getRadioPosition() {
+        return this.getSyncedReadOnlyCenter();
     }
 
     public void open(String incomingKeycode, Vector2 keyPositionCopied) {
