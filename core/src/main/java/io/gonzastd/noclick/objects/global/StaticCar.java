@@ -20,8 +20,8 @@ public class StaticCar extends StaticEntity implements RadioReceiver {
     protected static final int SPRITE_WIDTH = 3* Constants.TILE_SIZE_IN_PIXELS;
     protected static final int SPRITE_HEIGHT = 2* Constants.TILE_SIZE_IN_PIXELS;
 
-    protected static final int BOX_WIDTH = 38;
-    protected static final int BOX_HEIGHT = 24;
+    public static final int BOX_WIDTH = 38;
+    public static final int BOX_HEIGHT = 24;
 
     /*private static final float[] RIGHT_BOUNDS_VERTICES = new float[] { // still not used
         -0.5f, 0f,
