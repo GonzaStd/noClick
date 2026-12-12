@@ -1,7 +1,6 @@
-package io.gonzastd.noclick.levels.level1;
+package io.gonzastd.noclick.objects.global;
 
 import com.badlogic.gdx.math.Vector2;
-import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
 import io.gonzastd.noclick.objects.global.radio.RadioChannel;
 import io.gonzastd.noclick.objects.global.radio.RadioSignal;
 import io.gonzastd.noclick.objects.global.radio.RadioTransmitter;

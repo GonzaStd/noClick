@@ -1,15 +1,15 @@
-package io.gonzastd.noclick.levels.level1;
+package io.gonzastd.noclick.objects.global;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import io.gonzastd.noclick.levels.level1.Level1;
 import io.gonzastd.noclick.noclick.Constants;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.Utilities;
 import io.gonzastd.noclick.objects.attributes.Facing;
-import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
 import io.gonzastd.noclick.objects.global.radio.RadioSignal;
 import io.gonzastd.noclick.objects.global.radio.RadioReceiver;
 import io.gonzastd.noclick.objects.types.collidable.static_.StaticEntity;

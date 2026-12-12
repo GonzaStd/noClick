@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import io.gonzastd.noclick.levels.level1.StaticCar;
+import io.gonzastd.noclick.objects.global.StaticCar;
 
 import java.util.Objects;
 import java.util.function.Supplier;
