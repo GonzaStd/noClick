@@ -178,18 +178,12 @@ public class StaticCar extends StaticEntity implements RadioReceiver {
     public void open(String incomingKeycode, Vector2 keyPositionCopied) {
         if (this.canRespondToKey(incomingKeycode, keyPositionCopied) ) {
             this.isUnlocked = true;
-            System.out.println(this.getPlate() + " opened");
-        } else {
-            System.out.println(this.getPlate() + " tried to open and failed");
         }
     }
 
     public void close(String incomingKeycode, Vector2 keyPositionCopied) {
         if (this.canRespondToKey(incomingKeycode, keyPositionCopied) ) {
             this.isUnlocked = false;
-            System.out.println(this.getPlate() + " closed");
-        } else {
-            System.out.println(this.getPlate() + " tried to close and failed");
         }
     }
 
