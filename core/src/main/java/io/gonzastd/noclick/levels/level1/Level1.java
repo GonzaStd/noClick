@@ -218,7 +218,8 @@ public class Level1 extends Level {
                 "\n\nFollow the objectives. When the timer ends, people will come. " +
                 "Avoid getting close to them because they will be alerted. " +
                 "\n\nThey'll come walking down the sidewalk so be careful where you will be positioned when they come." +
-                "\n\nYou can walk with WASD keys. Be fast. Good luck!",
+                "\n\nYou can walk with WASD keys. Pay attention to labels from the top left corner. " +
+                "You will use (E) and (F) to interact. Be fast. Good luck!",
             () -> {
                 this.addTextLabel(
                     new ObjectiveText(
