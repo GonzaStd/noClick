@@ -48,10 +48,7 @@ public class MenuScreen implements Screen {
         // Each option is added with an explicit call.
         this.addButtons(table, new MenuOption[]{
             MenuOption.NEW_GAME,
-            MenuOption.CONTINUE_LAST_LEVEL,
             MenuOption.OPTIONS,
-            MenuOption.GLOSSARY,
-            MenuOption.CREDITS,
             MenuOption.EXIT_GAME
             }
         );
@@ -91,6 +88,7 @@ public class MenuScreen implements Screen {
     private void handleClick(MenuOption option) {
         switch (option) {
             case MenuOption.NEW_GAME: this.game.startLevel(1); break;
+            case MenuOption.OPTIONS: this.game.openOptions(); break;
             case MenuOption.CONTINUE_LAST_LEVEL: this.game.continueLastLevel(); break;
             case MenuOption.EXIT_GAME: Gdx.app.exit(); break;
             default: break;

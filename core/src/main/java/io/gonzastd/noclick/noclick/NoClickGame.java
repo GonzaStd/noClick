@@ -63,7 +63,14 @@ public class NoClickGame extends Game {
             }
             this.lastScreen = null;
         }
+    }
 
+    public void openOptions() {
+        Screen previousScreen = this.getScreen();
+        this.setScreen(new OptionsScreen(this));
+        if (previousScreen != null) {
+            previousScreen.dispose();
+        }
     }
 
     void showOutcome(Level.Outcome outcome, String message) {

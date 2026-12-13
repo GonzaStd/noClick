@@ -13,6 +13,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
+import io.gonzastd.noclick.noclick.AudioSettings;
 import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.GameHud;
 import io.gonzastd.noclick.noclick.labels.LabelTypes;
@@ -138,13 +139,19 @@ abstract public class Level implements Disposable {
     private void toggleMuteMusic() {
         if (this.backgroundMusic != null) {
             if (this.isMusicMuted) {
-                this.backgroundMusic.setVolume(this.lastMusicVolume);
+                this.backgroundMusic.setVolume(AudioSettings.getMusicVolume());
                 this.isMusicMuted = false;
             } else {
                 this.lastMusicVolume = this.backgroundMusic.getVolume();
                 this.backgroundMusic.setVolume(0f);
                 this.isMusicMuted = true;
             }
+        }
+    }
+
+    protected final void playSound(Sound sound) {
+        if (sound != null) {
+            sound.play(AudioSettings.getSoundVolume());
         }
     }
 
@@ -248,7 +255,9 @@ abstract public class Level implements Disposable {
         if (this.backgroundMusicPath != null) {
             this.backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal(this.backgroundMusicPath));
             this.backgroundMusic.setLooping(true);
-            this.backgroundMusic.setVolume(0.4f);
+            this.backgroundMusic.setVolume(io.gonzastd.noclick.noclick.AudioSettings.getMusicVolume());
+            this.lastMusicVolume = io.gonzastd.noclick.noclick.AudioSettings.getMusicVolume();
+            this.isMusicMuted = false;
             this.backgroundMusic.play();
         }
         this.defeatSound = Gdx.audio.newSound(Gdx.files.internal("sounds/defeat_sound.mp3"));
@@ -299,8 +308,8 @@ abstract public class Level implements Disposable {
 
     protected final void finish(Outcome outcome, String message) {
         switch (outcome) {
-            case DEFEAT -> this.defeatSound.play();
-            case VICTORY -> this.victorySound.play();
+            case DEFEAT -> this.playSound(this.defeatSound);
+            case VICTORY -> this.playSound(this.victorySound);
         }
         this.outcome = Objects.requireNonNull(outcome);
         this.outcomeMessage = message;

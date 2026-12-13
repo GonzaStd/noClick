@@ -346,13 +346,13 @@ public class Level1 extends Level {
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
-            this.popSound.play();
+            this.playSound(this.popSound);
             this.add(car.makePlateMessage());
             this.add(getCarSymbol(car, TextureRegions.EYE));
         }
 
         if (car.isUnlocked() && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
-            this.popSound.play();
+            this.playSound(this.popSound);
             if (car == this.objectiveCar) {
                 this.hud.showModalBriefing(
                     "Vehicle Documents",
@@ -405,7 +405,7 @@ public class Level1 extends Level {
             this.add(getCarSymbol(car, symbolRegion));
 
             if (this.isPlayerNearCar(playerCenter, car)) {
-                (isUnlocked ? this.carUnlockSound : this.carLockSound).play();
+                this.playSound(isUnlocked ? this.carUnlockSound : this.carLockSound);
             }
         }
     }
