@@ -46,7 +46,7 @@ public class Player extends MovableEntity {
             startX,
             startY,
             65f,
-            Textures.CHARACTER_SPRITESHEET,
+            Textures.CHARACTER_SPRITESHEET_PLAYER,
             (float) Player.SPRITE_WIDTH,
             (float) Player.SPRITE_HEIGHT,
             Player.BOX_WIDTH,

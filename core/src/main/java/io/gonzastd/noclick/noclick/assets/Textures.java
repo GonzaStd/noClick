@@ -10,7 +10,8 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 public enum Textures {
-    CHARACTER_SPRITESHEET("sprites/character_base_16x16.png"),
+    CHARACTER_SPRITESHEET_PLAYER("sprites/character_player_16x16.png"),
+    CHARACTER_SPRITESHEET_NPC("sprites/character_npc_16x16.png"),
     CAR_BODY("sprites/car/car_right_body_grayscale.png"),
     CAR_DETAILS("sprites/car/car_right_details.png"),
     CONTEXT_ICONS("ui/context_icons.png"),

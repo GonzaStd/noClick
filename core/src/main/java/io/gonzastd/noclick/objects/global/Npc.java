@@ -8,8 +8,6 @@ import io.gonzastd.noclick.objects.types.Positionable;
 import io.gonzastd.noclick.objects.types.collidable.movable.MovableEntity;
 import io.gonzastd.noclick.noclick.assets.Textures;
 
-import java.util.Optional;
-
 public class Npc extends MovableEntity {
     public static final int SPRITE_WIDTH = 16;
     public static final int SPRITE_HEIGHT = 16;
@@ -40,7 +38,7 @@ public class Npc extends MovableEntity {
             spawnPosition.x,
             spawnPosition.y,
             60f,
-            Textures.CHARACTER_SPRITESHEET,
+            Textures.CHARACTER_SPRITESHEET_NPC,
             (float) Npc.SPRITE_WIDTH,
             (float) Npc.SPRITE_HEIGHT,
             Npc.BOX_WIDTH,
