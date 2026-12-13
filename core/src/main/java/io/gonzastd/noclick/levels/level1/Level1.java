@@ -42,6 +42,8 @@ public class Level1 extends Level {
     public static float WAITING_TIME_FOR_RETURN_OF_NPCS = 3f;
     private final Utilities utilities = new Utilities();
     private Sound popSound;
+    private Sound carLockSound;
+    private Sound carUnlockSound;
     private final MapLayer parkingSlotsLayer;
     private final MapLayer waypointsLayer;
     private static final Color[] CAR_COLORS = {
@@ -53,6 +55,7 @@ public class Level1 extends Level {
         Color.LIGHT_GRAY
     };
     private Map<Integer, StaticCar> cars;
+    private final Map<StaticCar, Boolean> carLockStates = new HashMap<>();
     private InteractText seePlateMessage;
     private InteractText searchDocumentsMessage;
 
@@ -79,6 +82,10 @@ public class Level1 extends Level {
         this.setBackgroundMusicPath("music/day_in_the_park.mp3");
         this.popSound = Gdx.audio.newSound(Gdx.files.internal("sounds/pop.ogg"));
         this.add(this.popSound);
+        this.carLockSound = Gdx.audio.newSound(Gdx.files.internal("sounds/car_lock_sound.mp3"));
+        this.add(this.carLockSound);
+        this.carUnlockSound = Gdx.audio.newSound(Gdx.files.internal("sounds/car_unlock_sound.mp3"));
+        this.add(this.carUnlockSound);
         int parkOffsetX = Constants.TILE_SIZE_IN_PIXELS * 8; // You can't go to the park that is 8 tiles long.
         GameMap drawableMap = new GameMap(super.getMapRenderer(),
             - ((float) parkOffsetX / 2),
@@ -120,6 +127,9 @@ public class Level1 extends Level {
             }
         }
         this.cars = Map.copyOf(cars);
+        for (StaticCar car : this.cars.values()) {
+            this.carLockStates.put(car, car.isUnlocked());
+        }
         Array<StaticCar> carsArray = new Array<>();
         carsArray.addAll(this.cars.values().toArray(new StaticCar[0]));
         super.addAll(carsArray);
@@ -252,8 +262,10 @@ public class Level1 extends Level {
         }
         return null;
     }
+
     @Override
     protected void updateLevel(float delta) {
+        this.updateCarLockEvents();
         this.firstPhaseTimer.updateTimeLeft(delta);
         this.hud.updateLabelsTable(LabelTypes.TIMER.getType());
 
@@ -336,7 +348,7 @@ public class Level1 extends Level {
         if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
             this.popSound.play();
             this.add(car.makePlateMessage());
-            this.add(getLastSeenSymbol(car));
+            this.add(getCarSymbol(car, TextureRegions.EYE));
         }
 
         if (car.isUnlocked() && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
@@ -366,6 +378,35 @@ public class Level1 extends Level {
             }
 
 
+        }
+    }
+
+    private boolean isPlayerNearCar(Vector2 playerCenter, StaticCar car) {
+        return Utilities.ObjectsCloseInRadius(
+            playerCenter,
+            car.getCenterCopy(),
+            100f
+        );
+    }
+
+    private void updateCarLockEvents() {
+        Vector2 playerCenter = this.player.getCenterCopy();
+        for (StaticCar car : this.cars.values()) {
+            boolean isUnlocked = car.isUnlocked();
+            boolean wasUnlocked = this.carLockStates.get(car);
+            if (isUnlocked == wasUnlocked) {
+                continue;
+            }
+            this.carLockStates.put(car, isUnlocked);
+
+            TextureRegions symbolRegion = isUnlocked
+                ? TextureRegions.OPEN_PADLOCK
+                : TextureRegions.CLOSE_PADLOCK;
+            this.add(getCarSymbol(car, symbolRegion));
+
+            if (this.isPlayerNearCar(playerCenter, car)) {
+                (isUnlocked ? this.carUnlockSound : this.carLockSound).play();
+            }
         }
     }
 
@@ -402,7 +443,7 @@ public class Level1 extends Level {
         }
     }
 
-    private static Symbol getLastSeenSymbol(StaticCar car) {
+    private static Symbol getCarSymbol(StaticCar car, TextureRegions textureRegion) {
         float HeightOfPlatePortionOfCar = (float) StaticCar.BOX_HEIGHT / 4;
         float symbolDistanceX = 14f;
 
@@ -413,7 +454,7 @@ public class Level1 extends Level {
         } else if (car.getFacing() == Facing.RIGHT){
             symbolPositionX = car.getCurrentPositionCopy().x + symbolDistanceX + StaticCar.BOX_WIDTH;
         }
-        Symbol newSymbol = new Symbol(TextureRegions.EYE, symbolPositionX, symbolPositionY);
+        Symbol newSymbol = new Symbol(textureRegion, symbolPositionX, symbolPositionY);
         newSymbol.setTimeLeft(2f);
         return newSymbol;
     }

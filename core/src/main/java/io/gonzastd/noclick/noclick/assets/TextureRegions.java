@@ -5,7 +5,9 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 public enum TextureRegions {
     EYE(Textures.CONTEXT_ICONS, 0, 0, 14, 14),
     USE_HAND(Textures.CONTEXT_ICONS, 0, 14, 14, 14),
-    INTERACT_HAND(Textures.CONTEXT_ICONS, 0, 28, 14, 14);
+    INTERACT_HAND(Textures.CONTEXT_ICONS, 0, 28, 14, 14),
+    CLOSE_PADLOCK(Textures.CONTEXT_ICONS, 0, 42, 14, 14),
+    OPEN_PADLOCK(Textures.CONTEXT_ICONS, 0, 56, 14, 14);
 
     private final Textures texture;
     private final int x;
