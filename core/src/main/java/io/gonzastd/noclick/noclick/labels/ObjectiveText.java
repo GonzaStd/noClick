@@ -4,12 +4,11 @@ public class ObjectiveText extends TextLabel {
     int number;
     String message;
 
-    public ObjectiveText(ObjectiveText lastObjective, String message) {
-        if (lastObjective == null) {
-            this.number = 1;
-        } else {
-            this.number = lastObjective.number + 1;
+    public ObjectiveText(int number, String message) {
+        if (number < 1) {
+            throw new IllegalArgumentException("number should be natural");
         }
+        this.number = number;
         this.message = message;
     }
 

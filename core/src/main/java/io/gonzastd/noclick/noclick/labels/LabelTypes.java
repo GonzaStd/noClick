@@ -16,12 +16,12 @@ public enum LabelTypes {
         false,
         10f,
         10f,
-        10f,
+        0,
         10f,
         false
     ),
-    OBJECTIVE(ObjectiveText.class, Color.ORANGE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
-    INTERACT(InteractText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
+    OBJECTIVE(ObjectiveText.class, Color.ORANGE, Alignment.TOP_LEFT, Fonts.DEFAULT_MICRO.getFont()),
+    INTERACT(InteractText.class, Color.WHITE, Alignment.TOP_LEFT, Fonts.DEFAULT_MICRO.getFont()),
     SELECTED_DEVICE_TEXT(SelectedDeviceText.class, Color.WHITE, Alignment.BOTTOM_LEFT, Fonts.DEFAULT_VERY_SMALL.getFont()),
     NOTIFICATION(NotificationText.class, Color.WHITE, Alignment.TOP_RIGHT, Fonts.DEFAULT_MICRO.getFont(), true),
     OUTCOME_NOTIFICATION(OutcomeNotificationText.class, Color.CYAN, Alignment.TOP_RIGHT, Fonts.DEFAULT_MICRO.getFont(), true);

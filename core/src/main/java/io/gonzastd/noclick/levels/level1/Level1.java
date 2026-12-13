@@ -61,6 +61,7 @@ public class Level1 extends Level {
     private final Array<Npc> npcs;
     private final Map<Npc, CarKey> npcCarKeys = new HashMap<>();
     private RadioChannel radioChannel;
+    private boolean hasFirstPhaseFinished = false;
 
     public Level1() {
         super("map/level-one.tmx");
@@ -121,13 +122,6 @@ public class Level1 extends Level {
         super.addAll(carsArray);
 
         StaticCar objectiveCar = carsArray.get(this.utilities.genRandomNumberInClosedInterval(0, carsArray.size - 1));
-        this.addTextLabel(
-            new ObjectiveText(
-            null,
-            "Find the car with the next plate: "
-            + objectiveCar.getPlate()
-            )
-        );
 
         HashMap<Level1Npcs, StaticCar> npcsCars = new HashMap<>();
 
@@ -196,7 +190,7 @@ public class Level1 extends Level {
         }
 
 
-        this.firstPhaseTimer = new Timer(11f); // Time when NPCs will start appearing and do their routine.
+        this.firstPhaseTimer = new Timer(16f); // Time when NPCs will start appearing and do their routine.
         this.firstPhaseTimer.start();
         this.addTextLabel(
             new TimerText(this.firstPhaseTimer)
@@ -207,8 +201,18 @@ public class Level1 extends Level {
         this.hud.showModalBriefing(
             "Welcome to parking level",
             "Follow the objectives. When the timer ends, people will come. " +
-                "Avoid getting close to them because they will be alerted.",
-            () -> {  });
+                "\n\nAvoid getting close to them because they will be alerted. " +
+                "\n\nThey'll come walking on the street so be careful where you will be positioned when they come.",
+            () -> {
+                this.addTextLabel(
+                    new ObjectiveText(
+                        1,
+                        "Find the car with the next plate and stay near it: "
+                            + this.objectiveCar.getPlate()
+                    )
+                );
+            }
+        );
     }
 
     private static Level1Npcs getObjectiveNpc(StaticCar objectiveCar) {
@@ -261,7 +265,7 @@ public class Level1 extends Level {
             );
             return;
         }
-        if (this.hasFirstPhaseStarted) {
+        if (this.hasFirstPhaseStarted && !this.hasFirstPhaseFinished) {
             for (int i = this.npcs.size - 1; i >= 0; i--) {
                 Npc npc = this.npcs.get(i);
                 npc.handleMovement(delta);
