@@ -8,6 +8,10 @@ public class Timer extends Timerizable {
         this.timeLeft = timeLeft;
     }
 
+    public boolean hasStarted() {
+        return this.isTemporary();
+    }
+
     @Override
     public void setTimeLeft(float timeLeft) {
         throw new IllegalCallerException("Timer cannot be set more than once (it is only set by constructor)");

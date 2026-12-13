@@ -30,7 +30,10 @@ public class Timerizable {
         if (this.isTemporary()) {
             return (this.getTimeLeft() <= 0f);
         } else {
-            throw new IllegalCallerException("This method should only be called if this is temporary.");
+            throw new IllegalCallerException(
+                "This method should only be called if this is temporary." +
+                    "This gets temporary when time left is set."
+            );
         }
     }
 }
