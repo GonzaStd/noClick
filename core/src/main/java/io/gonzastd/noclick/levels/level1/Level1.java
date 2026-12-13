@@ -54,6 +54,7 @@ public class Level1 extends Level {
     };
     private Map<Integer, StaticCar> cars;
     private InteractText seePlateMessage;
+    private InteractText searchDocumentsMessage;
 
     private Map<String, Vector2> waypoints;
     private Timer firstPhaseTimer;
@@ -61,7 +62,9 @@ public class Level1 extends Level {
     private final Array<Npc> npcs;
     private final Map<Npc, CarKey> npcCarKeys = new HashMap<>();
     private RadioChannel radioChannel;
+    private StaticCar objectiveCar;
     private boolean hasFirstPhaseFinished = false;
+    final Timer waitToOpenCar = new Timer(5f);
 
     public Level1() {
         super("map/level-one.tmx");
@@ -121,13 +124,13 @@ public class Level1 extends Level {
         carsArray.addAll(this.cars.values().toArray(new StaticCar[0]));
         super.addAll(carsArray);
 
-        StaticCar objectiveCar = carsArray.get(this.utilities.genRandomNumberInClosedInterval(0, carsArray.size - 1));
+        this.objectiveCar = carsArray.get(this.utilities.genRandomNumberInClosedInterval(0, carsArray.size - 1));
 
         HashMap<Level1Npcs, StaticCar> npcsCars = new HashMap<>();
 
-        Level1Npcs objectiveNpc = Level1.getObjectiveNpc(objectiveCar);
+        Level1Npcs objectiveNpc = Level1.getObjectiveNpc(this.objectiveCar);
 
-        npcsCars.put(objectiveNpc, objectiveCar);
+        npcsCars.put(objectiveNpc, this.objectiveCar);
 
         for (Level1Npcs npc : Level1Npcs.values()) {
             if (npc == objectiveNpc) continue; // next iteration because it is already assigned
@@ -255,10 +258,18 @@ public class Level1 extends Level {
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
             this.hud.showModalBriefing(
                 "ATTENTION",
-                "People will come. Now that you found the objective car, stay near it and use your SDR tool " +
+                "People will come. Now that you found the objective car, use your SDR tool " +
                     "for being able to enter the car and get the classified documents! " +
-                    "Press button \"2\" on your keyboard to select it.",
+                    "\nPress button 2 on your keyboard to select it and do one of the next attacks:" +
+                    "\n* First copy car key signal (C), after that use the same signal to open (O)" +
+                    "\n* (J) Do Jamming to interfere the lock signal (after the person opened the car) and avoid locking car again.",
                 () -> {
+                    this.addTextLabel(
+                        new ObjectiveText(
+                            2,
+                            "Do one of the next attacks: Copy & repeat or Jamming "
+                        )
+                    );
                     this.addAll(this.npcs);
                     this.hasFirstPhaseStarted = true;
                 }
@@ -276,15 +287,30 @@ public class Level1 extends Level {
                     this.radioChannel.unregisterTransmitter(carKey);
                 }
             }
+            if (this.npcs.isEmpty()) {
+                this.hud.showModalBriefing(
+                    "ATTENTION",
+                    "If you are making a repeat attack, make sure to open the car before its too late!",
+                    () -> {
+                        this.waitToOpenCar.start();
+                    }
+                );
+                this.hasFirstPhaseFinished = true;
+            }
         }
+
+        this.waitToOpenCar.updateTimeLeft(delta);
+
+        if (this.waitToOpenCar.hasStarted() && this.waitToOpenCar.isTimeFinished() && !this.objectiveCar.isUnlocked()) {
+            this.finish(Outcome.DEFEAT, "Objective car is not unlocked and its too late to unlock it.");
+        }
+
+
 
         StaticCar car = this.findInteractableCar();
 
         if (car == null) {
-            if (this.seePlateMessage != null) {
-                this.removeTextLabel(this.seePlateMessage);
-                this.seePlateMessage = null;
-            }
+            this.removeCarInteractionMessages();
             return;
         }
 
@@ -294,10 +320,61 @@ public class Level1 extends Level {
             this.addTextLabel(this.seePlateMessage);
         }
 
+        if (car.isUnlocked()) {
+            if (this.searchDocumentsMessage == null) {
+                this.searchDocumentsMessage =
+                    new InteractText(Input.Keys.F, "Search for documents");
+                this.addTextLabel(this.searchDocumentsMessage);
+            }
+        } else if (this.searchDocumentsMessage != null) {
+            this.removeTextLabel(this.searchDocumentsMessage);
+            this.searchDocumentsMessage = null;
+        }
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
             this.popSound.play();
             this.add(car.makePlateMessage());
             this.add(getLastSeenSymbol(car));
+        }
+
+        if (car.isUnlocked() && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
+            this.popSound.play();
+            if (car == this.objectiveCar) {
+                this.hud.showModalBriefing(
+                    "Vehicle Documents",
+                    "VEHICLE REGISTRATION CERTIFICATE\n" +
+                        "Registration: " + car.getPlate() + "\n" +
+                        "Registered owner: Evelyn Carter\n" +
+                        "Address: 1847 Westlake Avenue, Seattle, WA 98109, USA\n\n" +
+                        "NORTHSTAR DATA SYSTEMS - FACILITY ACCESS NOTICE\n" +
+                        "Project: Borealis Data Center\n" +
+                        "Site: 9200 Meridian Parkway, Ashburn, VA 20147, USA\n" +
+                        "Notice: Restricted infrastructure schematics are held in the " +
+                        "Borealis archive. Authorized personnel only.",
+                    () -> this.finish(
+                        Outcome.VICTORY,
+                        "Congratulations! You have found the documents"
+                    )
+                );
+            } else {
+                this.finish(
+                    Outcome.DEFEAT,
+                    "You hacked the wrong car! " +
+                    "You have lost your chance to complete the job.");
+            }
+
+
+        }
+    }
+
+    private void removeCarInteractionMessages() {
+        if (this.seePlateMessage != null) {
+            this.removeTextLabel(this.seePlateMessage);
+            this.seePlateMessage = null;
+        }
+        if (this.searchDocumentsMessage != null) {
+            this.removeTextLabel(this.searchDocumentsMessage);
+            this.searchDocumentsMessage = null;
         }
     }
 
