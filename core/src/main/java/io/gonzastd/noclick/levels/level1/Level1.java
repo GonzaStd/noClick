@@ -37,6 +37,7 @@ import java.util.*;
 
 public class Level1 extends Level {
     private static final float FIRST_PHASE_TIME = 31;
+    private static final float WAIT_TO_OPEN_CAR_TIME = 12;
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
     public static float CAR_DOOR_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_HEIGHT / 2)
@@ -64,14 +65,16 @@ public class Level1 extends Level {
     private InteractText searchDocumentsMessage;
 
     private Map<String, Vector2> waypoints;
-    private Timer firstPhaseTimer;
+    private Timer firstPhaseTimer = new Timer(Level1.FIRST_PHASE_TIME);
+    private TimerText firstPhaseTimerText;
+    private boolean hasFirstPhaseFinished = false;
     private boolean hasFirstPhaseStarted = false;
+    final Timer waitToOpenCarTimer = new Timer(Level1.WAIT_TO_OPEN_CAR_TIME);
+    private TimerText waitToOpenCarTimerText;
     private final Array<Npc> npcs;
     private final Map<Npc, CarKey> npcCarKeys = new HashMap<>();
     private RadioChannel radioChannel;
     private StaticCar objectiveCar;
-    private boolean hasFirstPhaseFinished = false;
-    final Timer waitToOpenCar = new Timer(5f);
 
     public Level1() {
         super("map/level-one.tmx");
@@ -208,10 +211,10 @@ public class Level1 extends Level {
         }
 
 
-        this.firstPhaseTimer = new Timer(Level1.FIRST_PHASE_TIME); // Time when NPCs will start appearing and do their routine.
         this.firstPhaseTimer.start();
+        this.firstPhaseTimerText = new TimerText(this.firstPhaseTimer);
         this.addTextLabel(
-            new TimerText(this.firstPhaseTimer)
+            this.firstPhaseTimerText
         );
         this.firstPhaseTimer.start();
 
@@ -332,8 +335,8 @@ public class Level1 extends Level {
                 this.hud.showModalBriefing(
                     "ATTENTION",
                     "If you are making a repeat attack, make sure to open the car before its too late! (You'll only can if you copied signal the rigth way)" +
-                    "\nIf you did jamming the right way, car should already be open!" +
-                    "\nOnce the car is open you should search for the documents,",
+                    "\n\nIf you did jamming the right way, car should already be open!" +
+                    "\n\nOnce the car is open you should search for the documents",
                     () -> {
                         this.addTextLabel(
                             new ObjectiveText(
@@ -341,16 +344,21 @@ public class Level1 extends Level {
                                 "Find the documents inside the car!"
                             )
                         );
-                        this.waitToOpenCar.start();
+                        this.waitToOpenCarTimer.start();
+                        this.waitToOpenCarTimerText = new TimerText(this.waitToOpenCarTimer);
+                        this.addTextLabel(
+                            this.waitToOpenCarTimerText
+                        );
                     }
                 );
+                this.removeTextLabel(this.firstPhaseTimerText);
                 this.hasFirstPhaseFinished = true;
             }
         }
 
-        this.waitToOpenCar.updateTimeLeft(delta);
+        this.waitToOpenCarTimer.updateTimeLeft(delta);
 
-        if (this.waitToOpenCar.hasStarted() && this.waitToOpenCar.isTimeFinished() && !this.objectiveCar.isUnlocked()) {
+        if (this.waitToOpenCarTimer.hasStarted() && this.waitToOpenCarTimer.isTimeFinished() && !this.objectiveCar.isUnlocked()) {
             this.finish(Outcome.DEFEAT, "Objective car is not unlocked and its too late to unlock it.");
         }
 
