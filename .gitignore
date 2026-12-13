@@ -165,3 +165,5 @@ Thumbs.db
 /core/src/main/java/io/gonzastd/noclick/noclick/I18n.java
 /assets/i18n/messages_en.properties
 /assets/i18n/messages_es.properties
+
+.daily-changelog/
