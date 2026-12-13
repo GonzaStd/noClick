@@ -53,9 +53,6 @@ public class NoClickGame extends Game {
     public void returnToMenu() {
         Screen currentScreen = this.getScreen();
         if (!(currentScreen instanceof  MenuScreen) ) {
-            if (this.lastScreen == null) {
-                throw new IllegalStateException("lastScreen shouldn't be null during a level.");
-            }
             this.setScreen(new MenuScreen(this));
             currentScreen.dispose();
             if (this.lastScreen != null && this.lastScreen != currentScreen) {
