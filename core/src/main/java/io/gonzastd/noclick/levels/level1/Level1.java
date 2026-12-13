@@ -36,6 +36,7 @@ import io.gonzastd.noclick.objects.ui.Symbol;
 import java.util.*;
 
 public class Level1 extends Level {
+    private static final float FIRST_PHASE_TIME = 15;
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
     private static final float NPC_ALERT_RADIUS = 32f;
@@ -204,7 +205,7 @@ public class Level1 extends Level {
         }
 
 
-        this.firstPhaseTimer = new Timer(31f); // Time when NPCs will start appearing and do their routine.
+        this.firstPhaseTimer = new Timer(Level1.FIRST_PHASE_TIME); // Time when NPCs will start appearing and do their routine.
         this.firstPhaseTimer.start();
         this.addTextLabel(
             new TimerText(this.firstPhaseTimer)
