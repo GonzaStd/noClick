@@ -33,12 +33,12 @@ public class Npc extends MovableEntity {
 
     private final Actionable object;
 
-    public Npc(Vector2 spawnPosition, Array<Vector2> waypointsPath, float waitingTimeForReturn, Actionable object, Object dependency) {
+    public Npc(Textures spriteSheet, Vector2 spawnPosition, Array<Vector2> waypointsPath, float waitingTimeForReturn, Actionable object, Object dependency) {
         super(
             spawnPosition.x,
             spawnPosition.y,
             60f,
-            Textures.CHARACTER_SPRITESHEET_NPC,
+            spriteSheet,
             (float) Npc.SPRITE_WIDTH,
             (float) Npc.SPRITE_HEIGHT,
             Npc.BOX_WIDTH,
@@ -48,6 +48,7 @@ public class Npc extends MovableEntity {
             Npc.FRAMES_PER_MOVE,
             Npc.MOVE_FRAME_DURATION
         );
+
         this.waypointsPath = waypointsPath;
         this.spawnPosition = spawnPosition;
         this.waitingTimeForReturn = waitingTimeForReturn;

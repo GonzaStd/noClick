@@ -11,7 +11,13 @@ import java.util.function.Supplier;
 
 public enum Textures {
     CHARACTER_SPRITESHEET_PLAYER("sprites/character_player_16x16.png"),
-    CHARACTER_SPRITESHEET_NPC("sprites/character_npc_16x16.png"),
+    // CHARACTER_SPRITESHEET_NPC_BODY("sprites/character_npc_body.png"), // will be used in grayscale for dynamic colors
+    // CHARACTER_SPRITESHEET_NPC_DETAILS("sprites/character_npc_details.png"), // will be used with the same colors as original
+    CHARACTER_SPRITESHEET_NPC1("sprites/character_npc1.png"),
+    CHARACTER_SPRITESHEET_NPC2("sprites/character_npc2.png"),
+    CHARACTER_SPRITESHEET_NPC3("sprites/character_npc3.png"),
+    CHARACTER_SPRITESHEET_NPC4("sprites/character_npc4.png"),
+
     CAR_BODY("sprites/car/car_right_body_grayscale.png"),
     CAR_DETAILS("sprites/car/car_right_details.png"),
     CONTEXT_ICONS("ui/context_icons.png"),

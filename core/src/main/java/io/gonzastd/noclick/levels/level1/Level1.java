@@ -181,6 +181,7 @@ public class Level1 extends Level {
 
             CarKey carKey = new CarKey(npcCar.getKeycode(), this.radioChannel);
             Npc npcEntity = new Npc(
+                npc.getSpriteSheet(),
                 npcSpawn,
                 npcPath,
                 Level1.WAITING_TIME_FOR_RETURN_OF_NPCS,
@@ -205,7 +206,8 @@ public class Level1 extends Level {
             "Welcome to parking level",
             "Follow the objectives. When the timer ends, people will come. " +
                 "\n\nAvoid getting close to them because they will be alerted. " +
-                "\n\nThey'll come walking on the street so be careful where you will be positioned when they come.",
+                "\n\nThey'll come walking on the street so be careful where you will be positioned when they come." +
+                "\n\nYou can walk with WASD keys. Good luck!",
             () -> {
                 this.addTextLabel(
                     new ObjectiveText(
