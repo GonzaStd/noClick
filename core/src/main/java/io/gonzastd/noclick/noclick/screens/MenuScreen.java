@@ -1,9 +1,8 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -14,6 +13,9 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.CustomScaling;
+import io.gonzastd.noclick.noclick.screens.options.MenuOption;
+import io.gonzastd.noclick.noclick.NoClickGame;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 
 public class MenuScreen implements Screen {

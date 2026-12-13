@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.hud;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.kotcrab.vis.ui.building.utilities.Alignment;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.labels.LabelConfig;
 import io.gonzastd.noclick.noclick.labels.LabelTypes;

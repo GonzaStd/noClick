@@ -8,6 +8,10 @@ import io.gonzastd.noclick.levels.Level;
 import io.gonzastd.noclick.levels.LevelFactory;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 import io.gonzastd.noclick.noclick.assets.Textures;
+import io.gonzastd.noclick.noclick.screens.MenuScreen;
+import io.gonzastd.noclick.noclick.screens.options.OptionsScreen;
+import io.gonzastd.noclick.noclick.screens.outcomes.DefeatScreen;
+import io.gonzastd.noclick.noclick.screens.outcomes.VictoryScreen;
 
 public class NoClickGame extends Game {
     private int lastLevelNumber = 0;

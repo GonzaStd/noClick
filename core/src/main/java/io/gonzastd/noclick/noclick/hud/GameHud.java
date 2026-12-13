@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.hud;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Color;
@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 import io.gonzastd.noclick.noclick.assets.Textures;
 import io.gonzastd.noclick.noclick.labels.TextLabel;

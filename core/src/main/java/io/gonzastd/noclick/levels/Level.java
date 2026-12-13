@@ -13,9 +13,9 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
-import io.gonzastd.noclick.noclick.AudioSettings;
+import io.gonzastd.noclick.noclick.screens.options.AudioSettings;
 import io.gonzastd.noclick.noclick.CustomScaling;
-import io.gonzastd.noclick.noclick.GameHud;
+import io.gonzastd.noclick.noclick.hud.GameHud;
 import io.gonzastd.noclick.noclick.labels.LabelTypes;
 import io.gonzastd.noclick.noclick.labels.SelectedDeviceText;
 import io.gonzastd.noclick.noclick.labels.TextLabel;
@@ -255,8 +255,8 @@ abstract public class Level implements Disposable {
         if (this.backgroundMusicPath != null) {
             this.backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal(this.backgroundMusicPath));
             this.backgroundMusic.setLooping(true);
-            this.backgroundMusic.setVolume(io.gonzastd.noclick.noclick.AudioSettings.getMusicVolume());
-            this.lastMusicVolume = io.gonzastd.noclick.noclick.AudioSettings.getMusicVolume();
+            this.backgroundMusic.setVolume(AudioSettings.getMusicVolume());
+            this.lastMusicVolume = AudioSettings.getMusicVolume();
             this.isMusicMuted = false;
             this.backgroundMusic.play();
         }

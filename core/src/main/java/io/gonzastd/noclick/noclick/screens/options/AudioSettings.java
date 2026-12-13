@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.screens.options;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Preferences;

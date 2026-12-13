@@ -1,9 +1,10 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.hud;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
+import io.gonzastd.noclick.noclick.CustomScaling;
 import io.gonzastd.noclick.noclick.labels.LabelTypes;
 import io.gonzastd.noclick.noclick.labels.NotificationText;
 import io.gonzastd.noclick.noclick.labels.OutcomeNotificationText;

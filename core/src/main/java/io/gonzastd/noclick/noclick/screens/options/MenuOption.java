@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.screens.options;
 
 public enum MenuOption {
     NEW_GAME("NEW GAME"),

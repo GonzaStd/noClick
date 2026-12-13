@@ -1,4 +1,4 @@
-package io.gonzastd.noclick.noclick;
+package io.gonzastd.noclick.noclick.screens.outcomes;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -14,6 +14,8 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import io.gonzastd.noclick.levels.Level;
+import io.gonzastd.noclick.noclick.CustomScaling;
+import io.gonzastd.noclick.noclick.NoClickGame;
 import io.gonzastd.noclick.noclick.assets.Fonts;
 
 abstract class OutcomeScreen implements Screen {
