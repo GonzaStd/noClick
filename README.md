@@ -6,55 +6,87 @@
 
 *Zero Clicks. Full access.*
 
-# Desarrollador
+Un juego top-down para PC con el objetivo de enseñar seguridad informática desde el entretenimiento.
 
-Gonzalo Vattino
+[![Latest release](https://img.shields.io/github/v/release/GonzaStd/noClick?label=Latest%20Release&logo=github)](https://github.com/GonzaStd/noClick/releases/latest)
+[![Java JDK](https://img.shields.io/badge/Java_JDK-21-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/technologies/javase/21all-relnotes.html)
+[![LibGDX](https://img.shields.io/badge/LibGDX-1.14.2-red?logo=libgdx&logoColor=white)](https://github.com/libgdx/libgdx/releases/tag/1.14.2)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue?logo=opensource&logoColor=white)](https://github.com/GonzaStd/noClick/blob/main/LICENSE)
+
+## Desarrollador
+
+Gonzalo Vattino ([_GonzaStd_](https://github.com/GonzaStd))
 
 # Descripción Corta del Videojuego
 
-Este juego busca enseñar conceptos técnicos y realistas de la forma más amigable posible. El jugador será un hacker que aprenderá conceptos y técnicas de cyberseguridad de manera progresiva a medida que avanzan los niveles.
+Este juego busca enseñar conceptos técnicos y realistas de la forma más amigable posible. El jugador será un hacker que aprenderá conceptos y técnicas de seguridad informática de manera progresiva a medida que avanzan los niveles.
 
 El jugador deberá analizar situaciones, tomar decisiones y aplicar los conceptos reales dentro de escenarios inspirados en la realidad, con pruebas de penetración e ingeniería social.
 
 ## Características
 
-- Menú para iniciar una partida o salir, y pantalla de juego con gestión de la música al pausar y reanudar.
-- Movimiento y animación del jugador, con colisiones en el mapa.
-- Autos generados con colores y patentes variables; en cada partida se selecciona uno al azar como objetivo y su patente aparece en el HUD.
-- Indicaciones contextuales para interactuar con autos cercanos y consultar sus patentes.
-- Música con opción para silenciarla y efectos de sonido al consultar patentes.
-- Estructura de niveles extensible, preparada para agregar más niveles.
-- Juego de escritorio que requiere Java 21.
+1. Menú para iniciar una partida, configurar música y sonido; o salir
+2. Pantalla de juego con gestión de la música al pausar y reanudar.
+3. Movimiento y animación del jugador, con colisiones en el mapa.
+4. Autos generados con colores y patentes variables; en cada partida se selecciona uno al azar como objetivo y su patente aparece en el HUD.
+5. HUD con objetivos, indicaciones contextuales para interactuar con autos cercanos, temporizador visible, muestra de dispositivos disponibles y de teclas para salir del menú y para alternar música, ventanas de instrucciones y de confirmación (por ejemplo para volver al menu).
+6. Música por nivel, con opción para alternar silencio y efectos de sonido al consultar patentes, desbloquear/bloquear auto, ganar/perder. Algunos sonidos fueron obtenidos de opengameart.org y otros fueron obtenidos por diferentes medios.
+7. Estructura de niveles extensible, preparada para agregar más niveles.
+8. NPCs que recorren rutas hasta sus autos y accionan sus llaves durante sus rutinas.
+9. Un temporizador en el HUD indica cuándo comienzan las rutinas de los NPCs y cuánto tiempo queda para terminar el ataque de repetición.
+10. Diferentes tipos de fuente para muchos textos desplegados, con diferentes tamaños.
+11. Spritesheet para el Jugador y para cada uno de los NPC, creados a mano por mí con una base que encontré en opengameart.org e inspirado en dos imágenes diferentes de sprites simples, generadas por IA.
+12. Mapa creado en Tiled con assets de opengameart.org (ver `assets/sprites/credits.zip`)
 
-### Cambios desde 0.2.0
 
-- NPCs recorren rutas hasta sus autos y accionan sus llaves durante sus rutinas.
-- Un temporizador en el HUD indica cuándo comienzan las rutinas de los NPCs.
+## Screenshots
+![MenuScreen.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/MenuScreen.png)
+![OptionsScreen.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/OptionsScreen.png)
+![GameScreen_1.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/GameScreen_1.png)
+![GameScreen_2.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/GameScreen_2.png)
+![GameScreen_3.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/GameScreen_3.png)
+![GameScreen_4.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/GameScreen_4.png)
+![DefeatScreen.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/DefeatScreen.png)
+![VictoryScreen.png](https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/images/screenshots/VictoryScreen.png)
 
-## Estado actual del prototipo
+## Estado actual (v1.0.0)
 
-El primer nivel es un estacionamiento donde el jugador debe encontrar un auto por su patente. Algunas opciones del menú aún son marcadores de posición y no se guarda el progreso.
+El primer y único nivel por el momento es un estacionamiento donde el jugador debe encontrar un auto por su patente, ejecutar un ataque para conseguir entrar a un auto objetivo y obtener unos documentos confidenciales.
 
 ## Controles
 
 - **Menú:** usá el mouse para seleccionar las opciones.
 - **Mover al personaje:** `W` (arriba), `A` (izquierda), `S` (abajo) y `D` (derecha).
-- **Ver la patente de un auto:** `E` cuando estés cerca.
+- **Interacción 1** `E`.
+- **Interacción 2** `F`.
 - **Activar o silenciar la música:** `M`.
 - **Volver al menú:** `Esc`.
 
-## Video de presentación (2.0.0 Unreleased)
+### Dispositivos
+#### Nivel 1
+**Software Defined Radio (SDR)** `2`.
+
+Acciones:
+- Copiar señal de apertura `C`.
+- Repetir señal de apertura `R`.
+- Interferir señales `J`.
+
+---
+
+## Video de presentación (de la v0.1.0 Unreleased)
 
 [![Ver video de noClick en YouTube](https://img.youtube.com/vi/7QO27DjLKEA/0.jpg)](https://youtu.be/7QO27DjLKEA)
+
+Este video pertenece a un prototipo
 
 > [!NOTE]
 > Desafortunadamente el video tiene un audio horrible.
 
 # Tecnologías Principales
 
-**Version de Java:** [Java 21 LTS](https://www.oracle.com/java/technologies/downloads/#jdk21-windows)  
+**Version de Java:** [Java 21 LTS](https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html)  
 **Framework:** [libGDX 1.14.2](https://github.com/libgdx/libgdx/releases/tag/1.14.2)  
-**Plataformas de desarrollo objetivo:** Computadoras de Escritorio
+**Plataformas de desarrollo objetivo:** Computadoras Personales
 
 # Wiki
 
@@ -62,21 +94,26 @@ El primer nivel es un estacionamiento donde el jugador debe encontrar un auto po
 
 # Como descargar y ejecutar el proyecto
 
+## Descargar e instalar dependencias
+Buscá y descargá el archivo correspondiente a tu Sistema Operativo acá (para Windows 10/11 normalmente es x86_64): https://www.oracle.com/java/technologies/javase/jdk21-archive-downloads.html
+
+Buscá, seleccioná y seguí las instrucciones para tu sistema operativo acá: https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html
+
 ## Ejecutar el `.jar` publicado
 
-Con Java 21 instalado, ejecutá el comando correspondiente en una terminal. Descarga el archivo en la carpeta actual y luego inicia el juego.
+Con Java 21 instalado, ejecutá el siguiente comando en una terminal. Descarga el archivo en la carpeta actual y luego inicia el juego.
 
-**Bash:**
+**Linux (Bash):**
 ```bash
-curl -fL "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.2.x.jar" -o noClick-0.2.x.jar && java -jar noClick-0.2.x.jar
+curl -fL "https://github.com/GonzaStd/noClick/releases/download/latest/noClick.jar" -o noClick.jar && java -jar noClick.jar
 ```
 
-**PowerShell:**
+**Windows 10/11 (PowerShell):**
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GonzaStd/noClick/releases/download/0.2.x/noClick-0.2.x.jar" -OutFile "noClick-0.2.x.jar"; if ($?) { java -jar .\noClick-0.2.x.jar }
+Invoke-WebRequest -Uri "https://github.com/GonzaStd/noClick/releases/download/latest/noClick.jar" -OutFile "noClick.jar"; if ($?) { java -jar .\noClick.jar }
 ```
 
-## Compilar desde el código fuente
+## (Opcional) Compilar desde código fuente
 
 ### Windows (x64)
 
@@ -87,28 +124,27 @@ Invoke-WebRequest -Uri "https://github.com/GonzaStd/noClick/releases/download/0.
 #### 1. Descargar proyecto
 Realizar alguna de las dos siguientes opciones:
 
-##### 1.1 Descargar e instalar Git
+##### Descargar e instalar Git, y clonar repositorio
 
 1. Descargar el `Git-{version}-64-bit.exe` de la [latest release](https://github.com/git-for-windows/git/releases/latest) del repositorio oficial de git para windows (github.com/git-for-windows/git).
 2. Hacer doble click y seguir los [pasos de instalación](https://www.youtube.com/watch?v=4sw0ROVaoQ0) (es intuitivo, no es necesario ver el link del hipervínculo)
 3. En la carpeta que quieras (Documentos, Escritorio) Es necesario abrir una terminal (cmd o powershell).
 4. Una vez la terminal en la carpeta destino, ejecutá el siguiente comando: `git clone https://github.com/GonzaStd/noClick` y presioná enter, para clonar este repositorio en la misma carpeta.
 
+Ó
 
-##### 1.2 Descargar y descomprimir .zip
+##### Descargar y descomprimir .zip del repositorio desde Github
 
-1. En la parte superior del repositorio hay un boton desplegable verde que dice "Code". Hacé click en él. 
+1. En la parte superior del repositorio hay un botón desplegable verde que dice "Code". Hacé click en él. 
 2. Hacé click en la última opción que dice "Download ZIP" o "Descargar ZIP".
 3. Hacé click derecho en el `.zip` que descargaste y seleccioná "Descomprimir en `\noClick`", o algo similar.
 
-#### 2. Descargar e instalar dependencias y ejecutar proyecto
-##### 2.1 Descargar e instalar Java
-Descargá el [Kit de Desarrollo de Java 21](https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe) y seguí las [instrucciones para instalarlo](https://www.youtube.com/watch?v=i7JWf6Os8rI).
 
-##### 2.2 Abrir terminal
+#### 2. Ejecutar el proyecto
+##### Abrir terminal
 Es necesario abrir una terminal (cmd o powershell) en la carpeta raíz del repositorio local. Deberías ver algo similar a esto: `PS C:\Users\<USUARIO>\Documents\noClick>`.
 
-##### 2.3 Ejecutar proyecto con gradlew
+##### Ejecutar proyecto con gradlew
 Ejecutar en la terminal una gradlew task con el siguiente comando `gradlew.bat lwjgl3:run`, el mismo compila y ejecuta el proyecto.
 
 # Registro de cambios
