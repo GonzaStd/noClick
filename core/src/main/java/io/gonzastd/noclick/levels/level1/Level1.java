@@ -204,7 +204,7 @@ public class Level1 extends Level {
         }
 
 
-        this.firstPhaseTimer = new Timer(16f); // Time when NPCs will start appearing and do their routine.
+        this.firstPhaseTimer = new Timer(31f); // Time when NPCs will start appearing and do their routine.
         this.firstPhaseTimer.start();
         this.addTextLabel(
             new TimerText(this.firstPhaseTimer)
@@ -214,10 +214,11 @@ public class Level1 extends Level {
         this.player.addDevice(new SDR(this.radioChannel, this.player.getSyncedReadOnlyCenter()));
         this.hud.showModalBriefing(
             "Welcome to parking level",
-            "Follow the objectives. When the timer ends, people will come. " +
-                "\n\nAvoid getting close to them because they will be alerted. " +
-                "\n\nThey'll come walking on the street so be careful where you will be positioned when they come." +
-                "\n\nYou can walk with WASD keys. Good luck!",
+            "Your job is to get the home address of the target. " +
+                "\n\nFollow the objectives. When the timer ends, people will come. " +
+                "Avoid getting close to them because they will be alerted. " +
+                "\n\nThey'll come walking down the sidewalk so be careful where you will be positioned when they come." +
+                "\n\nYou can walk with WASD keys. Be fast. Good luck!",
             () -> {
                 this.addTextLabel(
                     new ObjectiveText(
@@ -272,11 +273,11 @@ public class Level1 extends Level {
         if (this.firstPhaseTimer.isTimeFinished() && !this.hasFirstPhaseStarted) {
             this.hud.showModalBriefing(
                 "ATTENTION",
-                "People will come. Now that you found the objective car, use your SDR tool " +
-                    "for being able to enter the car and get the confidential documents! " +
-                    "\nPress button 2 on your keyboard to select it and do one of the next attacks:" +
-                    "\n* First copy car key signal (C), after that use the same signal to open (O)" +
-                    "\n* (J) Do Jamming to interfere the lock signal (after the person opened the car) and avoid locking car again.",
+                "People will come. The time has ended and you should have already found the objective car." +
+                    "\n\nIts the time to use your tool to enter the car and get the confidential documents (F)! " +
+                    "\n\nPress button (2) on your keyboard to select SDR tool and then do one of the next attacks:" +
+                    "\n* Copy car key signal (C), then use the same signal to open (O)" +
+                    "\n* Once the person unlocked the car, do Jamming (J) to interfere/block the lock signal, to prevent the car from locking again.",
                 () -> {
                     this.addTextLabel(
                         new ObjectiveText(
@@ -304,8 +305,16 @@ public class Level1 extends Level {
             if (this.npcs.isEmpty()) {
                 this.hud.showModalBriefing(
                     "ATTENTION",
-                    "If you are making a repeat attack, make sure to open the car before its too late!",
+                    "If you are making a repeat attack, make sure to open the car before its too late! (You'll only can if you copied signal the rigth way)" +
+                    "\nIf you did jamming the right way, car should already be open!" +
+                    "\nOnce the car is open you should search for the documents,",
                     () -> {
+                        this.addTextLabel(
+                            new ObjectiveText(
+                                3,
+                                "Find the documents inside the car!"
+                            )
+                        );
                         this.waitToOpenCar.start();
                     }
                 );
