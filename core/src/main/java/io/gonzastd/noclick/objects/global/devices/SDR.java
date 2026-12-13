@@ -85,10 +85,7 @@ public class SDR extends Device {
 
         @Override
         public void receive(RadioSignal signal) {
-            if (!RadioSignal.OPEN.equals(signal.command()) && !RadioSignal.CLOSE.equals(signal.command())) {
-                return;
-            }
-            Object keycode = signal.data().get(RadioSignal.KEYCODE);
+            // SDR tool won't receive signals this way.
         }
 
         @Override
