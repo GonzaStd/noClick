@@ -105,7 +105,7 @@ Con Java 21 instalado, ejecutá el siguiente comando en una terminal. Descarga e
 
 **Linux (Bash):**
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/linux-get-latest-release.sh) -H "Cache-Control: no-cache, no-store" -H "Pragma: no-cache"" && java -jar noClick*.jar
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/GonzaStd/noClick/refs/heads/main/.github/linux-get-latest-release.sh) -H 'Cache-Control: no-cache, no-store' -H 'Pragma: no-cache'" && java -jar noClick*.jar
 ```
 
 **Windows 10/11 (PowerShell):**
