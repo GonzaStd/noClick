@@ -70,6 +70,20 @@ public class GameHud implements Disposable {
     }
 
     public void showModalBriefing(String title, String message, Runnable onConfirm) {
+        this.showModal(title, message, "OK", null, onConfirm);
+    }
+
+    public void showModalConfirmation(String title, String message, Runnable onConfirm) {
+        this.showModal(title, message, "Yes", "No", onConfirm);
+    }
+
+    private void showModal(
+        String title,
+        String message,
+        String confirmLabel,
+        String cancelLabel,
+        Runnable onConfirm
+    ) {
         if (this.modalOpen) {
             return;
         }
@@ -101,17 +115,14 @@ public class GameHud implements Disposable {
         buttonStyle.fontColor = Color.WHITE;
         buttonStyle.overFontColor = Color.GREEN;
         buttonStyle.downFontColor = Color.LIGHT_GRAY;
-        TextButton confirmButton = new TextButton("OK", buttonStyle);
-        confirmButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                window.remove();
-                GameHud.this.modalOpen = false;
-                Gdx.input.setInputProcessor(null);
-                onConfirm.run();
-            }
-        });
+        TextButton confirmButton = new TextButton(confirmLabel, buttonStyle);
+        confirmButton.addListener(this.createModalButtonListener(window, onConfirm));
         window.add(confirmButton).width(100 * pixelScale).height(24 * pixelScale);
+        if (cancelLabel != null) {
+            TextButton cancelButton = new TextButton(cancelLabel, buttonStyle);
+            cancelButton.addListener(this.createModalButtonListener(window, null));
+            window.add(cancelButton).width(100 * pixelScale).height(24 * pixelScale).padLeft(8 * pixelScale);
+        }
 
         window.pack();
         window.setPosition(
@@ -121,6 +132,20 @@ public class GameHud implements Disposable {
         this.stage.addActor(window);
         this.modalOpen = true;
         Gdx.input.setInputProcessor(this.stage);
+    }
+
+    private ClickListener createModalButtonListener(Window window, Runnable onConfirm) {
+        return new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                window.remove();
+                GameHud.this.modalOpen = false;
+                Gdx.input.setInputProcessor(null);
+                if (onConfirm != null) {
+                    onConfirm.run();
+                }
+            }
+        };
     }
 
     public boolean isModalOpen() {

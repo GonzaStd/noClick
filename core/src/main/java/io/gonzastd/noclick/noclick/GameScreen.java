@@ -30,6 +30,10 @@ public class GameScreen implements Screen {
         );
     }
 
+    public void showExitConfirmation() {
+        this.currentLevel.showExitConfirmation(this.game::returnToMenu);
+    }
+
     @Override
     public void resize(int width, int height) {
         this.currentLevel.resize(width, height);

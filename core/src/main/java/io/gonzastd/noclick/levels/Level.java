@@ -320,6 +320,14 @@ abstract public class Level implements Disposable {
         return Optional.ofNullable(this.outcome);
     }
 
+    public final void showExitConfirmation(Runnable onConfirm) {
+        this.hud.showModalConfirmation(
+            "Return to menu?",
+            "Are you sure you wanna do this? You'll lose all your progress.",
+            onConfirm
+        );
+    }
+
     public final String getOutcomeMessage() {
         return this.outcomeMessage;
     }

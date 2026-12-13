@@ -84,7 +84,12 @@ public class NoClickGame extends Game {
         super.render(); // Game.render() calls screen.render()
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            this.returnToMenu();
+            Screen currentScreen = this.getScreen();
+            if (currentScreen instanceof GameScreen gameScreen) {
+                gameScreen.showExitConfirmation();
+            } else {
+                this.returnToMenu();
+            }
         }
     }
 
