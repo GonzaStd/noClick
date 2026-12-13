@@ -39,6 +39,9 @@ public class Level1 extends Level {
     private static final float FIRST_PHASE_TIME = 15;
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
+    public static float CAR_DOOR_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_HEIGHT / 2)
+        + ((float) Player.BOX_HEIGHT / 2)
+        + Constants.TILE_SIZE_IN_PIXELS;
     private static final float NPC_ALERT_RADIUS = 32f;
     public static float WAITING_TIME_FOR_RETURN_OF_NPCS = 3f;
     private final Utilities utilities = new Utilities();
@@ -252,18 +255,39 @@ public class Level1 extends Level {
         return selectedObjectiveNpc;
     }
 
-    private StaticCar findInteractableCar() {
+    private StaticCar findPlateInteractableCar() {
         for (StaticCar car : this.cars.values()) {
             if (Utilities.ObjectsCloseInAxis(
                 this.player.getCenterCopy(),
                 car.getCenterCopy(),
-                CAR_PLATE_INTERACTION_RADIUS_DISTANCE,
+                Level1.CAR_PLATE_INTERACTION_RADIUS_DISTANCE,
                 'x',
                 car.getBounds())) {
                 return car;
             }
         }
         return null;
+    }
+
+    private StaticCar findDoorInteractableCar() {
+        Vector2 playerCenter = this.player.getCenterCopy();
+        StaticCar nearestCar = null;
+        float nearestDistance = Float.POSITIVE_INFINITY;
+
+        for (StaticCar car : this.cars.values()) {
+            Vector2 carCenter = car.getCenterCopy();
+            float distance = Math.abs(playerCenter.y - carCenter.y);
+            if (distance < nearestDistance && Utilities.ObjectsCloseInAxis(
+                playerCenter,
+                carCenter,
+                Level1.CAR_DOOR_INTERACTION_RADIUS_DISTANCE,
+                'y',
+                car.getBounds())) {
+                nearestCar = car;
+                nearestDistance = distance;
+            }
+        }
+        return nearestCar;
     }
 
     @Override
@@ -332,23 +356,32 @@ public class Level1 extends Level {
 
 
 
-        StaticCar car = this.findInteractableCar();
+        StaticCar plateInteractableCar = this.findPlateInteractableCar();
+        if (plateInteractableCar == null) {
+            if (this.seePlateMessage != null) {
+                this.removeTextLabel(this.seePlateMessage);
+                this.seePlateMessage = null;
+            }
+        } else {
+            if (this.seePlateMessage == null) {
+                this.seePlateMessage = new InteractText(Input.Keys.E, "See car plate");
+                this.addTextLabel(this.seePlateMessage);
+            }
 
-        if (car == null) {
-            this.removeCarInteractionMessages();
-            return;
+            if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+                this.playSound(this.popSound);
+                this.add(plateInteractableCar.makePlateMessage());
+                this.add(getCarSymbol(plateInteractableCar, TextureRegions.EYE));
+            }
         }
 
-        if (this.seePlateMessage == null) {
-            this.seePlateMessage =
-                new InteractText(Input.Keys.E, "See car plate");
-            this.addTextLabel(this.seePlateMessage);
-        }
+        StaticCar doorInteractableCar = this.findDoorInteractableCar();
+        boolean canSearchDocuments =
+            doorInteractableCar != null && doorInteractableCar.isUnlocked();
 
-        if (car.isUnlocked()) {
+        if (canSearchDocuments) {
             if (this.searchDocumentsMessage == null) {
-                this.searchDocumentsMessage =
-                    new InteractText(Input.Keys.F, "Search for documents");
+                this.searchDocumentsMessage = new InteractText(Input.Keys.F, "Search for documents");
                 this.addTextLabel(this.searchDocumentsMessage);
             }
         } else if (this.searchDocumentsMessage != null) {
@@ -356,19 +389,13 @@ public class Level1 extends Level {
             this.searchDocumentsMessage = null;
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+        if (canSearchDocuments && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
             this.playSound(this.popSound);
-            this.add(car.makePlateMessage());
-            this.add(getCarSymbol(car, TextureRegions.EYE));
-        }
-
-        if (car.isUnlocked() && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
-            this.playSound(this.popSound);
-            if (car == this.objectiveCar) {
+            if (doorInteractableCar == this.objectiveCar) {
                 this.hud.showModalBriefing(
                     "Vehicle Documents",
                     "VEHICLE REGISTRATION CERTIFICATE\n" +
-                        "- Registration: " + car.getPlate() + "\n" +
+                        "- Registration: " + doorInteractableCar.getPlate() + "\n" +
                         "- Registered owner: Evelyn Carter\n" +
                         "- Address: 1847 Westlake Avenue, Seattle, WA 98109, USA\n\n" +
                         "NORTHSTAR DATA SYSTEMS - FACILITY ACCESS NOTICE\n" +
