@@ -73,8 +73,6 @@ public class SDR extends Device {
         private final RadioChannel channel;
         private final ReadOnlyVector2 position;
         private String copiedKeycode;
-        //private String copiedCommand;
-        //private final Map<String, RadioSignal> detectedSignals = new LinkedHashMap<>();
 
         private RadioState(RadioChannel channel, ReadOnlyVector2 position) {
             this.channel = Objects.requireNonNull(channel);
@@ -91,9 +89,6 @@ public class SDR extends Device {
                 return;
             }
             Object keycode = signal.data().get(RadioSignal.KEYCODE);
-            /*if (keycode instanceof String receivedKeycode) {
-                this.detectedSignals.put(receivedKeycode, signal);
-            }*/
         }
 
         @Override
@@ -112,18 +107,8 @@ public class SDR extends Device {
 
             RadioTransmitter transmitter = transmitters.getFirst();
             this.copiedKeycode = transmitter.getKey();
-            //RadioSignal signal = this.detectedSignals.get(this.copiedKeycode);
-            //this.copiedCommand = signal == null ? null : signal.command();
             return Optional.of("Keycode copied");
         }
-
-        /*private Optional<String> repeatSignal() {
-            if (this.copiedCommand == null) {
-                return Optional.of("No signal copied");
-            }
-
-            return this.transmit(this.copiedCommand);
-        }*/
 
         private Optional<String> transmit(String command) {
             if (this.copiedKeycode == null) {
