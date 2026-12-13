@@ -36,7 +36,7 @@ import io.gonzastd.noclick.objects.ui.Symbol;
 import java.util.*;
 
 public class Level1 extends Level {
-    private static final float FIRST_PHASE_TIME = 15;
+    private static final float FIRST_PHASE_TIME = 31;
     public static float CAR_PLATE_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_WIDTH / 2)
         + Constants.TILE_SIZE_IN_PIXELS * 2;
     public static float CAR_DOOR_INTERACTION_RADIUS_DISTANCE = ((float) StaticCar.BOX_HEIGHT / 2)
