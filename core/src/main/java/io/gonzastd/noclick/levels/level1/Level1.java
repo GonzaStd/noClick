@@ -261,7 +261,7 @@ public class Level1 extends Level {
             this.hud.showModalBriefing(
                 "ATTENTION",
                 "People will come. Now that you found the objective car, use your SDR tool " +
-                    "for being able to enter the car and get the classified documents! " +
+                    "for being able to enter the car and get the confidential documents! " +
                     "\nPress button 2 on your keyboard to select it and do one of the next attacks:" +
                     "\n* First copy car key signal (C), after that use the same signal to open (O)" +
                     "\n* (J) Do Jamming to interfere the lock signal (after the person opened the car) and avoid locking car again.",
