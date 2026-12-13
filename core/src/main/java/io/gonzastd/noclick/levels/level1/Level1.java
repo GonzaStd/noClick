@@ -277,7 +277,7 @@ public class Level1 extends Level {
                 "People will come. The time has ended and you should have already found the objective car." +
                     "\n\nIts the time to use your tool to enter the car and get the confidential documents (F)! " +
                     "\n\nPress button (2) on your keyboard to select SDR tool and then do one of the next attacks:" +
-                    "\n* Copy car key signal (C), then use the same signal to open (O)" +
+                    "\n* Copy car key signal (C), then repeat the same signal to open (R)" +
                     "\n* Once the person unlocked the car, do Jamming (J) to interfere/block the lock signal, to prevent the car from locking again.",
                 () -> {
                     this.addTextLabel(

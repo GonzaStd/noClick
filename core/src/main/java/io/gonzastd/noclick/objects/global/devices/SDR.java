@@ -7,12 +7,10 @@ import io.gonzastd.noclick.objects.global.ReadOnlyVector2;
 import io.gonzastd.noclick.objects.global.radio.RadioChannel;
 import io.gonzastd.noclick.objects.global.radio.RadioReceiver;
 import io.gonzastd.noclick.objects.global.radio.RadioSignal;
-import io.gonzastd.noclick.objects.global.radio.RadioTransmitter;
 import io.gonzastd.noclick.objects.global.devices.behavior.Pulse;
 import io.gonzastd.noclick.objects.global.devices.behavior.Toggle;
 
 import java.util.List;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -31,28 +29,21 @@ public class SDR extends Device {
 
     private static List<Action> createActions(RadioState radioState) {
         return List.of(
-                new Action(Input.Keys.C, "Copy Signal",
+                new Action(Input.Keys.C, "Copy Opening Signal",
                     new Pulse() {
                         @Override
                         protected Optional<String> onActivation() {
                             return radioState.copySignal();
                         }
                     }),
-                new Action(Input.Keys.O, "Open Car",
+                new Action(Input.Keys.R, "Repeat Opening Signal",
                     new Pulse() {
                         @Override
                         protected Optional<String> onActivation() {
                             return radioState.transmit(RadioSignal.OPEN);
                         }
                     }),
-                new Action(Input.Keys.L, "Lock Car",
-                    new Pulse() {
-                        @Override
-                        protected Optional<String> onActivation() {
-                            return radioState.transmit(RadioSignal.CLOSE);
-                        }
-                    }),
-                new Action(Input.Keys.J, "Jam Signal",
+                new Action(Input.Keys.J, "Jam Signals",
                     new Toggle() {
                         @Override
                         protected Optional<String> whenActive() {
@@ -72,6 +63,7 @@ public class SDR extends Device {
     private static final class RadioState implements RadioReceiver {
         private final RadioChannel channel;
         private final ReadOnlyVector2 position;
+        private String openingKeycode;
         private String copiedKeycode;
 
         private RadioState(RadioChannel channel, ReadOnlyVector2 position) {
@@ -85,7 +77,15 @@ public class SDR extends Device {
 
         @Override
         public void receive(RadioSignal signal) {
-            // SDR tool won't receive signals this way.
+            if (!this.channel.isWithinSignalRange(signal, this.position)) {
+                return;
+            }
+
+            if (RadioSignal.OPEN.equals(signal.command())) {
+                this.openingKeycode = signal.requireString(RadioSignal.KEYCODE);
+            } else if (RadioSignal.CLOSE.equals(signal.command())) {
+                this.openingKeycode = null;
+            }
         }
 
         @Override
@@ -94,16 +94,10 @@ public class SDR extends Device {
         }
 
         private Optional<String> copySignal() {
-            List<RadioTransmitter> transmitters = this.channel.getTransmittersInRange(this.position);
-            if (transmitters.isEmpty()) {
-                return Optional.of("No car key in range");
+            if (this.openingKeycode == null) {
+                return Optional.of("No car opening signal in range");
             }
-            if (transmitters.size() > 1) {
-                return Optional.of("Multiple car keys in range; unable to copy");
-            }
-
-            RadioTransmitter transmitter = transmitters.getFirst();
-            this.copiedKeycode = transmitter.getKey();
+            this.copiedKeycode = this.openingKeycode;
             return Optional.of("Keycode copied");
         }
 
