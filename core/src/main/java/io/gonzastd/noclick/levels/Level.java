@@ -47,6 +47,8 @@ abstract public class Level implements Disposable {
     private final Array<Sound> sounds;
     private String backgroundMusicPath;
     public Music backgroundMusic = null;
+    public Sound victorySound;
+    public Sound defeatSound;
     private float lastMusicVolume;
     private boolean isMusicMuted = false;
     private int displayedSlotIndex = -1;
@@ -246,9 +248,12 @@ abstract public class Level implements Disposable {
         if (this.backgroundMusicPath != null) {
             this.backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal(this.backgroundMusicPath));
             this.backgroundMusic.setLooping(true);
-            this.backgroundMusic.setVolume(0.5f);
+            this.backgroundMusic.setVolume(0.4f);
             this.backgroundMusic.play();
         }
+        this.defeatSound = Gdx.audio.newSound(Gdx.files.internal("sounds/defeat_sound.mp3"));
+        this.victorySound = Gdx.audio.newSound(Gdx.files.internal("sounds/victory_sound.wav"));
+
         this.player.initializeInventory();
         this.add(this.player);
     }
@@ -293,6 +298,10 @@ abstract public class Level implements Disposable {
     protected void afterEntitiesUpdated() {}
 
     protected final void finish(Outcome outcome, String message) {
+        switch (outcome) {
+            case DEFEAT -> this.defeatSound.play();
+            case VICTORY -> this.victorySound.play();
+        }
         this.outcome = Objects.requireNonNull(outcome);
         this.outcomeMessage = message;
 
