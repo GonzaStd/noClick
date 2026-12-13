@@ -448,17 +448,6 @@ public class Level1 extends Level {
         }
     }
 
-    private void removeCarInteractionMessages() {
-        if (this.seePlateMessage != null) {
-            this.removeTextLabel(this.seePlateMessage);
-            this.seePlateMessage = null;
-        }
-        if (this.searchDocumentsMessage != null) {
-            this.removeTextLabel(this.searchDocumentsMessage);
-            this.searchDocumentsMessage = null;
-        }
-    }
-
     @Override
     protected void afterEntitiesUpdated() {
         if (!this.hasFirstPhaseStarted) {
