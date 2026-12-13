@@ -58,7 +58,7 @@ public class NoClickGame extends Game {
             }
             this.setScreen(new MenuScreen(this));
             currentScreen.dispose();
-            if (this.lastScreen != currentScreen) {
+            if (this.lastScreen != null && this.lastScreen != currentScreen) {
                 this.lastScreen.dispose();
             }
             this.lastScreen = null;
