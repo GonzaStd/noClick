@@ -48,8 +48,8 @@ public class SelectedDeviceText extends TextLabel {
                 text = text.concat(" (No devices available)");
             }
             text = text.concat(
-                "ESC) Go back to menu (lose progress)"+
-                "\nM) Toggle music"
+                " ESC) Go back to menu (lose progress)"+
+                "\n M) Toggle music"
             );
         }
 

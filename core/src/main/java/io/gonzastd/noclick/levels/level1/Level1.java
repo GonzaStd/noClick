@@ -345,13 +345,13 @@ public class Level1 extends Level {
                 this.hud.showModalBriefing(
                     "Vehicle Documents",
                     "VEHICLE REGISTRATION CERTIFICATE\n" +
-                        "Registration: " + car.getPlate() + "\n" +
-                        "Registered owner: Evelyn Carter\n" +
-                        "Address: 1847 Westlake Avenue, Seattle, WA 98109, USA\n\n" +
+                        "- Registration: " + car.getPlate() + "\n" +
+                        "- Registered owner: Evelyn Carter\n" +
+                        "- Address: 1847 Westlake Avenue, Seattle, WA 98109, USA\n\n" +
                         "NORTHSTAR DATA SYSTEMS - FACILITY ACCESS NOTICE\n" +
-                        "Project: Borealis Data Center\n" +
-                        "Site: 9200 Meridian Parkway, Ashburn, VA 20147, USA\n" +
-                        "Notice: Restricted infrastructure schematics are held in the " +
+                        "- Project: Borealis Data Center\n" +
+                        "- Site: 9200 Meridian Parkway, Ashburn, VA 20147, USA\n" +
+                        "- Notice: Restricted infrastructure schematics are held in the " +
                         "Borealis archive. Authorized personnel only.",
                     () -> this.finish(
                         Outcome.VICTORY,
